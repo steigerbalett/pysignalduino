@@ -27,6 +27,8 @@ pysignalduino decode "MS;P1=-372;P2=1098;P3=376;P4=-1096;P5=-6712;D=352121343421
 
 # list the devices of fhem.cfg that can be taken over
 pysignalduino fhem-import fhem.cfg log/fhem.save
+# decode the raw messages of an FHEM log (attr <sduino> verbose 4) again and compare
+pysignalduino compare-fhem-log log/fhem-2026-12.log
 # show what the SIGNALduino receives (ESP over TCP, USB stick)
 pysignalduino listen 192.168.1.20:23
 pysignalduino listen /dev/ttyUSB0@57600 --unknown
@@ -137,6 +139,12 @@ devices of the ported modules with their device id; `fhem_import.read_fhem`
 gives them with attributes, room, alias and readings (the SOMFY rolling code,
 the SD_Keeloq counters), so an integration can take them over without
 teaching the motors again.
+
+Parallel run with FHEM: set `attr <sduino> verbose 4` in FHEM, then
+`pysignalduino compare-fhem-log <fhem log>` decodes every raw message of the
+log again and lists each one where the protocol id or dmsg differs from FHEM
+(MC messages: the protocol id, FHEM logs no dmsg for them). Please report
+differences with the log lines.
 
 FHEM's SetExtensions (`on-for-timer` done by FHEM, `blink`, ...) are not
 ported; Home Assistant has its own timers. See UPSTREAM.md, Known differences.

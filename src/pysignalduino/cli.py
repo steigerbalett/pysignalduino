@@ -1,4 +1,4 @@
-"""Command line tool: ``pysignalduino listen|decode|get|send|fhem-import``."""
+"""Command line tool: ``pysignalduino listen|decode|get|send|fhem-import|compare-fhem-log``."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from dataclasses import asdict
 from . import __version__
 from .device import Signalduino
 from .fhem_import import read_fhem
+from .fhem_log import compare_fhem_log
 from .parser import DecodedMessage, SignalduinoParser
 from .protocols import Protocols
 
@@ -43,6 +44,18 @@ def _fhem_import(args: argparse.Namespace) -> int:
     for error in result.errors:
         print(f"error: {error}", file=sys.stderr)
     return 0
+
+
+def _compare_fhem_log(args: argparse.Namespace) -> int:
+    parser = SignalduinoParser(Protocols(), whitelist=args.whitelist or "")
+    with open(args.log, encoding="latin-1") as file:
+        result = compare_fhem_log(file, parser)
+    for diff in result.differences:
+        print(f"line {diff.line}: {diff.rmsg}")
+        print(f"  FHEM:          {', '.join(diff.fhem) or '-'}")
+        print(f"  pysignalduino: {', '.join(diff.ours) or '-'}")
+    print(f"{result.messages} messages, {result.same} the same, {len(result.differences)} different")
+    return 1 if result.differences else 0
 
 
 def _decode(args: argparse.Namespace) -> int:
@@ -118,6 +131,10 @@ def build_parser() -> argparse.ArgumentParser:
     imp.add_argument("statefile", nargs="?", help="fhem.save (readings: rolling codes, counters)")
     imp.add_argument("--json", action="store_true")
 
+    cmp = sub.add_parser("compare-fhem-log", help="decode the raw messages of an FHEM log (verbose 4) and compare")
+    cmp.add_argument("log", help="FHEM log file with attr <SIGNALduino> verbose 4")
+    cmp.add_argument("--whitelist", help="comma separated protocol ids (FHEM's whitelist_IDs)")
+
     for name, text in (("listen", "print received messages"), ("get", "query the firmware"), ("send", "sendMsg")):
         p = sub.add_parser(name, help=text)
         p.add_argument("device", help="host:port, /dev/ttyUSB0@57600 or COM3")
@@ -142,6 +159,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _decode(args)
     if args.cmd == "fhem-import":
         return _fhem_import(args)
+    if args.cmd == "compare-fhem-log":
+        return _compare_fhem_log(args)
     runner = {"listen": _listen, "get": _get, "send": _send}[args.cmd]
     try:
         return asyncio.run(runner(args))

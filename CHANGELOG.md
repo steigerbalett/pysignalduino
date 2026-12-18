@@ -9,7 +9,11 @@ Phase 7 of the port plan: moving from FHEM.
   devices of the ported modules with device id, attributes without FHEM's own
   (`room`, `icon`, ...), room, alias, IODev and readings. Radios, devices of
   modules that are not ported and refused defines are listed separately.
-- Command `pysignalduino fhem-import fhem.cfg [fhem.save] [--json]`.
+- Command `pysignalduino fhem-import fhem.cfg [fhem.save] [--json]`; the
+  device keeps FHEM's whole define (SOMFY enc key and rolling code words).
+- `pysignalduino.fhem_log.compare_fhem_log` and command
+  `pysignalduino compare-fhem-log <log>`: decodes the raw messages of an FHEM
+  log (verbose 4) again and lists the differences to FHEM.
 
 ## 0.5.0
 
