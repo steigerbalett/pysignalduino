@@ -18,8 +18,15 @@ _spec.loader.exec_module(upstream_status)
 
 
 def test_every_module_is_tracked() -> None:
-    entries = upstream_status.read_table() + upstream_status.read_table(name="fhem")
-    tracked = " ".join(e.python for e in entries)
+    entries = [*upstream_status.read_table(), *upstream_status.read_table(name="fhem")]
+    entries += upstream_status.read_table(name="keeloq")
+    own = (
+        (ROOT / "UPSTREAM.md")
+        .read_text(encoding="utf-8")
+        .split("<!-- own-table: start -->")[1]
+        .split("<!-- own-table: end -->")[0]
+    )
+    tracked = " ".join(e.python for e in entries) + own
     for module in devices.modules():
         assert f"devices/{module.lower()}.py" in tracked, module
     for entry in entries:

@@ -144,6 +144,12 @@ def user_codes(record: DeviceRecord) -> dict[str, str]:
     return {}
 
 
+def check_attr(record: DeviceRecord, name: str, value: str) -> None:
+    """Perl: IT_Attr (userV1setCodes)."""
+    if name == "userV1setCodes":
+        check_user_codes(value)
+
+
 def check_user_codes(text: str) -> None:
     """Perl: IT_Attr userV1setCodes: the check of the attribute value."""
     for item in text.split():
@@ -700,4 +706,5 @@ register(
     define=define,
     set_=set_,
     commands=commands,
+    attr=check_attr,
 )

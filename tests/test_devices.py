@@ -28,9 +28,9 @@ def test_registry() -> None:
 
 def test_routing_follows_fhem_client_order() -> None:
     assert devices.client_module("P14#123") == "SD_UT"
-    # a module that is not ported (Dooya) gives no device, like an unknown module
-    assert devices.client_module("P16#123") == "Dooya"
-    assert devices.decode(DecodedMessage("16", "P16#123", "", "MS")) == []
+    # a module that is not ported (SIGNALduino_un) gives no device, like an unknown module
+    assert devices.client_module("u30#123") == "SIGNALduino_un"
+    assert devices.decode(DecodedMessage("30", "u30#123", "", "MU")) == []
     assert devices.client_module("nothing") is None
 
 

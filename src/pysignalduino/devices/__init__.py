@@ -29,6 +29,7 @@ from ..parser import DecodedMessage
 from ._context import DeviceContext, DeviceRecord, Reading, pstr
 
 __all__ = [
+    "Cover",
     "DeviceContext",
     "DeviceError",
     "DeviceMessage",
@@ -39,7 +40,9 @@ __all__ = [
     "Write",
     "autocreate_threshold",
     "can_send",
+    "check_attributes",
     "client_module",
+    "cover",
     "decode",
     "define",
     "define_params",
@@ -49,6 +52,7 @@ __all__ = [
     "run_timers",
     "set_commands",
     "set_device",
+    "take_writes",
 ]
 
 
@@ -115,8 +119,32 @@ class SetResult:
 Definer = Callable[[DeviceContext, list[str]], DeviceRecord]
 # Perl: <module>_Set. Gets the device, the command and its arguments.
 Setter = Callable[[DeviceContext, DeviceRecord, str, list[str]], SetResult]
+# Perl: <module>_Attr for one attribute: raises DeviceError for a bad value, returns the
+# attributes to set (the given one, plus what FHEM's AttrFn changes besides), or None for just the given one.
+AttrCheck = Callable[[DeviceRecord, str, str], dict[str, str] | None]
 # Perl: <module>_Set with "?": the commands of a device (FHEM's set list, without :noArg etc.).
 Commands = Callable[[DeviceRecord], list[str]]
+
+
+@dataclass(frozen=True)
+class Cover:
+    """How a shutter module maps to a cover: open/close/stop commands and the position.
+
+    ``closed_percent`` gives 0 (open) .. 100 (closed) or None if unknown;
+    ``position`` gives the set words for a position (percent closed), None if
+    the device cannot drive to a position; ``moving`` gives "opening",
+    "closing" or None. ``applies`` says if a device of the module is a cover
+    (SOMFY: not remotes and switches).
+    """
+
+    open_cmd: str
+    close_cmd: str
+    stop_cmd: str | None
+    closed_percent: Callable[[DeviceRecord], int | None]
+    position: Callable[[DeviceRecord, int], list[str] | None] | None = None
+    moving: Callable[[DeviceRecord], str | None] | None = None
+    applies: Callable[[DeviceRecord], bool] | None = None
+
 
 # Perl: SD_Clients $clientlist (the order FHEM's Dispatch tries the modules)
 CLIENT_ORDER = (
@@ -176,6 +204,8 @@ class _Module:
     setter: Setter | None = None
     commands: Commands | None = None
     sends: bool = True
+    cover: Cover | None = None
+    attr: AttrCheck | None = None
 
 
 _MODULES: dict[str, _Module] = {}
@@ -207,6 +237,8 @@ def register(
     set_: Setter | None = None,
     commands: Commands | None = None,
     sends: bool = True,
+    cover: Cover | None = None,
+    attr: AttrCheck | None = None,
 ) -> None:
     """Register the decoder of a client module (name as in FHEM, e.g. ``SD_WS``).
 
@@ -217,7 +249,8 @@ def register(
     here they are device attributes of those names. ``define``, ``set_`` and
     ``commands`` are the module's DefFn and SetFn, for modules that can send.
     ``sends=False``: the set commands only change readings, nothing goes on air
-    (FLAMINGO smoke alarms: never sent to).
+    (FLAMINGO smoke alarms: never sent to). ``cover``: the module drives
+    shutters (see :class:`Cover`). ``attr``: the module's AttrFn (value checks).
     """
     thresholds = []
     for pattern, threshold in (autocreate or {}).items():
@@ -232,6 +265,8 @@ def register(
         set_,
         commands,
         sends,
+        cover,
+        attr,
     )
 
 
@@ -332,6 +367,41 @@ def set_device(ctx: DeviceContext, device_id: str, command: str, *args: str) -> 
     return entry.setter(ctx, record, command, list(args))
 
 
+def cover(ctx: DeviceContext, device_id: str) -> Cover | None:
+    """The cover description of a device, None if it is no shutter."""
+    _load_builtin()
+    record = ctx.get(device_id)
+    entry = _MODULES.get(record.module) if record is not None else None
+    if record is None or entry is None or entry.cover is None:
+        return None
+    if entry.cover.applies is not None and not entry.cover.applies(record):
+        return None
+    return entry.cover
+
+
+# Perl: fhem.pl CommandAttr for a client module (the AttrFn checks)
+def check_attributes(ctx: DeviceContext, device_id: str, attributes: dict[str, str]) -> dict[str, str]:
+    """FHEM's ``attr <device> <name> <value>`` for each attribute: the attributes to store.
+
+    Raises DeviceError with FHEM's message for a value the module refuses. Does
+    not change the device.
+    """
+    _load_builtin()
+    record = ctx.get(device_id)
+    entry = _MODULES.get(record.module) if record is not None else None
+    if record is None or entry is None or entry.attr is None:
+        return dict(attributes)
+    result: dict[str, str] = {}
+    probe = DeviceRecord(record.device_id, record.module, dict(record.attributes), record.readings, record.internals)
+    for name, value in attributes.items():
+        changed = entry.attr(probe, name, value) or {name: value}
+        probe.attributes.update(changed)
+        result.update(changed)
+    for name, value in attributes.items():
+        result.setdefault(name, value)
+    return result
+
+
 def define_params(module: str) -> tuple[str, ...]:
     """Attribute names of the extra words of the module's FHEM ``define`` (empty if none)."""
     _load_builtin()
@@ -373,3 +443,10 @@ def run_timers(context: DeviceContext | None = None) -> list[DeviceMessage]:
         for record, values in ctx.due_timers()
         if values
     ]
+
+
+def take_writes(context: DeviceContext | None = None) -> list[tuple[str, Write]]:
+    """The writes the timers queued since the last call, as (device id, write); send them with ``Signalduino.write``."""
+    ctx = context if context is not None else _DEFAULT_CONTEXT
+    writes, ctx.outbox[:] = list(ctx.outbox), []
+    return writes

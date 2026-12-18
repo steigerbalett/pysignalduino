@@ -98,12 +98,31 @@ the readings it changed:
 
 ```python
 ctx = devices.DeviceContext()
-devices.define(ctx, "IT", "F0FFFFFF0F 0F F0")          # define <name> IT ...
-devices.set_commands(ctx, "IT_F0FFFFFF0F")             # ['off', 'on']
+devices.define(ctx, "IT", "F0FFFFFF0F 0F F0")  # define <name> IT ...
+devices.set_commands(ctx, "IT_F0FFFFFF0F")  # ['off', 'on']
 result = devices.set_device(ctx, "IT_F0FFFFFF0F", "on")
 for write in result.writes:
-    sd.write(write.fn, write.msg)                      # sendMsg P3#isF0FFFFFF0F0F#R6
+    sd.write(write.fn, write.msg)  # sendMsg P3#isF0FFFFFF0F0F#R6
 ```
+
+Shutters (receive and send): SOMFY (RTS, rolling code in the readings),
+Dooya, SD_Rojaflex, KOPP_FC (Kopp Free Control), SD_Keeloq (JaroLift, enjoy
+motors, ...; decrypting and sending needs the manufacturer keys as
+attributes), Siro and Fernotron. SOMFY and Dooya follow the position by drive
+time (`drive-down-time-to-100` ...), as in FHEM. Timers that send (the stop at
+the end of a timed move) queue their writes; send them after `run_timers`:
+
+```python
+for device in devices.run_timers(ctx):
+    ...
+for device_id, write in devices.take_writes(ctx):
+    sd.write(write.fn, write.msg)
+ctx.next_due()  # when the next timer is due (run it then for an exact stop)
+```
+
+`devices.cover(ctx, device_id)` describes a shutter (open/close/stop
+commands, position as percent closed), `devices.check_attributes` runs the
+module's attribute checks (FHEM's AttrFn).
 
 FHEM's SetExtensions (`on-for-timer` done by FHEM, `blink`, ...) are not
 ported; Home Assistant has its own timers. See UPSTREAM.md, Known differences.

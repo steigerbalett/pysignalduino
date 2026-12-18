@@ -58,6 +58,12 @@ def define(ctx: DeviceContext, words: list[str]) -> DeviceRecord:
     return record
 
 
+def check_attr(record: DeviceRecord, name: str, value: str) -> None:
+    """Perl: SD_BELL_Attr (model)."""
+    if name == "model":
+        check_model(record, value)
+
+
 def check_model(record: DeviceRecord, model: str) -> None:
     """Perl: Attr model: the HEX-Value of the DEF must fit the model."""
     code = str(record.internals.get("DEF", "")).split(" ")[1:2]
@@ -187,4 +193,5 @@ register(
     define=define,
     set_=set_,
     commands=commands,
+    attr=check_attr,
 )

@@ -3,7 +3,7 @@
 
 Usage::
 
-    python tools/upstream_status.py ../RFFHEM [--fhem ../fhem-mirror] [--markdown report.md]
+    python tools/upstream_status.py ../RFFHEM [--fhem ../fhem-mirror] [--keeloq ../SD_Keeloq] [--markdown report.md]
 
 Exit code 0 when nothing changed, 1 when there is something to port.
 The RFFHEM checkout needs the history back to the recorded commits.
@@ -83,6 +83,7 @@ def main() -> int:
         "--update-generated", action="store_true", help="set the commit of the generated rows to RFFHEM HEAD first"
     )
     parser.add_argument("--fhem", type=Path, help="fhem-mirror checkout, for the FHEM core client modules")
+    parser.add_argument("--keeloq", type=Path, help="fhem/SD_Keeloq checkout")
     args = parser.parse_args()
 
     head = _git(args.rffhem, "rev-parse", "HEAD").strip()
@@ -94,6 +95,10 @@ def main() -> int:
         fhem_head = _git(args.fhem, "rev-parse", "HEAD").strip()
         lines += [f"fhem-mirror master is at `{fhem_head}`.", ""]
         todo += _report(args.fhem, read_table(name="fhem"), "https://github.com/fhem/fhem-mirror", lines)
+    if args.keeloq:
+        keeloq_head = _git(args.keeloq, "rev-parse", "HEAD").strip()
+        lines += [f"SD_Keeloq master is at `{keeloq_head}`.", ""]
+        todo += _report(args.keeloq, read_table(name="keeloq"), "https://github.com/fhem/SD_Keeloq", lines)
     if not todo:
         lines.append("Nothing to port: no mapped file changed.")
     report = "\n".join(lines) + "\n"

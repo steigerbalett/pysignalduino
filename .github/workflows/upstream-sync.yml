@@ -1,7 +1,7 @@
 name: Upstream sync
 
 # Weekly: regenerate protocols.json and the golden test data from RFFHEM and
-# SIGNALduino_TOOL, list the Perl files (RFFHEM and fhem-mirror) that changed since UPSTREAM.md and
+# SIGNALduino_TOOL, list the Perl files (RFFHEM, fhem-mirror and SD_Keeloq) that changed since UPSTREAM.md and
 # open (or update) one pull request. CI runs the tests on it.
 
 on:
@@ -30,6 +30,7 @@ jobs:
           git clone -q --filter=blob:none https://github.com/RFD-FHEM/RFFHEM ../RFFHEM
           git clone -q --depth 1 https://github.com/RFD-FHEM/SIGNALduino_TOOL ../SIGNALduino_TOOL
           git clone -q --filter=blob:none --no-checkout https://github.com/fhem/fhem-mirror ../fhem-mirror
+          git clone -q --filter=blob:none https://github.com/fhem/SD_Keeloq ../SD_Keeloq
       - name: Regenerate data
         run: |
           python tools/export_data_pm.py ../RFFHEM
@@ -38,7 +39,7 @@ jobs:
       - name: Report
         id: report
         run: |
-          python tools/upstream_status.py ../RFFHEM --fhem ../fhem-mirror --update-generated --markdown "${RUNNER_TEMP}/report.md" || echo "todo=1" >> "$GITHUB_OUTPUT"
+          python tools/upstream_status.py ../RFFHEM --fhem ../fhem-mirror --keeloq ../SD_Keeloq --update-generated --markdown "${RUNNER_TEMP}/report.md" || echo "todo=1" >> "$GITHUB_OUTPUT"
       - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
           # A PR opened with GITHUB_TOKEN does not start the CI workflow; a

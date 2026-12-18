@@ -34,6 +34,14 @@ KNOWN_DIFFERENT: dict[tuple[str, str, str], str] = {
         for dmsg in ("i69E492", "i69E498", "i69E494")
     },
     ("SD_Device_ProtocolList", "62", "i415703"): "needs attribute userV1setCodes on:01 (the comment says so)",
+    **{
+        ("SD_Device_ProtocolList", pid, dmsg): "Siro is an own implementation (98_Siro.pm has no license), own readings"
+        for pid, dmsg in (("72", "P72#5B41708154"), ("72.1", "P72#5B4170811E"))
+    },
+    **{
+        ("SD_Device_ProtocolList", "88", dmsg): "older SD_Keeloq: user_modus/user_info also for enjoy_motors_HS"
+        for dmsg in ("P88#31EB8B8A008B48058", "P88#54F58AA3008B48038", "P88#CBDA84D2008B48018")
+    },
 }
 
 

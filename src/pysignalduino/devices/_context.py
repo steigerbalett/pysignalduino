@@ -81,6 +81,8 @@ class DeviceContext:
         self.timers: dict[tuple[str, str], tuple[float, Callable[[DeviceRecord, float], list[tuple[str, Any]]]]] = {}
         # Perl: what a module keeps in $modules{X}{defptr}{...} besides the devices (SD_BELL doubleCode)
         self.module_data: dict[str, dict[str, Any]] = {}
+        # (device id, Write) a timer sends (the stop at the end of a timed move); see devices.take_writes
+        self.outbox: list[tuple[str, Any]] = []
 
     def io_attr(self, name: str, default: Any = None) -> Any:
         return self.io_attributes.get(name, default)
@@ -114,6 +116,10 @@ class DeviceContext:
     ) -> None:
         """Perl: RemoveInternalTimer + InternalTimer. ``func`` returns the readings it updated."""
         self.timers[(record.device_id, name)] = (when, func)
+
+    def next_due(self) -> float | None:
+        """When the next timer is due (None: no timer)."""
+        return min((when for when, _ in self.timers.values()), default=None)
 
     def due_timers(self, now: float | None = None) -> list[tuple[DeviceRecord, list[tuple[str, Any]]]]:
         """Run the timers that are due; returns each device with the readings its timer updated.

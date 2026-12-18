@@ -68,6 +68,12 @@ def define(ctx: DeviceContext, words: list[str]) -> DeviceRecord:
     return record
 
 
+def check_attr(record: DeviceRecord, name: str, value: str) -> None:
+    """Perl: FS10_Attr."""
+    if name == "repetition":
+        check_repetition(value)
+
+
 def check_repetition(value: str) -> None:
     """Perl: Attr repetition."""
     if not re.fullmatch(r"[1-9]", value):
@@ -184,4 +190,5 @@ register(
     define=define,
     set_=set_,
     commands=commands,
+    attr=check_attr,
 )

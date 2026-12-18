@@ -33,6 +33,7 @@ Upstream: https://github.com/RFD-FHEM/RFFHEM (GPL-3.0)
 | FHEM/14_SD_BELL.pm | src/pysignalduino/devices/sd_bell.py | 8b71e510d671682df07466ef58becda159698732 |
 | FHEM/10_FS10.pm | src/pysignalduino/devices/fs10.py | 8b71e510d671682df07466ef58becda159698732 |
 | FHEM/14_FLAMINGO.pm | src/pysignalduino/devices/flamingo.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/10_SD_Rojaflex.pm | src/pysignalduino/devices/sd_rojaflex.py | 8b71e510d671682df07466ef58becda159698732 |
 | lib/FHEM/Devices/SIGNALduino/SD_Clients.pm | src/pysignalduino/devices/__init__.py (CLIENT_ORDER, MATCHLIST) | 8b71e510d671682df07466ef58becda159698732 |
 | t/FHEM/*/testData.json | tests/golden/rffhem/ (copied by tools/import_testdata.py) | 8b71e510d671682df07466ef58becda159698732 |
 <!-- upstream-table: end -->
@@ -57,7 +58,36 @@ Some client modules are not part of RFFHEM but of FHEM itself
 | fhem/FHEM/14_SD_RSL.pm | src/pysignalduino/devices/sd_rsl.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 | fhem/FHEM/43_RFXX10REC.pm | src/pysignalduino/devices/rfxx10rec.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 | fhem/FHEM/36_PCA301.pm | src/pysignalduino/devices/pca301.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/10_SOMFY.pm | src/pysignalduino/devices/somfy.py, src/pysignalduino/devices/_drive.py (position logic) | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/98_Dooya.pm | src/pysignalduino/devices/dooya.py, src/pysignalduino/devices/_drive.py (position logic) | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/10_KOPP_FC.pm | src/pysignalduino/devices/kopp_fc.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 <!-- fhem-table: end -->
+
+## Other sources
+
+SD_Keeloq left RFFHEM in January 2020 (RFFHEM #776) for its own repository
+https://github.com/fhem/SD_Keeloq (part of the SIGNALduino project, GPL).
+`upstream_status.py --keeloq ../SD_Keeloq` checks it.
+
+<!-- keeloq-table: start -->
+| Perl file | Python module | Ported up to commit |
+|-----------|---------------|---------------------|
+| FHEM/14_SD_Keeloq.pm | src/pysignalduino/devices/sd_keeloq.py | 4067c9ff6f8f916a253b0da95013934213f72833 |
+<!-- keeloq-table: end -->
+
+## Own implementations
+
+These client modules exist for FHEM, but outside the FHEM repositories and
+without a license that allows a port. They are written anew from the
+protocol; devices and readings follow the FHEM module where it is known.
+There is no upstream to follow.
+
+<!-- own-table: start -->
+| FHEM module | Python module | Written from |
+|-------------|---------------|--------------|
+| 98_Siro.pm (forum, Byte09/Dr.Smag) | src/pysignalduino/devices/siro.py | Data.pm P72, the command bytes from the FHEM forum, the P16 layout |
+| 10_Fernotron.pm (zwiebert/tronferno-fhem, no license) | src/pysignalduino/devices/fernotron.py | the Fernotron protocol of zwiebert/tronferno-mcu (GPL-3.0), the FHEM module documentation |
+<!-- own-table: end -->
 
 ## Client modules
 
@@ -132,5 +162,23 @@ These parts of FHEM SIGNALduino have no place outside FHEM:
 - IT: the attribute hooks (`model ev1527`, `itswitch_CHN`, `userV1setCodes`)
   are read from the attributes when needed; the timed V3 dim command (FHEM:
   "NOT Implemented now") is refused.
+- SOMFY / Dooya: only the SIGNALduino path (no CUL `Y` commands, no
+  `switch_rfmode`, `symbol-length`). `disabledForIntervals` is not ported
+  (`disable` is). Changing `positionInverse` does not convert the readings at
+  once (FHEM's AttrFn does), the next update does. The position logic both
+  modules carry is one module, `_drive.py`; Dooya's text in `exact`
+  ("closed", numeric 0 in Perl) is kept. `autoStoreRollingCode` keeps the
+  copy in the context instead of FHEM's uniqueID file.
+- Timers that send (the stop of a timed SOMFY/Dooya move, SD_Rojaflex `pct`
+  and `clearfav`) put the write into `ctx.outbox`; `devices.take_writes`
+  hands them to the caller.
+- KOPP_FC: the block counter `blkctr` is kept on the sending device (FHEM's
+  `SIGNALduino_Write` looks the device up by key code and finds none for the
+  stop key F7 and long presses). A command without key code (for example
+  `bottom` without keycode2) raises `DeviceError`, FHEM sends an empty code.
+- SD_Keeloq: the FHEMWEB interface (`UI`, `ShowIcons`, `ChannelNames`,
+  `DDSelected`) is not ported. A JaroLift set without channel uses
+  `ChannelFixed`. The attribute `RollingCodes` is read with a pattern, not
+  Perl's eval.
 - SD_GT `checkVersion` loops over as many messages as it found codes (Perl
   quirk), kept.

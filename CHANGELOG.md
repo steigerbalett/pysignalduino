@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.4.0
+
+Phase 5 of the port plan: shutters and drives.
+
+- Ported from FHEM (fhem-mirror 07b4f60): SOMFY (SIGNALduino path; rolling
+  code and key in the readings, remotes with `rawDevice`, switches), Dooya,
+  KOPP_FC. The position logic by drive time both carry is one module
+  (`devices/_drive.py`).
+- Ported from RFFHEM 8b71e51: SD_Rojaflex.
+- Ported from fhem/SD_Keeloq 4067c9f (SD_Keeloq left RFFHEM in 2020; new
+  table in UPSTREAM.md, `upstream_status.py --keeloq`): JaroLift and the
+  HCS300/301 remotes, KeeLoq cipher.
+- Own implementations (no licensed source): Siro (P72) and Fernotron (P82),
+  listed in UPSTREAM.md.
+- `devices.take_writes` (writes of timers), `DeviceContext.next_due`,
+  `devices.cover` (shutter description for an integration),
+  `devices.check_attributes` (the modules' AttrFn; also for IT
+  `userV1setCodes`, FS10 `repetition`, SD_BELL `model`).
+
 ## 0.3.0
 
 Phase 4 of the port plan: switches, remotes and doorbells, receive and send.
