@@ -25,6 +25,8 @@ Python 3.13 or newer.
 # decode raw messages (from a FHEM log, for example)
 pysignalduino decode "MS;P1=-372;P2=1098;P3=376;P4=-1096;P5=-6712;D=352121343421343421212121212121343434213421342134212134213421;CP=3;SP=5;R=73;m2;"
 
+# list the devices of fhem.cfg that can be taken over
+pysignalduino fhem-import fhem.cfg log/fhem.save
 # show what the SIGNALduino receives (ESP over TCP, USB stick)
 pysignalduino listen 192.168.1.20:23
 pysignalduino listen /dev/ttyUSB0@57600 --unknown
@@ -129,6 +131,12 @@ CUL_FHTTK (FHT80TF window contacts), WMBUS (Wireless M-Bus water, heat, gas
 and electricity meters in modes S, T and C; encrypted meters need the
 attribute `AESkey` and `pip install pysignalduino[wmbus]`) and IFB (Funkbus
 remotes of Berker, Gira, Jung; receive only).
+
+Moving from FHEM: `pysignalduino fhem-import fhem.cfg log/fhem.save` lists the
+devices of the ported modules with their device id; `fhem_import.read_fhem`
+gives them with attributes, room, alias and readings (the SOMFY rolling code,
+the SD_Keeloq counters), so an integration can take them over without
+teaching the motors again.
 
 FHEM's SetExtensions (`on-for-timer` done by FHEM, `blink`, ...) are not
 ported; Home Assistant has its own timers. See UPSTREAM.md, Known differences.

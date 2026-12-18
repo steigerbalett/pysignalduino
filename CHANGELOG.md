@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0
+
+Phase 7 of the port plan: moving from FHEM.
+
+- `pysignalduino.fhem_import`: reads fhem.cfg (`define`, `attr`, continued
+  lines, `;;`) and the statefile (`setstate` readings) and returns the
+  devices of the ported modules with device id, attributes without FHEM's own
+  (`room`, `icon`, ...), room, alias, IODev and readings. Radios, devices of
+  modules that are not ported and refused defines are listed separately.
+- Command `pysignalduino fhem-import fhem.cfg [fhem.save] [--json]`.
+
 ## 0.5.0
 
 Phase 6 of the port plan: heating, Funkbus and Wireless M-Bus.
