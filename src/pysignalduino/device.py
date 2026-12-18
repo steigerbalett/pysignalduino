@@ -292,6 +292,7 @@ class Signalduino:
                 await self._run_task
             self._run_task = None
         await self._close()
+        await self._cancel_spawned()
         self._set_state(DeviceState.CLOSED)
 
     async def reset(self) -> None:
@@ -329,6 +330,7 @@ class Signalduino:
                     with contextlib.suppress(asyncio.CancelledError, OSError, SignalduinoError):
                         await task
                 await self._close()
+                await self._cancel_spawned()
             if self._give_up:
                 # Perl: init retry count reached after reset, or old firmware -> device closed
                 self._running = False
@@ -337,6 +339,14 @@ class Signalduino:
             if self._running:
                 self._set_state(DeviceState.DISCONNECTED)
                 await asyncio.sleep(self.RECONNECT_DELAY)
+
+    async def _cancel_spawned(self) -> None:
+        tasks = list(self._tasks)
+        for task in tasks:
+            task.cancel()
+        for task in tasks:
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
 
     async def _close(self) -> None:
         self._initialized.clear()
