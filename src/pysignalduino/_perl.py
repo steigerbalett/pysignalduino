@@ -105,3 +105,12 @@ def join(values: Sequence[str | int | None]) -> str:
 def binstr(number: int, width: int) -> str:
     """``sprintf("%0${width}b", $number)``."""
     return format(number, f"0{width}b")
+
+
+def true(value: object) -> bool:
+    """Perl truth: undef, 0, "" and "0" are false; "0.0" and "00" are true."""
+    if value is None:
+        return False
+    if isinstance(value, str):
+        return value not in ("", "0")
+    return bool(value)

@@ -21,8 +21,41 @@ Upstream: https://github.com/RFD-FHEM/RFFHEM (GPL-3.0)
 | lib/FHEM/Devices/SIGNALduino/SD_IO.pm | src/pysignalduino/device.py | 8b71e510d671682df07466ef58becda159698732 |
 | lib/FHEM/Devices/SIGNALduino/SD_CC1101.pm | src/pysignalduino/cc1101.py | 8b71e510d671682df07466ef58becda159698732 |
 | FHEM/00_SIGNALduino.pm | src/pysignalduino/parser.py (Parse_*, PatternExists, IdList, filter), src/pysignalduino/device.py (Read, Write, queue, Get, Set), src/pysignalduino/send.py (Set_sendMsg, XmitLimitCheck), src/pysignalduino/cc1101.py (Check*Response) | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_WS.pm | src/pysignalduino/devices/sd_ws.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_WS07.pm | src/pysignalduino/devices/sd_ws07.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_WS09.pm | src/pysignalduino/devices/sd_ws09.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_Hideki.pm | src/pysignalduino/devices/hideki.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/41_OREGON.pm | src/pysignalduino/devices/oregon.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_AS.pm | src/pysignalduino/devices/sd_as.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_WS_Maverick.pm | src/pysignalduino/devices/sd_ws_maverick.py | 8b71e510d671682df07466ef58becda159698732 |
+| lib/FHEM/Devices/SIGNALduino/SD_Clients.pm | src/pysignalduino/devices/__init__.py (CLIENT_ORDER, MATCHLIST) | 8b71e510d671682df07466ef58becda159698732 |
 | t/FHEM/*/testData.json | tests/golden/rffhem/ (copied by tools/import_testdata.py) | 8b71e510d671682df07466ef58becda159698732 |
 <!-- upstream-table: end -->
+
+## FHEM core modules
+
+Some client modules are not part of RFFHEM but of FHEM itself
+(https://github.com/fhem/fhem-mirror, GPL-2.0-or-later, which allows GPL-3.0).
+`upstream_status.py --fhem ../fhem-mirror` checks them the same way.
+
+<!-- fhem-table: start -->
+| Perl file | Python module | Ported up to commit |
+|-----------|---------------|---------------------|
+| fhem/FHEM/14_CUL_TCM97001.pm | src/pysignalduino/devices/cul_tcm97001.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/36_LaCrosse.pm | src/pysignalduino/devices/lacrosse.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/14_CUL_WS.pm | src/pysignalduino/devices/cul_ws.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/14_CUL_TX.pm | src/pysignalduino/devices/cul_tx.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/15_CUL_EM.pm | src/pysignalduino/devices/cul_em.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/19_Revolt.pm | src/pysignalduino/devices/revolt.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+<!-- fhem-table: end -->
+
+## Client modules
+
+A ported module registers its decoder with `pysignalduino.devices.register`
+(FHEM `Match`, `autocreateThreshold`, the words of its `define`). The words
+after the code of a FHEM `define` (CUL_WS `corr1`..`corr4`, CUL_TX `corr
+minsecs`, CUL_EM `corr1 corr2 CostPerUnit BasicFeePerMonth`, LaCrosse
+`corr1 corr2`) are device attributes of the same names here.
 
 Test data from SIGNALduino_TOOL (`FHEM/lib/SD_Device_ProtocolList.json`,
 https://github.com/RFD-FHEM/SIGNALduino_TOOL) is recorded in
@@ -32,8 +65,8 @@ https://github.com/RFD-FHEM/SIGNALduino_TOOL) is recorded in
 
 These parts of FHEM SIGNALduino have no place outside FHEM:
 
-- `SD_Clients.pm`, `SD_Matchlist.pm`: FHEM's client module list. The client
-  modules (SD_WS, SD_UT, ...) are ported separately (Phase 3 of the plan).
+- `SD_Matchlist.pm`: FHEM's module autoloading. `SD_Clients.pm` only gives
+  the order of the client modules (see above).
 - `SD_Logger.pm`: Python logging is used; FHEM verbose 1-5 map to ERROR,
   WARNING, INFO, DEBUG and level 5.
 - `SD_Firmware.pm`, `set flash`: flashing the firmware.
@@ -51,3 +84,17 @@ These parts of FHEM SIGNALduino have no place outside FHEM:
   `Mc` invert the polarity. Kept, same reason.
 - Perl iterates hashes in random order; where that order changes the result
   (filter functions, pattern search ties), the port uses sorted keys.
+- Devices are defined on their first message, as FHEM's autocreate does; the
+  integration decides when to offer them (`autocreate_threshold`).
+  `disableCreateUndefDevice` of the IO device and `ignoreTypes` of autocreate
+  are left to the integration.
+- LaCrosse: FHEM creates devices only during `LaCrossePairForSec`; here like
+  every other module. `set replaceBatteryForSec` is `lacrosse.replace_battery`.
+- CUL_TCM97001: the `CUL_TCM97001_Unknown` collector device is not ported; an
+  unknown message is dropped.
+- CUL_WS: a code cannot be bound to one receiver (`attr IODev`), a code is one
+  device for all radios.
+- Upstream quirks are kept, with a comment: LaCrosse `$typeNumber = 5 && ...`
+  (voltage for every type, debug never), CUL_WS KS300 ignores the sign of the
+  temperature, the CUL_TCM97001 ABS700 deviation check reads the readings of the
+  IO device (so it never applies).

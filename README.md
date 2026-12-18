@@ -65,6 +65,30 @@ asyncio.run(main())
 | attr `rfmode`, `set rfmodeTemp/rfmodeRestore` | `set_rfmode()`, `set_rfmode(..., volatile=True)`, `restore_rfmode()` |
 | `get rawmsg` | `SignalduinoParser().parse_raw(...)` |
 
+### Devices (FHEM client modules)
+
+`pysignalduino.devices` turns a dmsg into devices and readings, as FHEM's
+client modules do. The module is chosen like FHEM's Dispatch does it (first
+`Match` in the order of SD_Clients.pm). A `DeviceContext` holds the devices
+with their attributes, readings and internals; keep one per installation and
+call `run_timers` every few seconds.
+
+```python
+from pysignalduino import devices
+
+ctx = devices.DeviceContext(io_attributes={"longids": "0"})
+sd = Signalduino("192.168.1.20:23", on_message=lambda m: print(devices.decode(m, ctx)))
+# [DeviceMessage(device_id='SD_WS07_TH_1', module='SD_WS07', model='SD_WS07_TH',
+#   values=(Value('state', 'T: 21.3 H: 54'), Value('temperature', 21.3), ...))]
+ctx.devices["SD_WS07_TH_1"].attributes["offset-temp"] = "-0.5"  # attr ... offset-temp
+```
+
+Ported (receive): SD_WS, SD_WS07, SD_WS09, SD_WS_Maverick, SD_AS, Hideki,
+OREGON, CUL_TCM97001, CUL_WS, CUL_TX, CUL_EM, LaCrosse, Revolt. Readings and
+attributes have FHEM's names; the words of a FHEM `define` after the code are
+attributes too (`devices.define_params("CUL_WS")` gives `corr1`..`corr4`).
+Messages of a module that is not ported yet give no devices.
+
 Logging: FHEM verbose 1-4 are ERROR, WARNING, INFO and DEBUG of the logger
 `pysignalduino`; verbose 5 is level 5.
 
@@ -84,6 +108,7 @@ src/pysignalduino/
   send.py               00_SIGNALduino.pm: Set_sendMsg, XmitLimitCheck
   cc1101.py             SD_CC1101.pm: CC1101 registers and settings
   cli.py                command line tool
+  devices/              FHEM client modules: one file per .pm (14_SD_WS.pm -> sd_ws.py)
 tools/
   export_data_pm.py     Data.pm -> protocols.json (no Perl needed)
   import_testdata.py    copies FHEM's test data into tests/golden/
@@ -108,7 +133,8 @@ git clone https://github.com/RFD-FHEM/RFFHEM ../RFFHEM
 git clone https://github.com/RFD-FHEM/SIGNALduino_TOOL ../SIGNALduino_TOOL
 python tools/export_data_pm.py ../RFFHEM
 python tools/import_testdata.py --rffhem ../RFFHEM --sdtool ../SIGNALduino_TOOL
-python tools/upstream_status.py ../RFFHEM
+git clone --filter=blob:none --no-checkout https://github.com/fhem/fhem-mirror ../fhem-mirror
+python tools/upstream_status.py ../RFFHEM --fhem ../fhem-mirror
 pytest
 ```
 
@@ -127,6 +153,8 @@ ruff check . && ruff format --check . && mypy
 
 ## License
 
-GPL-3.0-or-later, like RFFHEM, whose code and data this is a port of.
+GPL-3.0-or-later, like RFFHEM, whose code and data this is a port of. The
+FHEM core modules in `devices/` (CUL_*, LaCrosse, Revolt) are ported from FHEM
+(GPL-2.0-or-later).
 Authors of the original: S. Butzek (Sidey), Ralf9, HomeAutoUser,
 elektron-bbs and the RFD-FHEM contributors.

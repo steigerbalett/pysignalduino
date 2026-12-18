@@ -3,7 +3,7 @@
 
 Usage::
 
-    python tools/upstream_status.py ../RFFHEM [--markdown report.md]
+    python tools/upstream_status.py ../RFFHEM [--fhem ../fhem-mirror] [--markdown report.md]
 
 Exit code 0 when nothing changed, 1 when there is something to port.
 The RFFHEM checkout needs the history back to the recorded commits.
@@ -30,9 +30,10 @@ class Entry:
     commit: str
 
 
-def read_table(path: Path = UPSTREAM) -> list[Entry]:
+def read_table(path: Path = UPSTREAM, name: str = "upstream") -> list[Entry]:
+    """Rows of one table: ``upstream`` (RFFHEM) or ``fhem`` (fhem-mirror)."""
     text = path.read_text(encoding="utf-8")
-    table = text.split("<!-- upstream-table: start -->", 1)[1].split("<!-- upstream-table: end -->", 1)[0]
+    table = text.split(f"<!-- {name}-table: start -->", 1)[1].split(f"<!-- {name}-table: end -->", 1)[0]
     return [Entry(m["perl"], m["python"], m["commit"]) for line in table.splitlines() if (m := _ROW.match(line))]
 
 
@@ -56,22 +57,11 @@ def update_generated(head: str, path: Path = UPSTREAM) -> None:
     path.write_text("".join(lines), encoding="utf-8")
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("rffhem", type=Path)
-    parser.add_argument("--markdown", type=Path, help="write a report for the pull request")
-    parser.add_argument(
-        "--update-generated", action="store_true", help="set the commit of the generated rows to RFFHEM HEAD first"
-    )
-    args = parser.parse_args()
-
-    head = _git(args.rffhem, "rev-parse", "HEAD").strip()
-    if args.update_generated:
-        update_generated(head)
-    lines = [f"RFFHEM master is at `{head}`.", ""]
+def _report(repo: Path, entries: list[Entry], url: str, lines: list[str]) -> int:
+    head = _git(repo, "rev-parse", "HEAD").strip()
     todo = 0
-    for entry in read_table():
-        commits = changes(args.rffhem, entry)
+    for entry in entries:
+        commits = changes(repo, entry)
         if not commits:
             continue
         todo += 1
@@ -80,8 +70,30 @@ def main() -> int:
         lines.append(f"Changed since `{entry.commit[:12]}`:")
         lines.extend(f"- {c}" for c in commits)
         lines.append("")
-        lines.append(f"Diff: https://github.com/RFD-FHEM/RFFHEM/compare/{entry.commit[:12]}...{head[:12]}")
+        lines.append(f"Diff: {url}/compare/{entry.commit[:12]}...{head[:12]}")
         lines.append("")
+    return todo
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("rffhem", type=Path)
+    parser.add_argument("--markdown", type=Path, help="write a report for the pull request")
+    parser.add_argument(
+        "--update-generated", action="store_true", help="set the commit of the generated rows to RFFHEM HEAD first"
+    )
+    parser.add_argument("--fhem", type=Path, help="fhem-mirror checkout, for the FHEM core client modules")
+    args = parser.parse_args()
+
+    head = _git(args.rffhem, "rev-parse", "HEAD").strip()
+    if args.update_generated:
+        update_generated(head)
+    lines = [f"RFFHEM master is at `{head}`.", ""]
+    todo = _report(args.rffhem, read_table(), "https://github.com/RFD-FHEM/RFFHEM", lines)
+    if args.fhem:
+        fhem_head = _git(args.fhem, "rev-parse", "HEAD").strip()
+        lines += [f"fhem-mirror master is at `{fhem_head}`.", ""]
+        todo += _report(args.fhem, read_table(name="fhem"), "https://github.com/fhem/fhem-mirror", lines)
     if not todo:
         lines.append("Nothing to port: no mapped file changed.")
     report = "\n".join(lines) + "\n"

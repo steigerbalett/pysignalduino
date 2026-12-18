@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0
+
+Phase 3 of the port plan: the receive-only sensor modules.
+
+- `pysignalduino.devices`: FHEM's client modules with routing like FHEM's
+  Dispatch (SD_Clients.pm order and each module's `Match`), a `DeviceContext`
+  with devices, attributes, readings, internals and timers, and
+  `autocreate_threshold` / `define_params` for the integration.
+- Ported from RFFHEM 8b71e51: SD_WS (41 protocols), SD_WS07, SD_WS09,
+  SD_WS_Maverick (inactivity timers), SD_AS, Hideki, OREGON.
+- Ported from FHEM (fhem-mirror 07b4f60): CUL_TCM97001, CUL_WS, CUL_TX,
+  CUL_EM, LaCrosse (incl. `replace_battery`), Revolt.
+- Golden tests for the readings of every message in RFFHEM's testData and
+  SD_Device_ProtocolList for these modules (4 list entries are older than the
+  modules and marked).
+- `upstream_status.py --fhem` and the weekly sync also check fhem-mirror.
+- `decode(msg)` now needs a `DeviceContext` for state across messages (without
+  one a shared default context is used).
+
 ## 0.1.0a1
 
 First version: Phase 0 and 1 of the port plan.
