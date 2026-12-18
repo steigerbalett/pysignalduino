@@ -33,6 +33,7 @@ jobs:
       - name: Regenerate data
         run: |
           python tools/export_data_pm.py ../RFFHEM
+          python tools/export_module_data.py ../RFFHEM
           python tools/import_testdata.py --rffhem ../RFFHEM --sdtool ../SIGNALduino_TOOL
       - name: Report
         id: report

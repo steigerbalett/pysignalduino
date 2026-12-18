@@ -1,0 +1,856 @@
+{
+ "source": {
+  "file": "FHEM/14_SD_UT.pm",
+  "variable": "models",
+  "commit": "8b71e510d671682df07466ef58becda159698732",
+  "date": "2026-12-11"
+ },
+ "data": {
+  "Buttons_five": {
+   "011111": "1_fan_low_speed",
+   "111111": "2_fan_medium_speed",
+   "111101": "3_fan_high_speed",
+   "101111": "light_on_off",
+   "111110": "fan_off",
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P29",
+   "Typ": "remote"
+  },
+  "Buttons_six": {
+   "011111": "1_fan_low_speed",
+   "111011": "2_fan_medium_speed",
+   "111101": "3_fan_high_speed",
+   "111110": "fan_off",
+   "101111": "light_on_off",
+   "110111": "light_dimm",
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P29",
+   "Typ": "remote"
+  },
+  "CAME_TOP_432EV": {
+   "1110": "left_button",
+   "1101": "right_button",
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P86",
+   "Typ": "remote"
+  },
+  "Chilitec_22640": {
+   "0010": "brightness_minus",
+   "0100": "power_off",
+   "0110": "flickering_fast",
+   "1000": "power_on",
+   "1010": "flickering_slowly",
+   "1100": "brightness_plus",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P14",
+   "Typ": "remote"
+  },
+  "HS1_868_BS": {
+   "0": "send",
+   "hex_length": [
+    11
+   ],
+   "Protocol": "P69",
+   "Typ": "remote"
+  },
+  "HSM4": {
+   "0111": "button_1",
+   "1011": "button_2",
+   "1110": "button_3",
+   "1101": "button_4",
+   "hex_length": [
+    11
+   ],
+   "Protocol": "P69",
+   "Typ": "remote"
+  },
+  "Krinner_LUMIX": {
+   "0000": "off",
+   "0001": "on",
+   "Protocol": "P92",
+   "hex_length": [
+    8
+   ],
+   "Typ": "remote"
+  },
+  "OR28V": {
+   "000000": "volume_mute",
+   "000010": "power",
+   "000100": "tv_guide",
+   "001000": "volume_minus",
+   "001001": "volume_plus",
+   "001011": "channel_plus",
+   "001100": "channel_minus",
+   "001101": "1",
+   "001110": "2",
+   "001111": "3",
+   "010000": "4",
+   "010001": "5",
+   "010010": "6",
+   "010011": "7",
+   "010100": "8",
+   "010101": "9",
+   "010110": "T",
+   "010111": "0",
+   "011000": "tv_record",
+   "011010": "arrow_up",
+   "011011": "menu",
+   "011100": "tv_play",
+   "011101": "arrow_left",
+   "011110": "ok",
+   "011111": "arrow_right",
+   "100000": "back",
+   "100001": "video_back",
+   "100010": "arrow_down",
+   "100011": "video_forward",
+   "100100": "video_rewind",
+   "100101": "video_play",
+   "100110": "video_fastforward",
+   "100111": "video_record",
+   "101000": "video_stop",
+   "101001": "video_pause",
+   "101111": "info",
+   "110000": "clear",
+   "110001": "tv_list",
+   "110010": "color_red",
+   "110011": "color_green",
+   "110100": "color_yellow",
+   "110101": "color_blue",
+   "110110": "enter",
+   "110111": "*",
+   "111000": "#",
+   "Protocol": "P68",
+   "hex_length": [
+    5
+   ],
+   "Typ": "remote"
+  },
+  "Novy_840029": {
+   "0100": "novy",
+   "0101": "speed_plus",
+   "0110": "speed_minus",
+   "0111010001": "light_on_off",
+   "0111010011": "power_on_off",
+   "hex_length": [
+    3,
+    5
+   ],
+   "Protocol": "P86",
+   "Typ": "remote"
+  },
+  "Novy_840039": {
+   "0101": "fan_plus",
+   "0110": "fan_minus",
+   "0110011010": "fan_right",
+   "0110011101": "fan_left",
+   "0110110011": "cooking_light_dim_minus",
+   "0110110100": "cooking_light_off",
+   "0110110101": "cooking_light_dim_plus",
+   "0110110110": "cooking_light_on",
+   "0110111011": "ambient_light_dim_minus",
+   "0110111100": "ambient_light_off",
+   "0110111101": "ambient_light_dim_plus",
+   "0110111110": "ambient_light_on",
+   "0111001000": "reset_clean_led",
+   "0111001011": "cooking_light_warm",
+   "0111001101": "ambient_light_warm",
+   "0111001110": "cooking_light_cold",
+   "0111010011": "power_on_off",
+   "0111010110": "ambient_light_cold",
+   "hex_length": [
+    3,
+    5
+   ],
+   "Protocol": "P86",
+   "Typ": "remote"
+  },
+  "QUIGG_DMV": {
+   "11101110": "Ch1_on",
+   "11111111": "Ch1_off",
+   "01101100": "Ch2_on",
+   "01111101": "Ch2_off",
+   "10101111": "Ch3_on",
+   "10111110": "Ch3_off",
+   "00101101": "Ch4_on",
+   "00111100": "Ch4_off",
+   "00001111": "Master_on",
+   "00011110": "Master_off",
+   "00010100": "Unknown_up",
+   "00000101": "Unknown_down",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P34",
+   "Typ": "remote"
+  },
+  "xavax": {
+   "10000111": "Ch1_on",
+   "01111000": "Ch1_off",
+   "01001011": "Ch2_on",
+   "10110100": "Ch2_off",
+   "11000011": "Ch3_on",
+   "00111100": "Ch3_off",
+   "00101101": "Ch4_on",
+   "11010010": "Ch4_off",
+   "10100101": "Master_on",
+   "01011010": "Master_off",
+   "hex_length": [
+    10
+   ],
+   "Protocol": "P26",
+   "Typ": "remote"
+  },
+  "TR_502MSV": {
+   "11101110": "Ch1_on",
+   "11111111": "Ch1_off",
+   "01101100": "Ch2_on",
+   "01111101": "Ch2_off",
+   "10101111": "Ch3_on",
+   "10111110": "Ch3_off",
+   "00101101": "Ch4_on",
+   "00111100": "Ch4_off",
+   "00001111": "Master_on",
+   "00011110": "Master_off",
+   "00010100": "dim_up",
+   "00000101": "dim_down",
+   "11110101": "Ch1_dim_up",
+   "11100100": "Ch1_dim_down",
+   "01110111": "Ch2_dim_up",
+   "01100110": "Ch2_dim_down",
+   "10110100": "Ch3_dim_up",
+   "10100101": "Ch3_dim_down",
+   "00110110": "Ch4_dim_up",
+   "00100111": "Ch4_dim_down",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P34",
+   "Typ": "remote"
+  },
+  "RH787T": {
+   "110111": "1_fan_minimum_speed",
+   "110101": "2_fan_low_speed",
+   "101111": "3_fan_medium_low_speed",
+   "100111": "4_fan_medium_speed",
+   "011101": "5_fan_medium_high_speed",
+   "011111": "6_fan_high_speed",
+   "111011": "fan_direction",
+   "111101": "fan_off",
+   "111110": "light_on_off",
+   "101101": "set",
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P83",
+   "Typ": "remote"
+  },
+  "BeEasy_TX": {
+   "01": "down",
+   "10": "up",
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P83",
+   "Typ": "remote"
+  },
+  "TR60C1": {
+   "111110000000": "light_off_fan_off",
+   "110110000000": "light_off_fan_1",
+   "001110000000": "light_off_fan_2",
+   "101110000000": "light_off_fan_3",
+   "011110000000": "light_off_fan_4",
+   "111110001111": "light_on_fan_off",
+   "110110001111": "light_on_fan_1",
+   "001110001111": "light_on_fan_2",
+   "101110001111": "light_on_fan_3",
+   "011110001111": "light_on_fan_4",
+   "11111000": "fan_off",
+   "11011000": "fan_1",
+   "00111000": "fan_2",
+   "10111000": "fan_3",
+   "01111000": "fan_4",
+   "0000": "light_off",
+   "1111": "light_on",
+   "hex_length": [
+    4
+   ],
+   "Protocol": "P104",
+   "Typ": "remote"
+  },
+  "SA_434_1_mini": {
+   "0": "send",
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P81",
+   "Typ": "remote"
+  },
+  "Techmar": {
+   "00001001": "Group_1_on",
+   "00001010": "Group_1_off",
+   "00001111": "Group_2_on",
+   "00010000": "Group_2_off",
+   "00000101": "Group_3_on",
+   "00000110": "Group_3_off",
+   "00001011": "Group_4_on",
+   "00001100": "Group_4_off",
+   "00010001": "Group_5_on",
+   "00010010": "Group_5_off",
+   "00001101": "Group_6_on",
+   "00001110": "Group_6_off",
+   "00000111": "Group_7_on",
+   "00001000": "Group_7_off",
+   "00000001": "Group_8_on",
+   "00000010": "Group_8_off",
+   "00000011": "Group_9_on",
+   "00000100": "Group_9_off",
+   "00010011": "All_on",
+   "00010100": "All_off",
+   "hex_length": [
+    13
+   ],
+   "Protocol": "P95",
+   "Typ": "remote"
+  },
+  "Tedsen_SKX1xx": {
+   "1100": "Button_1",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P46",
+   "Typ": "remote"
+  },
+  "Tedsen_SKX2xx": {
+   "1000": "Button_1",
+   "1010": "Button_2",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P46",
+   "Typ": "remote"
+  },
+  "Tedsen_SKX4xx": {
+   "1000": "Button_1",
+   "1010": "Button_2",
+   "0000": "Button_3",
+   "0010": "Button_4",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P46",
+   "Typ": "remote"
+  },
+  "Tedsen_SKX6xx": {
+   "1000": "Button_1",
+   "1010": "Button_2",
+   "0000": "Button_3",
+   "0010": "Button_4",
+   "1110": "Button_5",
+   "1011": "Button_6",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P46",
+   "Typ": "remote"
+  },
+  "Unitec_47031": {
+   "Protocol": "P30",
+   "hex_length": [
+    3
+   ],
+   "Typ": "switch"
+  },
+  "LED_XM21_0": {
+   "1100": "off",
+   "11111111": "on",
+   "Protocol": "P76",
+   "hex_length": [
+    15,
+    16
+   ],
+   "Typ": "remote"
+  },
+  "SF01_01319004": {
+   "1100": "plus",
+   "1010": "minus",
+   "1101": "interval",
+   "1110": "light_on_off",
+   "1001": "delay",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P86",
+   "Typ": "remote"
+  },
+  "SF01_01319004_Typ2": {
+   "0100": "plus",
+   "0010": "minus",
+   "0101": "interval",
+   "0110": "light_on_off",
+   "0001": "delay",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P86",
+   "Typ": "remote"
+  },
+  "KL_RF01": {
+   "0001": "light_color_cold_white",
+   "0010": "night_mode",
+   "0100": "on",
+   "0110": "alternating_full_luminosity",
+   "1000": "full_brightness",
+   "1001": "off",
+   "1010": "light_color_warm_white",
+   "1100": "dimdown",
+   "1110": "dimup",
+   "Protocol": "P93",
+   "hex_length": [
+    9
+   ],
+   "Typ": "remote"
+  },
+  "MD_2003R": {
+   "Protocol": "P91",
+   "hex_length": [
+    9
+   ],
+   "Typ": "gas"
+  },
+  "MD_210R": {
+   "Protocol": "P91",
+   "hex_length": [
+    9
+   ],
+   "Typ": "switch"
+  },
+  "MD_2018R": {
+   "Protocol": "P91",
+   "hex_length": [
+    9
+   ],
+   "Typ": "vibration"
+  },
+  "RC_10": {
+   "1": "on",
+   "0": "off",
+   "buttons": {
+    "111": "A",
+    "110": "B",
+    "101": "C",
+    "011": "D",
+    "010": "all",
+    "100": "all"
+   },
+   "Protocol": "P90",
+   "hex_length": [
+    9
+   ],
+   "Typ": "remote"
+  },
+  "RCnoName20": {
+   "000010001111000": "plus",
+   "000000101000100": "minus",
+   "000001010000100": "off",
+   "000100011011000": "on",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P20",
+   "Typ": "remote"
+  },
+  "RCnoName20_09": {
+   "00001000": "light_on_off",
+   "00000010": "fan_low",
+   "00000011": "fan_med",
+   "00001001": "fan_high",
+   "00000110": "fan_stop",
+   "00000001": "time_1h",
+   "00000111": "time_2h",
+   "00000101": "time_4h",
+   "00001010": "time_8h",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P20",
+   "Typ": "remote"
+  },
+  "RCnoName20_10": {
+   "00011110": "light_on",
+   "00010110": "light_off",
+   "00010101": "fan_low",
+   "00011111": "fan_mid",
+   "00010100": "fan_high",
+   "00010010": "fan_stop",
+   "00010011": "fan_natural",
+   "00011101": "time_1h",
+   "00010001": "time_2h",
+   "00011001": "time_4h",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P20",
+   "Typ": "remote"
+  },
+  "RCnoName20_15": {
+   "00110": "all_off",
+   "01000": "light_on_off",
+   "10000": "fan_1",
+   "10010": "fan_2",
+   "11100": "fan_3",
+   "01010": "fan_4",
+   "01111": "fan_5",
+   "01100": "fan_6",
+   "10110": "fan_off",
+   "00100": "fan_forward",
+   "10001": "fan_reverse",
+   "10101": "fan_natural",
+   "00010": "time_1h",
+   "01001": "time_2h",
+   "11001": "time_4h",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P20",
+   "Typ": "remote"
+  },
+  "RCnoName127": {
+   "00110111": "fan_off",
+   "00001011": "fan_1",
+   "00011011": "fan_2",
+   "00101011": "fan_3",
+   "00111011": "fan_4",
+   "01001010": "fan_5",
+   "01011010": "fan_6",
+   "01101010": "fan_direction",
+   "01111010": "fan_natural",
+   "10100101": "light_on_off",
+   "10110101": "time_1h",
+   "11100100": "time_2h",
+   "11000100": "time_4h",
+   "01010110": "time_8h",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P127",
+   "Typ": "remote"
+  },
+  "RCnoName128": {
+   "11110111": "fan_on_off",
+   "11110100": "fan_slower",
+   "11111010": "fan_faster",
+   "11111110": "button_left",
+   "11111100": "button_right",
+   "11111000": "paddle_left",
+   "11110110": "paddle_right",
+   "11110001": "fan_direction",
+   "11110010": "time_1h",
+   "11110000": "time_2h",
+   "11101111": "time_4h",
+   "11101101": "time_8h",
+   "hex_length": [
+    6
+   ],
+   "Protocol": "P128",
+   "Typ": "remote"
+  },
+  "CREATE_6601TL": {
+   "11110111": "fan_on_off",
+   "11110100": "fan_slower",
+   "11111010": "fan_faster",
+   "11111110": "light_on_off",
+   "11111100": "light_cold_warm",
+   "11111000": "light_darker",
+   "11110110": "light_brighter",
+   "11110001": "fan_direction",
+   "11110010": "time_1h",
+   "11110000": "time_2h",
+   "11101111": "time_4h",
+   "11101101": "time_8h",
+   "hex_length": [
+    6
+   ],
+   "Protocol": "P130",
+   "Typ": "remote"
+  },
+  "Lumention_RFSETCCT": {
+   "11111110": "on",
+   "11111100": "off",
+   "11111010": "dim_up",
+   "11110100": "dim_down",
+   "11111000": "cct_down",
+   "11110110": "cct_up",
+   "11110111": "bright_100",
+   "11110010": "bright_step",
+   "11110000": "bright_5",
+   "11110001": "group_a",
+   "11101111": "group_b",
+   "11101101": "group_c",
+   "hex_length": [
+    6
+   ],
+   "Protocol": "P130",
+   "Typ": "remote"
+  },
+  "CREATE_6601L": {
+   "0101": "fan_on_off",
+   "0010": "fan_1",
+   "1000": "fan_2,fan_direction",
+   "0110": "fan_3",
+   "0011": "fan_4",
+   "0100": "fan_5,beeper_on_off",
+   "1010": "fan_6",
+   "1001": "light_on_off",
+   "1110": "light_color",
+   "1011": "time_1h",
+   "0111": "time_2h",
+   "0001": "time_4h",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P20",
+   "Typ": "remote"
+  },
+  "DC_1961_TG": {
+   "10100111": "fan_off",
+   "10100001": "fan_1",
+   "10100010": "fan_2",
+   "10100011": "fan_3",
+   "10100100": "fan_4",
+   "10100101": "fan_5",
+   "10100110": "fan_6",
+   "10101001": "fan_direction",
+   "10101000": "light_on_off",
+   "10101011": "time_2h",
+   "10101100": "time_4h",
+   "10101101": "time_8h",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P20",
+   "Typ": "remote"
+  },
+  "Momento": {
+   "0001": "power",
+   "0010": "play/pause",
+   "0011": "back",
+   "0100": "up",
+   "0101": "menu",
+   "0110": "left",
+   "0111": "ok",
+   "1000": "right",
+   "1001": "down",
+   "1010": "info",
+   "1011": "mode",
+   "1100": "help",
+   "hex_length": [
+    10
+   ],
+   "Protocol": "P97",
+   "Typ": "remote"
+  },
+  "Navaris": {
+   "0": "send",
+   "hex_length": [
+    6
+   ],
+   "Protocol": "P99",
+   "Typ": "remote"
+  },
+  "BF_301": {
+   "1000": "down",
+   "1010": "stop",
+   "0011": "up",
+   "0010": "confirm",
+   "0100": "limit",
+   "0001": "direction",
+   "hex_length": [
+    10
+   ],
+   "Protocol": "P105",
+   "Typ": "remote"
+  },
+  "AC114_01B": {
+   "00001011": "up",
+   "00100011": "stop",
+   "01000011": "down",
+   "01010011": "program",
+   "hex_length": [
+    17
+   ],
+   "Protocol": "P56",
+   "Typ": "remote"
+  },
+  "Visivo": {
+   "00000010": "up",
+   "00001000": "stop",
+   "00000100": "down",
+   "hex_length": [
+    14
+   ],
+   "Protocol": "P24",
+   "Typ": "remote"
+  },
+  "BeSmart_S4": {
+   "10001000": "level_up",
+   "10000100": "level_down",
+   "10010000": "light_toggle",
+   "10000001": "5min_boost",
+   "hex_length": [
+    5
+   ],
+   "Protocol": "P78",
+   "Typ": "remote"
+  },
+  "TR401": {
+   "0": "on",
+   "1": "off",
+   "ch": {
+    "001": "1",
+    "011": "2",
+    "101": "3",
+    "110": "4",
+    "1": "001",
+    "2": "011",
+    "3": "101",
+    "4": "110"
+   },
+   "hex_length": [
+    3
+   ],
+   "Protocol": "P114",
+   "Typ": "remote"
+  },
+  "TC6861": {
+   "0000": "off",
+   "0011": "on",
+   "ch": {
+    "01111110": "1",
+    "01111111": "2",
+    "10000000": "3",
+    "1": "01111110",
+    "2": "01111111",
+    "3": "10000000"
+   },
+   "hex_length": [
+    6
+   ],
+   "Protocol": "P121",
+   "Typ": "remote"
+  },
+  "Meikee_24": {
+   "00000000": "learn",
+   "00000001": "off",
+   "00000010": "on",
+   "00000011": "mode_flash",
+   "00000100": "brightness/speed_up",
+   "00000101": "brightness/speed_down",
+   "00000110": "mode_strobe",
+   "00000111": "static_2000K",
+   "00001000": "static_4500K",
+   "00001001": "mode_fade",
+   "00001010": "switch_4500K/2000K",
+   "00001011": "static_mixed_white",
+   "00001100": "mode_smooth",
+   "00001101": "time_4h",
+   "00001110": "time_6h",
+   "00001111": "time_12h",
+   "00010000": "static_red",
+   "00010001": "static_green",
+   "00010010": "static_blue",
+   "00010011": "mixed_red",
+   "00010100": "mixed_cyan",
+   "00010101": "mixed_orange",
+   "00010110": "mixed_yellow",
+   "00010111": "mixed_green",
+   "00011000": "mixed_purple",
+   "hex_length": [
+    6,
+    7
+   ],
+   "Protocol": "P118",
+   "Typ": "remote"
+  },
+  "Meikee_21": {
+   "00000000": "learn",
+   "00000001": "on",
+   "00000010": "brightness_down",
+   "00000011": "brightness_up",
+   "00000100": "off",
+   "00000101": "mode_flash",
+   "00000110": "mode_smooth",
+   "00000111": "time_2h",
+   "00001000": "time_4h",
+   "00001001": "time_6h",
+   "00001010": "static_red",
+   "00001011": "static_green",
+   "00001100": "static_blue",
+   "00001101": "mixed_red",
+   "00001110": "static_mixed_white",
+   "00001111": "mixed_blue",
+   "00010000": "mixed_orange",
+   "00010001": "mixed_light_blue",
+   "00010010": "mixed_dark_blue",
+   "00010011": "mixed_yellow",
+   "00010100": "mixed_turquoise",
+   "00010101": "mixed_purple",
+   "hex_length": [
+    6,
+    7
+   ],
+   "Protocol": "P118",
+   "Typ": "remote"
+  },
+  "RCnoName130": {
+   "11111110": "on_off",
+   "11110101": "color_plus",
+   "11110010": "color_minus",
+   "11110000": "brightness_minus",
+   "11110011": "brightness_plus",
+   "11110111": "demo",
+   "11110100": "mode_minus",
+   "11111010": "mode_plus",
+   "11110110": "speed_plus",
+   "11111000": "speed_minus",
+   "hex_length": [
+    6
+   ],
+   "Protocol": "P130",
+   "Typ": "remote"
+  },
+  "Hamulight_AB": {
+   "01011111": "on_off",
+   "01010101": "dim_1",
+   "01010110": "dim_2",
+   "01010000": "dim_3",
+   "01011001": "dim_4",
+   "hex_length": [
+    8
+   ],
+   "Protocol": "P22",
+   "Typ": "remote"
+  },
+  "HA_HX2": {
+   "10101100": "off",
+   "10101010": "on",
+   "Protocol": "P132",
+   "hex_length": [
+    6
+   ],
+   "Typ": "remote"
+  },
+  "unknown": {
+   "Protocol": "any",
+   "hex_length": [],
+   "Typ": "not_exist"
+  }
+ }
+}

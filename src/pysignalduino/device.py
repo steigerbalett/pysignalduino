@@ -686,6 +686,22 @@ class Signalduino:
         converted = fs20_fht_to_send_msg(message)
         return self.send_msg(converted) if converted else None
 
+    # Perl: SIGNALduino_Write
+    def write(self, fn: str, message: str) -> str | None:
+        """What a client module sends with ``IOWrite($hash, fn, msg)`` (see ``devices.Write``).
+
+        ``sendMsg`` and ``04`` (FS20/FHT) become a send command; ``raw`` and an
+        empty fn go to the firmware as they are. Returns the firmware command.
+        """
+        if fn in ("", "RAW", "raw"):
+            self.send_raw(message)
+            return message
+        if fn == "sendMsg":
+            return self.send_msg(message)
+        if fn == "04":
+            return self.write_fs20_fht(message)
+        raise SignalduinoError(f"write: function {fn} is not supported")
+
     # Perl: SIGNALduino_Set_MessageType
     def set_message_type(self, enable: bool, message_type: str) -> None:
         """Enable or disable syncedMS, unsyncedMU or manchesterMC."""

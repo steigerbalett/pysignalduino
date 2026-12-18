@@ -84,10 +84,29 @@ ctx.devices["SD_WS07_TH_1"].attributes["offset-temp"] = "-0.5"  # attr ... offse
 ```
 
 Ported (receive): SD_WS, SD_WS07, SD_WS09, SD_WS_Maverick, SD_AS, Hideki,
-OREGON, CUL_TCM97001, CUL_WS, CUL_TX, CUL_EM, LaCrosse, Revolt. Readings and
+OREGON, CUL_TCM97001, CUL_WS, CUL_TX, CUL_EM, LaCrosse, Revolt, RFXX10REC,
+PCA301 and the smoke alarms of FLAMINGO (never sent to). Readings and
 attributes have FHEM's names; the words of a FHEM `define` after the code are
 attributes too (`devices.define_params("CUL_WS")` gives `corr1`..`corr4`).
 Messages of a module that is not ported yet give no devices.
+
+Ported (receive and send): SD_UT (55 models), IT (InterTechno V1/V3,
+HomeEasy HE_EU/HE800, EV1527, SBC/FreeTec), FS20, FS10, SD_GT (QUIGG
+GT-9000, learns the rolling codes), SD_BELL (doorbells), SD_RSL. A set command
+is FHEM's `set <device> <command>`; it returns the writes for the radio and
+the readings it changed:
+
+```python
+ctx = devices.DeviceContext()
+devices.define(ctx, "IT", "F0FFFFFF0F 0F F0")          # define <name> IT ...
+devices.set_commands(ctx, "IT_F0FFFFFF0F")             # ['off', 'on']
+result = devices.set_device(ctx, "IT_F0FFFFFF0F", "on")
+for write in result.writes:
+    sd.write(write.fn, write.msg)                      # sendMsg P3#isF0FFFFFF0F0F#R6
+```
+
+FHEM's SetExtensions (`on-for-timer` done by FHEM, `blink`, ...) are not
+ported; Home Assistant has its own timers. See UPSTREAM.md, Known differences.
 
 Logging: FHEM verbose 1-4 are ERROR, WARNING, INFO and DEBUG of the logger
 `pysignalduino`; verbose 5 is level 5.

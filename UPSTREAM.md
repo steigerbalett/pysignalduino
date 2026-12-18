@@ -28,6 +28,11 @@ Upstream: https://github.com/RFD-FHEM/RFFHEM (GPL-3.0)
 | FHEM/41_OREGON.pm | src/pysignalduino/devices/oregon.py | 8b71e510d671682df07466ef58becda159698732 |
 | FHEM/14_SD_AS.pm | src/pysignalduino/devices/sd_as.py | 8b71e510d671682df07466ef58becda159698732 |
 | FHEM/14_SD_WS_Maverick.pm | src/pysignalduino/devices/sd_ws_maverick.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_UT.pm | src/pysignalduino/devices/sd_ut.py, src/pysignalduino/devices/data/sd_ut_models.json (%models: run tools/export_module_data.py) | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/10_SD_GT.pm | src/pysignalduino/devices/sd_gt.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_SD_BELL.pm | src/pysignalduino/devices/sd_bell.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/10_FS10.pm | src/pysignalduino/devices/fs10.py | 8b71e510d671682df07466ef58becda159698732 |
+| FHEM/14_FLAMINGO.pm | src/pysignalduino/devices/flamingo.py | 8b71e510d671682df07466ef58becda159698732 |
 | lib/FHEM/Devices/SIGNALduino/SD_Clients.pm | src/pysignalduino/devices/__init__.py (CLIENT_ORDER, MATCHLIST) | 8b71e510d671682df07466ef58becda159698732 |
 | t/FHEM/*/testData.json | tests/golden/rffhem/ (copied by tools/import_testdata.py) | 8b71e510d671682df07466ef58becda159698732 |
 <!-- upstream-table: end -->
@@ -47,6 +52,11 @@ Some client modules are not part of RFFHEM but of FHEM itself
 | fhem/FHEM/14_CUL_TX.pm | src/pysignalduino/devices/cul_tx.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 | fhem/FHEM/15_CUL_EM.pm | src/pysignalduino/devices/cul_em.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 | fhem/FHEM/19_Revolt.pm | src/pysignalduino/devices/revolt.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/10_IT.pm | src/pysignalduino/devices/it.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/10_FS20.pm | src/pysignalduino/devices/fs20.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/14_SD_RSL.pm | src/pysignalduino/devices/sd_rsl.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/43_RFXX10REC.pm | src/pysignalduino/devices/rfxx10rec.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/36_PCA301.pm | src/pysignalduino/devices/pca301.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 <!-- fhem-table: end -->
 
 ## Client modules
@@ -56,6 +66,12 @@ A ported module registers its decoder with `pysignalduino.devices.register`
 after the code of a FHEM `define` (CUL_WS `corr1`..`corr4`, CUL_TX `corr
 minsecs`, CUL_EM `corr1 corr2 CostPerUnit BasicFeePerMonth`, LaCrosse
 `corr1 corr2`) are device attributes of the same names here.
+
+Modules that send have a `set_` (FHEM SetFn) and `commands` (the set list);
+`devices.set_device` returns the `IOWrite` calls as `Write(fn, msg)` for
+`Signalduino.write`. Tables of a module (`%models` of SD_UT) are generated
+into `src/pysignalduino/devices/data/` by `tools/export_module_data.py`; after
+an upstream change of such a table run it again instead of editing the JSON.
 
 Test data from SIGNALduino_TOOL (`FHEM/lib/SD_Device_ProtocolList.json`,
 https://github.com/RFD-FHEM/SIGNALduino_TOOL) is recorded in
@@ -98,3 +114,23 @@ These parts of FHEM SIGNALduino have no place outside FHEM:
   (voltage for every type, debug never), CUL_WS KS300 ignores the sign of the
   temperature, the CUL_TCM97001 ABS700 deviation check reads the readings of the
   IO device (so it never applies).
+- SetExtensions (`on-for-timer`, `blink`, `intervals` ...) and `on-till` are
+  not ported: Home Assistant has its own timers and automations. FS20 and IT
+  timed commands that the device itself runs (FS20 `on-for-timer 60`) are
+  ported. The follow timers of FS20/FS10 are context timers, not `at` devices.
+- FLAMINGO (smoke alarms): `set Testalarm` is not ported, nothing is ever sent
+  to smoke alarms. Only `Counterreset` (a reading) is there.
+- PCA301: FHEM calls `IOWrite($hash, $msg)` without a function, and
+  `SIGNALduino_Write` returns without sending; so PCA301 is receive only, as
+  in FHEM with a SIGNALduino.
+- FS20: SIGNALduino dispatches the code in upper case and FHEM's lookup is
+  case sensitive (it only finds devices of a lower-case CUL message); here the
+  lookup ignores the case.
+- SD_UT: Perl walks `%models` in hash order, the port in table order. Models
+  without a send branch in FHEM raise `DeviceError`. `attr model` on the
+  device `unknown_please_select_model` is `sd_ut.select_model`.
+- IT: the attribute hooks (`model ev1527`, `itswitch_CHN`, `userV1setCodes`)
+  are read from the attributes when needed; the timed V3 dim command (FHEM:
+  "NOT Implemented now") is refused.
+- SD_GT `checkVersion` loops over as many messages as it found codes (Perl
+  quirk), kept.

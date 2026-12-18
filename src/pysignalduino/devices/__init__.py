@@ -30,18 +30,25 @@ from ._context import DeviceContext, DeviceRecord, Reading, pstr
 
 __all__ = [
     "DeviceContext",
+    "DeviceError",
     "DeviceMessage",
     "DeviceRecord",
     "Reading",
+    "SetResult",
     "Value",
+    "Write",
     "autocreate_threshold",
+    "can_send",
     "client_module",
     "decode",
+    "define",
     "define_params",
     "modules",
     "pstr",
     "register",
     "run_timers",
+    "set_commands",
+    "set_device",
 ]
 
 
@@ -77,6 +84,39 @@ class DeviceMessage:
 # A decoder returns its devices, [] when it drops the message, or None for
 # FHEM's "NEXT" (let the next client module try).
 Decoder = Callable[[DecodedMessage, DeviceContext], list[DeviceMessage] | None]
+
+
+class DeviceError(ValueError):
+    """A define or set command FHEM would refuse (wrong code, unknown command, ...)."""
+
+
+@dataclass(frozen=True)
+class Write:
+    """One ``IOWrite($hash, fn, msg)`` of a client module: ``fn`` is ``sendMsg``, ``raw`` or ``04`` (FS20)."""
+
+    fn: str
+    msg: str
+
+
+@dataclass(frozen=True)
+class SetResult:
+    """What a set command does: the writes for the radio and the readings it updated (state, ...).
+
+    ``others`` are other devices the command updated too (FHEM devices with the same code).
+    """
+
+    writes: tuple[Write, ...]
+    message: DeviceMessage
+    others: tuple[DeviceMessage, ...] = ()
+
+
+# Perl: <module>_Define. Gets the words of FHEM's define after the module name,
+# returns the device (defined in the context). Raises DeviceError.
+Definer = Callable[[DeviceContext, list[str]], DeviceRecord]
+# Perl: <module>_Set. Gets the device, the command and its arguments.
+Setter = Callable[[DeviceContext, DeviceRecord, str, list[str]], SetResult]
+# Perl: <module>_Set with "?": the commands of a device (FHEM's set list, without :noArg etc.).
+Commands = Callable[[DeviceRecord], list[str]]
 
 # Perl: SD_Clients $clientlist (the order FHEM's Dispatch tries the modules)
 CLIENT_ORDER = (
@@ -132,6 +172,10 @@ class _Module:
     match: re.Pattern[str] | None
     autocreate: tuple[tuple[re.Pattern[str], int, int], ...]
     params: tuple[str, ...] = ()
+    definer: Definer | None = None
+    setter: Setter | None = None
+    commands: Commands | None = None
+    sends: bool = True
 
 
 _MODULES: dict[str, _Module] = {}
@@ -159,6 +203,10 @@ def register(
     match: str | None = None,
     autocreate: dict[str, str] | None = None,
     params: tuple[str, ...] = (),
+    define: Definer | None = None,
+    set_: Setter | None = None,
+    commands: Commands | None = None,
+    sends: bool = True,
 ) -> None:
     """Register the decoder of a client module (name as in FHEM, e.g. ``SD_WS``).
 
@@ -166,13 +214,25 @@ def register(
     are not handed to the decoder. ``autocreate`` maps device id patterns to
     FHEM's ``autocreateThreshold`` (``"count:seconds"``). ``params`` names the
     words of the FHEM ``define`` after the code (CUL_TX: ``corr minsecs``);
-    here they are device attributes of those names.
+    here they are device attributes of those names. ``define``, ``set_`` and
+    ``commands`` are the module's DefFn and SetFn, for modules that can send.
+    ``sends=False``: the set commands only change readings, nothing goes on air
+    (FLAMINGO smoke alarms: never sent to).
     """
     thresholds = []
     for pattern, threshold in (autocreate or {}).items():
         count, _, seconds = threshold.partition(":")
         thresholds.append((re.compile(pattern), int(count), int(seconds or 60)))
-    _MODULES[module] = _Module(decoder, re.compile(match, re.S) if match else None, tuple(thresholds), tuple(params))
+    _MODULES[module] = _Module(
+        decoder,
+        re.compile(match, re.S) if match else None,
+        tuple(thresholds),
+        tuple(params),
+        define,
+        set_,
+        commands,
+        sends,
+    )
 
 
 def unregister(module: str) -> None:
@@ -218,6 +278,58 @@ def decode(msg: DecodedMessage, context: DeviceContext | None = None) -> list[De
             continue  # "NEXT"
         return found
     return []
+
+
+# Perl: fhem.pl CommandDefine for a client module
+def define(ctx: DeviceContext, module: str, definition: str) -> DeviceRecord:
+    """FHEM's ``define <name> <module> <definition>``: the device, defined in the context.
+
+    Modules without their own define take the first word as the device id and
+    the other words as the attributes of :func:`define_params`.
+    """
+    _load_builtin()
+    entry = _MODULES.get(module)
+    if entry is None:
+        raise DeviceError(f"module {module} is not ported")
+    words = definition.split()
+    if not words:
+        raise DeviceError("wrong syntax: the definition is empty")
+    if entry.definer is not None:
+        return entry.definer(ctx, words)
+    record = ctx.define(words[0], module, dict(zip(entry.params, words[1:], strict=False)))
+    record.internals["DEF"] = definition
+    return record
+
+
+def can_send(module: str) -> bool:
+    _load_builtin()
+    entry = _MODULES.get(module)
+    return entry is not None and entry.setter is not None and entry.sends
+
+
+def set_commands(ctx: DeviceContext, device_id: str) -> list[str]:
+    """The set commands of a device (FHEM's ``set <device> ?``); empty if it cannot send."""
+    _load_builtin()
+    record = ctx.get(device_id)
+    entry = _MODULES.get(record.module) if record is not None else None
+    if record is None or entry is None or entry.commands is None:
+        return []
+    return entry.commands(record)
+
+
+# Perl: fhem.pl CommandSet for a client module
+def set_device(ctx: DeviceContext, device_id: str, command: str, *args: str) -> SetResult:
+    """FHEM's ``set <device> <command> <args>``. Raises DeviceError; send the writes with ``Signalduino.write``."""
+    _load_builtin()
+    record = ctx.get(device_id)
+    if record is None:
+        raise DeviceError(f"unknown device {device_id}")
+    entry = _MODULES.get(record.module)
+    if entry is None or entry.setter is None:
+        raise DeviceError(f"{record.module} devices cannot send")
+    if record.ignored:
+        raise DeviceError(f"{device_id} is ignored")
+    return entry.setter(ctx, record, command, list(args))
 
 
 def define_params(module: str) -> tuple[str, ...]:

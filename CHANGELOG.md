@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0
+
+Phase 4 of the port plan: switches, remotes and doorbells, receive and send.
+
+- `devices.define`, `set_commands`, `set_device`, `can_send`: FHEM's define,
+  `set ?` and `set` of a client module. A set command returns `SetResult`
+  (the `Write(fn, msg)` calls of FHEM's IOWrite and the changed readings, also
+  of other devices with the same code); `Signalduino.write(fn, msg)` sends them.
+- Ported from RFFHEM 8b71e51: SD_UT (all 55 models, `%models` generated into
+  `devices/data/sd_ut_models.json` by `tools/export_module_data.py`,
+  `sd_ut.select_model` for the unknown device), SD_GT, SD_BELL, FS10,
+  FLAMINGO (receive only: `Testalarm` is not ported, nothing is ever sent to
+  smoke alarms).
+- Ported from FHEM (fhem-mirror 07b4f60): IT, FS20, SD_RSL, RFXX10REC,
+  PCA301 (receive only, as with a SIGNALduino in FHEM).
+- Golden tests for these modules (4 list entries need the attribute
+  `userV1setCodes` and are marked), and send tests: every command of every
+  device in the test data is sent, turned into the dmsg the receiver sees and
+  decoded again.
+- `DeviceContext.module_data` for state a module keeps beside its devices.
+
 ## 0.2.0
 
 Phase 3 of the port plan: the receive-only sensor modules.

@@ -114,3 +114,25 @@ def true(value: object) -> bool:
     if isinstance(value, str):
         return value not in ("", "0")
     return bool(value)
+
+
+def oct_(text: str) -> int:
+    """Perl ``oct``: ``0b..`` binary, ``0x..`` hex, ``0o``/else octal; stops at the first bad digit (0 if none)."""
+    text = text.strip().replace("_", "")
+    lower = text.lower()
+    if lower.startswith(("0b", "b")):
+        digits, base = lower.split("b", 1)[1], 2
+    elif lower.startswith(("0x", "x")):
+        digits, base = lower.split("x", 1)[1], 16
+    else:
+        digits, base = lower.removeprefix("0o"), 8
+    valid = "0123456789abcdef"[:base]
+    end = 0
+    while end < len(digits) and digits[end] in valid:
+        end += 1
+    return int(digits[:end], base) if end else 0
+
+
+def bin_str(hex_text: str) -> str:
+    """``unpack("B*", pack("H*", $hex))``: every hex digit as 4 bits."""
+    return "".join(format(int(c, 16), "04b") for c in hex_text)

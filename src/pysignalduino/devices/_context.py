@@ -79,6 +79,8 @@ class DeviceContext:
         self.devices: dict[str, DeviceRecord] = {}
         # Perl: InternalTimer / RemoveInternalTimer, keyed by (device id, function name)
         self.timers: dict[tuple[str, str], tuple[float, Callable[[DeviceRecord, float], list[tuple[str, Any]]]]] = {}
+        # Perl: what a module keeps in $modules{X}{defptr}{...} besides the devices (SD_BELL doubleCode)
+        self.module_data: dict[str, dict[str, Any]] = {}
 
     def io_attr(self, name: str, default: Any = None) -> Any:
         return self.io_attributes.get(name, default)

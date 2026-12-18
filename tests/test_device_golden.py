@@ -29,6 +29,11 @@ KNOWN_DIFFERENT: dict[tuple[str, str, str], str] = {
     ("SD_Device_ProtocolList", "125", "W125#300292373CDA116C000200"): "type text of an older SD_WS version",
     ("SD_Device_ProtocolList", "125", "W125#300282623704516C000200"): "type text of an older SD_WS version",
     ("SD_Device_ProtocolList", "0.5", "s6AB20000"): "the CUL_TCM97001_Unknown collector device is not ported",
+    **{
+        ("SD_Device_ProtocolList", "3", dmsg): "needs attribute userV1setCodes (the comment says so), not in the item"
+        for dmsg in ("i69E492", "i69E498", "i69E494")
+    },
+    ("SD_Device_ProtocolList", "62", "i415703"): "needs attribute userV1setCodes on:01 (the comment says so)",
 }
 
 
@@ -71,9 +76,9 @@ def test_parse(module: str, pid: str, item: dict[str, Any], test: dict[str, Any]
     expect_drop = test.get("returns", {}).get("ParseFn") == ""
 
     ctx = DeviceContext(clock=lambda: NOW)
-    device_id, *def_words = internals["DEF"].split()  # Define uses the first word as CODE
-    attributes = dict(zip(devices.define_params(module), def_words, strict=False))
-    record = ctx.define(device_id, module, {**attributes, **test.get("attributes", {})})
+    record = devices.define(ctx, module, internals["DEF"])
+    record.attributes.update(test.get("attributes", {}))
+    device_id = record.device_id
     for name, value in test.get("setreadings", {}).items():
         record.readings[name] = devices.Reading(value, NOW)
 
