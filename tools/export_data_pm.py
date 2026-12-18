@@ -45,6 +45,7 @@ class _Tokenizer:
     """Tokenizer for the subset of Perl used in Data.pm."""
 
     _number = re.compile(r"-?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
+    _radix = re.compile(r"(-?)0([xXbB])([0-9a-fA-F_]+)")  # 0x1F, 0b0101 (WMBus.pm)
     _bareword = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
     _coderef = re.compile(r"\\&([A-Za-z_][A-Za-z0-9_:]*)")
 
@@ -158,6 +159,10 @@ class _Tokenizer:
             self.pos = match.end()
             name = match.group(1)
             return name.removeprefix(CODE_PREFIX)
+        match = self._radix.match(text, self.pos)
+        if match:
+            self.pos = match.end()
+            return self._radix_value(match)
         match = self._number.match(text, self.pos)
         if match:
             self.pos = match.end()
@@ -169,11 +174,21 @@ class _Tokenizer:
             return None
         raise self.error(f"unexpected value {text[self.pos : self.pos + 30]!r}")
 
+    @staticmethod
+    def _radix_value(match: re.Match[str]) -> int:
+        base = 16 if match.group(2) in "xX" else 2
+        value = int(match.group(3).replace("_", ""), base)
+        return -value if match.group(1) else value
+
     def key(self) -> str:
         self.skip_space()
         char = self.text[self.pos]
         if char in "'\"":
             return self.string()
+        match = self._radix.match(self.text, self.pos) or re.compile(r"\d+\b").match(self.text, self.pos)
+        if match:  # a number as key: Perl keeps its decimal text
+            self.pos = match.end()
+            return str(self._radix_value(match) if match.re is self._radix else int(match.group(0)))
         match = self._bareword.match(self.text, self.pos)
         if not match:
             raise self.error(f"expected hash key, got {self.text[self.pos : self.pos + 20]!r}")

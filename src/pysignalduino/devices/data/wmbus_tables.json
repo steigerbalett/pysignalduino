@@ -1,0 +1,897 @@
+{
+ "source": {
+  "file": "fhem/FHEM/WMBus.pm",
+  "variables": [
+   "TimeSpec",
+   "VIFInfo",
+   "VIFInfo_FD",
+   "VIFInfo_FB",
+   "VIFInfo_other",
+   "VIFInfo_ESY",
+   "VIFInfo_ESY2",
+   "VIFInfo_KAM",
+   "VIFInfo_KAM2",
+   "validDeviceTypes",
+   "validStates",
+   "encryptionModes",
+   "functionFieldTypes"
+  ],
+  "commit": "07b4f60900dfcdf88858ac7fa75789163fe08652",
+  "date": "2026-12-18"
+ },
+ "data": {
+  "TimeSpec": {
+   "0": "s",
+   "1": "m",
+   "2": "h",
+   "3": "d"
+  },
+  "VIFInfo": {
+   "VIF_ENERGY_WATT": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 0,
+    "bias": -3,
+    "unit": "Wh",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ENERGY_JOULE": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 8,
+    "bias": 0,
+    "unit": "J",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_VOLUME": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 16,
+    "bias": -6,
+    "unit": "m³",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_MASS": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 24,
+    "bias": -3,
+    "unit": "kg",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ON_TIME_SEC": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 32,
+    "bias": 0,
+    "unit": "sec",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ON_TIME_MIN": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 33,
+    "bias": 0,
+    "unit": "min",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ON_TIME_HOURS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 34,
+    "bias": 0,
+    "unit": "hours"
+   },
+   "VIF_ON_TIME_DAYS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 35,
+    "bias": 0,
+    "unit": "days"
+   },
+   "VIF_OP_TIME_SEC": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 36,
+    "bias": 0,
+    "unit": "sec"
+   },
+   "VIF_OP_TIME_MIN": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 37,
+    "bias": 0,
+    "unit": "min"
+   },
+   "VIF_OP_TIME_HOURS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 38,
+    "bias": 0,
+    "unit": "hours"
+   },
+   "VIF_OP_TIME_DAYS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 39,
+    "bias": 0,
+    "unit": "days"
+   },
+   "VIF_ELECTRIC_POWER": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 40,
+    "bias": -3,
+    "unit": "W",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_THERMAL_POWER": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 48,
+    "bias": 0,
+    "unit": "J/h",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_VOLUME_FLOW": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 56,
+    "bias": -6,
+    "unit": "m³/h",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_VOLUME_FLOW_EXT1": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 64,
+    "bias": -7,
+    "unit": "m³/min",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_VOLUME_FLOW_EXT2": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 72,
+    "bias": -9,
+    "unit": "m³/s",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_MASS_FLOW": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 80,
+    "bias": -3,
+    "unit": "kg/h",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_FLOW_TEMP": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 88,
+    "bias": -3,
+    "unit": "°C",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_RETURN_TEMP": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 92,
+    "bias": -3,
+    "unit": "°C",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_TEMP_DIFF": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 96,
+    "bias": -3,
+    "unit": "K",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_EXTERNAL_TEMP": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 100,
+    "bias": -3,
+    "unit": "°C",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_PRESSURE": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 104,
+    "bias": -3,
+    "unit": "bar",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_TIME_POINT_DATE": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 108,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcDate"
+   },
+   "VIF_TIME_POINT_DATE_TIME": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 109,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcDateTime"
+   },
+   "VIF_HCA": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 110,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_FABRICATION_NO": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 120,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcAscii"
+   },
+   "VIF_OWNER_NO": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 121,
+    "bias": 0,
+    "unit": ""
+   },
+   "VIF_AVERAGING_DURATION_SEC": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 112,
+    "bias": 0,
+    "unit": "sec",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_AVERAGING_DURATION_MIN": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 113,
+    "bias": 0,
+    "unit": "min",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_AVERAGING_DURATION_HOURS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 114,
+    "bias": 0,
+    "unit": "hours"
+   },
+   "VIF_AVERAGING_DURATION_DAYS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 115,
+    "bias": 0,
+    "unit": "days"
+   },
+   "VIF_ACTUALITY_DURATION_SEC": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 116,
+    "bias": 0,
+    "unit": "sec",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ACTUALITY_DURATION_MIN": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 117,
+    "bias": 0,
+    "unit": "min",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ACTUALITY_DURATION_HOURS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 118,
+    "bias": 0,
+    "unit": "hours"
+   },
+   "VIF_ACTUALITY_DURATION_DAYS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 119,
+    "bias": 0,
+    "unit": "days"
+   }
+  },
+  "VIFInfo_FD": {
+   "VIF_CREDIT": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 0,
+    "bias": -3,
+    "unit": "€",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_DEBIT": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 4,
+    "bias": -3,
+    "unit": "€",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ACCESS_NO": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 8,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_MEDIUM": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 9,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcAscii"
+   },
+   "VIF_MANUFACTURER": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 10,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_PARAMETER_SET_ID": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 11,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_MODEL_VERSION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 12,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_HARDWARE_VERSION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 13,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_FIRMWARE_VERSION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 14,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_SOFTWARE_VERSION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 15,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_CUSTOMER_LOCATION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 16,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_CUSTOMER_CUSTOMER": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 17,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_ACCESS_CODE_USER": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 18,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_ACCESS_CODE_OPERATOR": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 19,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_ACCESS_CODE_SYSTEM_OPERATOR": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 20,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_PASSWORD": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 22,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_ERROR_FLAGS": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 23,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcHex"
+   },
+   "VIF_DURATION_SINCE_LAST_READOUT": {
+    "typeMask": 124,
+    "expMask": 3,
+    "type": 44,
+    "bias": 0,
+    "unit": "s",
+    "calcFunc": "valueCalcTimeperiod"
+   },
+   "VIF_VOLTAGE": {
+    "typeMask": 112,
+    "expMask": 15,
+    "type": 64,
+    "bias": -9,
+    "unit": "V",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_ELECTRICAL_CURRENT": {
+    "typeMask": 112,
+    "expMask": 15,
+    "type": 80,
+    "bias": -12,
+    "unit": "A",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_RECEPTION_LEVEL": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 113,
+    "bias": 0,
+    "unit": "dBm",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_STATE_PARAMETER_ACTIVATION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 102,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_DURATION_IN_MINUTES": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 49,
+    "bias": 0,
+    "unit": "minutes",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_CUMULATION_COUNTER": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 97,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_SPECIAL_SUPPLIER_INFORMATION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 103,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_FD_RESERVED": {
+    "typeMask": 112,
+    "expMask": 0,
+    "type": 112,
+    "bias": 0,
+    "unit": "Reserved"
+   }
+  },
+  "VIFInfo_FB": {
+   "VIF_ENERGY": {
+    "typeMask": 126,
+    "expMask": 1,
+    "type": 0,
+    "bias": -1,
+    "unit": "MWh",
+    "calcFunc": "valueCalcNumeric"
+   }
+  },
+  "VIFInfo_other": {
+   "VIF_ERROR_NONE": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 0,
+    "bias": 0,
+    "unit": "No error"
+   },
+   "VIF_TOO_MANY_DIFES": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 1,
+    "bias": 0,
+    "unit": "Too many DIFEs"
+   },
+   "VIF_ILLEGAL_VIF_GROUP": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 12,
+    "bias": 0,
+    "unit": "Illegal VIF-Group"
+   },
+   "VIF_DATA_UNDERFLOW": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 23,
+    "bias": 0,
+    "unit": "Data underflow"
+   },
+   "VIF_PER_SECOND": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 32,
+    "bias": 0,
+    "unit": "per second"
+   },
+   "VIF_PER_MINUTE": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 33,
+    "bias": 0,
+    "unit": "per minute"
+   },
+   "VIF_PER_HOUR": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 34,
+    "bias": 0,
+    "unit": "per hour"
+   },
+   "VIF_PER_DAY": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 35,
+    "bias": 0,
+    "unit": "per day"
+   },
+   "VIF_PER_WEEK": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 36,
+    "bias": 0,
+    "unit": "per week"
+   },
+   "VIF_PER_MONTH": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 37,
+    "bias": 0,
+    "unit": "per month"
+   },
+   "VIF_PER_YEAR": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 38,
+    "bias": 0,
+    "unit": "per year"
+   },
+   "VIF_PER_REVOLUTION": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 39,
+    "bias": 0,
+    "unit": "per revolution/measurement"
+   },
+   "VIF_PER_INCREMENT_INPUT": {
+    "typeMask": 126,
+    "expMask": 0,
+    "type": 40,
+    "bias": 0,
+    "unit": "increment per input pulse on input channnel #",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_PER_INCREMENT_OUTPUT": {
+    "typeMask": 126,
+    "expMask": 0,
+    "type": 42,
+    "bias": 0,
+    "unit": "increment per output pulse on output channnel #",
+    "calcFunc": "valueCalcNumeric"
+   },
+   "VIF_PER_LITER": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 44,
+    "bias": 0,
+    "unit": "per liter"
+   },
+   "VIF_PER_M3": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 45,
+    "bias": 0,
+    "unit": "per m³"
+   },
+   "VIF_PER_KG": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 46,
+    "bias": 0,
+    "unit": "per kg"
+   },
+   "VIF_PER_K": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 47,
+    "bias": 0,
+    "unit": "per K"
+   },
+   "VIF_PER_KWH": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 48,
+    "bias": 0,
+    "unit": "per kWh"
+   },
+   "VIF_PER_GJ": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 49,
+    "bias": 0,
+    "unit": "per GJ"
+   },
+   "VIF_PER_KW": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 50,
+    "bias": 0,
+    "unit": "per kW"
+   },
+   "VIF_PER_KL": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 51,
+    "bias": 0,
+    "unit": "per (K*l)"
+   },
+   "VIF_PER_V": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 52,
+    "bias": 0,
+    "unit": "per V"
+   },
+   "VIF_PER_A": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 53,
+    "bias": 0,
+    "unit": "per A"
+   },
+   "VIF_PER_MULT_S": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 54,
+    "bias": 0,
+    "unit": "multiplied by sek"
+   },
+   "VIF_PER_MULT_SV": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 55,
+    "bias": 0,
+    "unit": "multiplied by sek / V"
+   },
+   "VIF_PER_MULT_SA": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 56,
+    "bias": 0,
+    "unit": "multiplied by sek / A"
+   },
+   "VIF_START_DATE_TIME": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 57,
+    "bias": 0,
+    "unit": "start date(/time) of"
+   },
+   "VIF_ACCUMULATION_IF_POSITIVE": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 59,
+    "bias": 0,
+    "unit": "Accumulation only if positive contribution"
+   },
+   "VIF_DURATION_NO_EXCEEDS": {
+    "typeMask": 119,
+    "expMask": 0,
+    "type": 65,
+    "bias": 0,
+    "unit": "# of exceeds",
+    "calcFunc": "valueCalcu"
+   },
+   "VIF_DURATION_LIMIT_EXCEEDED": {
+    "typeMask": 112,
+    "expMask": 0,
+    "type": 80,
+    "bias": 0,
+    "unit": "duration of limit exceeded",
+    "calcFunc": "valueCalcufnn"
+   },
+   "VIF_MULTIPLICATIVE_CORRECTION_FACTOR": {
+    "typeMask": 120,
+    "expMask": 7,
+    "type": 112,
+    "bias": -6,
+    "unit": ""
+   },
+   "VIF_MULTIPLICATIVE_CORRECTION_FACTOR_1000": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 125,
+    "bias": 0,
+    "unit": "",
+    "calcFunc": "valueCalcMultCorr1000"
+   },
+   "VIF_FUTURE_VALUE": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 126,
+    "bias": 0,
+    "unit": ""
+   },
+   "VIF_MANUFACTURER_SPECIFIC": {
+    "typeMask": 127,
+    "expMask": 0,
+    "type": 127,
+    "bias": 0,
+    "unit": "manufacturer specific"
+   }
+  },
+  "VIFInfo_ESY": {
+   "VIF_ELECTRIC_POWER_PHASE": {
+    "typeMask": 64,
+    "expMask": 0,
+    "type": 0,
+    "bias": -2,
+    "unit": "W",
+    "calcFunc": "valueCalcNumeric"
+   }
+  },
+  "VIFInfo_ESY2": {
+   "VIF_ELECTRIC_POWER_PHASE_NO": {
+    "typeMask": 126,
+    "expMask": 0,
+    "type": 40,
+    "bias": 0,
+    "unit": "phase #",
+    "calcFunc": "valueCalcNumeric"
+   }
+  },
+  "VIFInfo_KAM": {
+   "VIF_KAMSTRUP_INFO": {
+    "typeMask": 0,
+    "expMask": 0,
+    "type": 0,
+    "bias": 0,
+    "unit": ""
+   }
+  },
+  "VIFInfo_KAM2": {
+   "VIF_TARGET_OR_REVERSE_VOLUME": {
+    "typeMask": 16,
+    "expMask": 7,
+    "type": 16,
+    "bias": -6,
+    "unit": "m³/h",
+    "calcFunc": "valueCalcNumeric"
+   }
+  },
+  "validDeviceTypes": {
+   "0": "Other",
+   "1": "Oil",
+   "2": "Electricity",
+   "3": "Gas",
+   "4": "Heat",
+   "5": "Steam",
+   "6": "Warm Water (30 °C ... 90 °C)",
+   "7": "Water",
+   "8": "Heat Cost Allocator",
+   "9": "Compressed Air",
+   "10": "Cooling load meter (Volume measured at return temperature: outlet)",
+   "11": "Cooling load meter (Volume measured at flow temperature: inlet)",
+   "12": "Heat (Volume measured at flow temperature: inlet)",
+   "13": "Heat / Cooling load meter",
+   "14": "Bus / System component",
+   "15": "Unknown Medium",
+   "16": "Reserved for utility meter",
+   "17": "Reserved for utility meter",
+   "18": "Reserved for utility meter",
+   "19": "Reserved for utility meter",
+   "20": "Calorific value",
+   "21": "Hot water (> 90 °C)",
+   "22": "Cold water",
+   "23": "Dual register (hot/cold) Water meter",
+   "24": "Pressure",
+   "25": "A/D Converter",
+   "26": "Smokedetector",
+   "27": "Room sensor (e.g. temperature or humidity)",
+   "28": "Gasdetector",
+   "29": "Reserved for sensors",
+   "30": "Reserved for sensors",
+   "31": "Reserved for sensors",
+   "32": "Breaker (electricity)",
+   "33": "Valve (gas)",
+   "34": "Reserved for switching devices",
+   "35": "Reserved for switching devices",
+   "36": "Reserved for switching devices",
+   "37": "Customer unit (Display device)",
+   "38": "Reserved for customer units",
+   "39": "Reserved for customer units",
+   "40": "Waste water",
+   "41": "Garbage",
+   "42": "Carbon dioxide",
+   "43": "Environmental meter",
+   "44": "Environmental meter",
+   "45": "Environmental meter",
+   "46": "Environmental meter",
+   "47": "Environmental meter",
+   "49": "OMS MUC",
+   "50": "OMS unidirectional repeater",
+   "51": "OMS bidirectional repeater",
+   "55": "Radio converter (Meter side)"
+  },
+  "validStates": {
+   "0": "no errors",
+   "1": "application busy",
+   "2": "any application error",
+   "3": "abnormal condition/alarm",
+   "4": "battery low",
+   "8": "permanent error",
+   "16": "temporary error",
+   "32": "specific to manufacturer",
+   "64": "specific to manufacturer",
+   "128": "specific to manufacturer"
+  },
+  "encryptionModes": {
+   "0": "standard unsigned",
+   "1": "signed data telegram",
+   "2": "static telegram",
+   "3": "reserved"
+  },
+  "functionFieldTypes": {
+   "0": "Instantaneous value",
+   "1": "Maximum value",
+   "2": "Minimum value",
+   "3": "Value during error state"
+  }
+ }
+}

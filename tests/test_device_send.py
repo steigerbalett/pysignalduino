@@ -32,6 +32,8 @@ NOT_SAME_STATE: dict[tuple[str, str], str] = {
 }
 # shutters: the state is a position, not the command (tests in test_devices_phase5.py)
 SHUTTERS = {"Dooya", "SOMFY", "SD_Rojaflex", "Siro", "KOPP_FC", "Fernotron", "SD_Keeloq"}
+# every FHT command needs a value and the FHT80b confirms it by radio (tests in test_devices_phase6.py)
+OWN_TESTS = {*SHUTTERS, "FHT"}
 # models that need more received messages before they can send
 NEEDS_MORE = {("SD_UT", "RC_10"): "needs the on and the off message of the remote"}
 
@@ -43,7 +45,7 @@ def _definitions() -> list[Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
         for test_set in data["protocols"] if isinstance(data, dict) else data:
             module = test_set.get("module")
-            if module not in sendable or module in SHUTTERS:
+            if module not in sendable or module in OWN_TESTS:
                 continue
             for item in test_set.get("data", []):
                 definition = item.get("internals", {}).get("DEF")

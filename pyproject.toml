@@ -25,7 +25,9 @@ classifiers = [
 dependencies = ["pyserial-asyncio-fast>=0.16"]
 
 [project.optional-dependencies]
-test = ["pytest>=8.3", "pytest-asyncio>=1.0", "pytest-cov>=6.0"]
+# WMBUS: AES (modes 5, 7 and ELL); Home Assistant ships it
+wmbus = ["cryptography>=43"]
+test = ["pysignalduino[wmbus]", "pytest>=8.3", "pytest-asyncio>=1.0", "pytest-cov>=6.0"]
 dev = ["pysignalduino[test]", "mypy>=1.15", "ruff>=0.12"]
 
 [project.scripts]

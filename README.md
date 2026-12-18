@@ -124,6 +124,12 @@ ctx.next_due()  # when the next timer is due (run it then for an exact stop)
 commands, position as percent closed), `devices.check_attributes` runs the
 module's attribute checks (FHEM's AttrFn).
 
+Heating and meters: FHT (FHT80b, receive and `set desired-temp ...`),
+CUL_FHTTK (FHT80TF window contacts), WMBUS (Wireless M-Bus water, heat, gas
+and electricity meters in modes S, T and C; encrypted meters need the
+attribute `AESkey` and `pip install pysignalduino[wmbus]`) and IFB (Funkbus
+remotes of Berker, Gira, Jung; receive only).
+
 FHEM's SetExtensions (`on-for-timer` done by FHEM, `blink`, ...) are not
 ported; Home Assistant has its own timers. See UPSTREAM.md, Known differences.
 

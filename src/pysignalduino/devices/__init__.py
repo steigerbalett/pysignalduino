@@ -189,6 +189,7 @@ MATCHLIST = {
     "KOPP_FC": r"^kr\w{18,}",
     "PCA301": r"^\S+\s+24",
     "SD_Rojaflex": r"^P109#[A-Fa-f0-9]+",
+    "WMBUS": r"^b.*",
     "SIGNALduino_un": r"^[u]\d+#.*",
 }
 _MATCHLIST = {name: re.compile(regex, re.S) for name, regex in MATCHLIST.items()}

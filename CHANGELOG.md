@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.0
+
+Phase 6 of the port plan: heating, Funkbus and Wireless M-Bus.
+
+- Ported from FHEM (fhem-mirror 07b4f60): FHT (FHT80b room thermostats,
+  receive and `set` through the SIGNALduino), CUL_FHTTK (FHT80TF window
+  contacts, receive only), WMBUS with the WMBus.pm parser (modes S, T, C,
+  frame types A and B, AES modes 5 and 7, ELL with AES-CTR, Kamstrup compact
+  frames). The VIF tables are generated from WMBus.pm
+  (`tools/export_module_data.py --fhem`, also in the weekly sync).
+- Own implementation: IFB (Funkbus / Instafunk remotes of Berker, Gira, Jung;
+  protocol 119), fields after rtl_433 funkbus.c, names after the recordings.
+- New optional extra `pysignalduino[wmbus]` (cryptography) for encrypted meters.
+- `export_data_pm.py` tokenizer reads `0x..`/`0b..` numbers and numeric keys.
+
 ## 0.4.0
 
 Phase 5 of the port plan: shutters and drives.

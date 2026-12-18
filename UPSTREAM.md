@@ -61,6 +61,10 @@ Some client modules are not part of RFFHEM but of FHEM itself
 | fhem/FHEM/10_SOMFY.pm | src/pysignalduino/devices/somfy.py, src/pysignalduino/devices/_drive.py (position logic) | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 | fhem/FHEM/98_Dooya.pm | src/pysignalduino/devices/dooya.py, src/pysignalduino/devices/_drive.py (position logic) | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 | fhem/FHEM/10_KOPP_FC.pm | src/pysignalduino/devices/kopp_fc.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/11_FHT.pm | src/pysignalduino/devices/fht.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/09_CUL_FHTTK.pm | src/pysignalduino/devices/cul_fhttk.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/36_WMBUS.pm | src/pysignalduino/devices/wmbus.py | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
+| fhem/FHEM/WMBus.pm | src/pysignalduino/devices/_wmbus.py, src/pysignalduino/devices/data/wmbus_tables.json (VIF tables: run tools/export_module_data.py --fhem) | 07b4f60900dfcdf88858ac7fa75789163fe08652 |
 <!-- fhem-table: end -->
 
 ## Other sources
@@ -87,6 +91,7 @@ There is no upstream to follow.
 |-------------|---------------|--------------|
 | 98_Siro.pm (forum, Byte09/Dr.Smag) | src/pysignalduino/devices/siro.py | Data.pm P72, the command bytes from the FHEM forum, the P16 layout |
 | 10_Fernotron.pm (zwiebert/tronferno-fhem, no license) | src/pysignalduino/devices/fernotron.py | the Fernotron protocol of zwiebert/tronferno-mcu (GPL-3.0), the FHEM module documentation |
+| 10_IFB.pm (forum topic 127189, Ralf9, not published) | src/pysignalduino/devices/ifb.py | the field layout of rtl_433 src/devices/funkbus.c (GPL-2.0-or-later), the IFB recordings of SD_Device_ProtocolList |
 <!-- own-table: end -->
 
 ## Client modules
@@ -182,3 +187,15 @@ These parts of FHEM SIGNALduino have no place outside FHEM:
   Perl's eval.
 - SD_GT `checkVersion` loops over as many messages as it found codes (Perl
   quirk), kept.
+- FHT: the CUL/FHZ softbuffer (`fhtsoftbuffer`, `retrycount`, `minfhtbuffer`)
+  does not exist with a SIGNALduino and is not ported; FHT8V devices are not
+  ported. `time`/`date` use the host's local time.
+- CUL_FHTTK: receive only. FHEM's `set` of a `virtual` contact writes a CUL
+  command (`T<code>01`) a SIGNALduino does not understand; `ReSync` likewise.
+- WMBUS: VIF tables in WMBus.pm are hashes (random order in Perl); the most
+  specific `typeMask` wins here. `state2string` in ascending bit order. An
+  unencrypted ELL with session number is checked against its payload CRC
+  (Perl reads an undefined payload and always reports a CRC error). AES via
+  the `cryptography` package (extra `wmbus`). The Letrika set commands are
+  not ported. `useVIFasReadingName` takes effect with the next message.
+- IFB (Funkbus): own module, receive only; see "Own implementations".
