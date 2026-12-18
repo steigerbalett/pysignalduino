@@ -60,6 +60,7 @@ def test_read_fhem() -> None:
     by_name = {d.name: d for d in result.devices}
     somfy = by_name["WZ_Rollo"]
     assert somfy.device_id == "SOMFY_8AE785"
+    assert somfy.definition == "8AE785 A0 0010"
     assert somfy.room == "Wohnzimmer"
     assert somfy.alias == "Rollladen Wohnzimmer"
     assert somfy.io_device == "sduino"

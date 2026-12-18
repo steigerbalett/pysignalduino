@@ -175,7 +175,7 @@ def read_fhem(cfg: str, statefile: str = "") -> FhemImport:
             ImportedDevice(
                 name=device.name,
                 module=device.module,
-                definition=str(record.internals.get("DEF") or device.definition),
+                definition=" ".join(device.definition.split()),
                 device_id=record.device_id,
                 model=str(attributes.get("model") or record.attr("model") or device.module),
                 attributes=attributes,
