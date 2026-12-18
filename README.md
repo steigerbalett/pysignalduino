@@ -146,6 +146,30 @@ log again and lists each one where the protocol id or dmsg differs from FHEM
 (MC messages: the protocol id, FHEM logs no dmsg for them). Please report
 differences with the log lines.
 
+Devices FHEM's SIGNALduino does not know (own protocols, ids 1000 to 1023 in
+`protocols_extra.json`, receive only; decoders after rtl_433 or published
+protocol descriptions, see UPSTREAM.md):
+
+| rfmode | Devices |
+|--------|---------|
+| Ecowitt_868 | Ecowitt / Fine Offset WS80, WS90, WS85, WH45, WH46, WH43, WN34, WN38, WH55 (WH51/WH57/WH31/WH40 go to SD_WS) |
+| Bresser_6in1 | Bresser water leakage sensor |
+| Bresser_Garden_433 | Bresser garden soil moisture sensors |
+| LaCrosse_TX31U_868 | LaCrosse TX31U-IT, TX38U-IT |
+| KlimaLogg_868, Marbella_868 | TFA KlimaLogg Pro sensors, TFA Marbella pool thermometer |
+| CurrentCost_433, Sparsnas_868, Watchman_433 | CurrentCost EnviR, IKEA Sparsnäs (attribute `sensor_id`), Oil Watchman Advanced / Sonic |
+| Danfoss_868, Elero_868, TPMS_433 | Danfoss CFR thermostats, Elero remotes, tire pressure sensors (Renault, Citroën/Peugeot, Ford) |
+| Cavius_869, Hekatron_868, BidCos_868 | smoke alarms: Cavius, Hekatron Genius Plus X (FM Basis X), Homematic HM-SEC-SD-2 |
+| MAX_868 | eQ-3 MAX! thermostats, wall thermostats, window contacts, eco buttons (receive only) |
+| SlowRF (OOK) | Auriol 4-LD5661 (1008), EMOS E6016 (1009), Visonic PowerCode 868.95 MHz (1010), Honeywell ActivLink 868.3 MHz (1011), smoke alarms GS558 / RWM-460 (1012) and Kidde (1013) |
+| MobileAlerts_868, XSense_868 | capture only: no published radio format; the packets show up as unknown messages for analysis |
+
+One CC1101 receives one rfmode at a time; a SIGNALduino with several radios
+can listen to several. The FSK profiles are built from their radio
+parameters by `tools/build_protocols_extra.py`. Never sent to: every smoke
+alarm. Not receivable with the SIGNALduino firmware: Efergy (FSK pulse
+width) and devices that need two-way pairing.
+
 FHEM's SetExtensions (`on-for-timer` done by FHEM, `blink`, ...) are not
 ported; Home Assistant has its own timers. See UPSTREAM.md, Known differences.
 

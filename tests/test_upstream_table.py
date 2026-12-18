@@ -28,7 +28,9 @@ def test_every_module_is_tracked() -> None:
     )
     tracked = " ".join(e.python for e in entries) + own
     for module in devices.modules():
-        assert f"devices/{module.lower()}.py" in tracked, module
+        assert f"devices/{module.lower()}.py" in tracked or f".py ({module})" in own, module
+    for path in re.findall(r"src/\S+\.(?:py|json)", own):
+        assert (ROOT / path).exists(), path
     for entry in entries:
         for path in re.findall(r"src/\S+\.(?:py|json)|tests/\S+/", entry.python):
             assert (ROOT / path).exists(), path

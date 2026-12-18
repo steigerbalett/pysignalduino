@@ -415,3 +415,78 @@ def parse_ccreg(response: str) -> str:
 def ccreg_valid(register: str) -> bool:
     """Registers ``get ccreg`` accepts (Perl: SIGNALduino_Get_Command_CCReg)."""
     return register.upper() in REGISTER or register == "99" or bool(re.fullmatch(r"3[0-9a-dA-D]", register))
+
+
+# -- own rfmode profiles (protocols_extra.json) -------------------------------
+# Not in FHEM. The profiles of Data.pm are register lists written by hand; the
+# own ones are built from their radio parameters, so they can be checked and
+# changed: tools/build_protocols_extra.py writes the lists, a test compares.
+
+MODULATIONS = {"2-FSK": 0x00, "GFSK": 0x10, "ASK/OOK": 0x30, "4-FSK": 0x40}
+PKTCTRL0_FIXED = 0x00  # fixed length (PKTLEN), no whitening, no CRC: the decoder checks
+PKTCTRL0_VARIABLE_CRC_WHITENING = 0x45  # length byte, PN9 whitening and CRC-16 in the chip
+PKTCTRL0_VARIABLE_CRC = 0x05
+
+
+def profile_register(
+    *,
+    frequency: float,
+    data_rate: float,
+    deviation: float,
+    bandwidth: float,
+    sync: str,
+    pktlen: int,
+    modulation: str = "2-FSK",
+    pktctrl0: int = PKTCTRL0_FIXED,
+    sync_30_32: bool = False,
+    agcctrl1: int = 0x68,
+    sync_mode: int | None = None,
+    overrides: dict[int, int] | None = None,
+) -> list[str]:
+    """Register list ("RRVV", as in Data.pm) of an rfmode profile for the SIGNALduino firmware.
+
+    The firmware reads the FIFO when GDO2 rises (IOCFG2 0x01: FIFO threshold
+    reached or end of packet) and sends its bytes as ``MN;D=...``. The FIFO
+    threshold is set above ``pktlen`` so a packet arrives in one piece.
+    ``pktlen``: bytes after the sync word (fixed length) or the largest
+    packet (variable length, with ``pktctrl0`` 0x45/0x05; the chip then adds
+    RSSI and LQI, PKTCTRL1 0x0C drops packets with a bad CRC).
+    ``sync_mode``: SYNC_MODE of MDMCFG2 (default 2, 16/16 sync bits; 3 with
+    ``sync_30_32``; 4 = no sync, carrier sense, for capture profiles).
+    ``overrides``: register values taken over as they are (published
+    register sets of a device, e.g. Hekatron, Homematic).
+    """
+    if not 1 <= pktlen <= 60:
+        raise CC1101Error("pktlen must be 1..60 (FIFO of 64 bytes)")
+    if len(sync) != 4:
+        raise CC1101Error("sync must be 4 hex digits")
+    variable = pktctrl0 & 0x03 == 0x01
+    f = round(frequency / 26 * 65536)
+    mdmcfg4, _ = calc_bwidth_reg("00", bandwidth)
+    mdmcfg4, mdmcfg3 = calc_data_rate(mdmcfg4, data_rate / 1000)
+    deviatn = set_deviatn(deviation)[0][0][3:5]
+    fifothr = min(0x0E, (pktlen + (3 if variable else 0)) // 4)
+    values = {
+        0x00: 0x01,  # IOCFG2: RX FIFO threshold or end of packet
+        0x02: 0x2E,  # IOCFG0: high impedance
+        0x03: 0x40 | fifothr,  # FIFOTHR
+        0x04: int(sync[:2], 16),  # SYNC1
+        0x05: int(sync[2:], 16),  # SYNC0
+        0x06: pktlen if not variable else 0xFF,  # PKTLEN (variable: max length)
+        0x07: 0x0C if variable else 0x80,  # PKTCTRL1: CRC autoflush + status / PQT 4
+        0x08: pktctrl0,
+        0x0D: f >> 16 & 0xFF,
+        0x0E: f >> 8 & 0xFF,
+        0x0F: f & 0xFF,
+        0x10: int(mdmcfg4, 16),
+        0x11: int(mdmcfg3, 16),
+        0x12: MODULATIONS[modulation] | (sync_mode if sync_mode is not None else 0x03 if sync_30_32 else 0x02),
+        0x13: 0x22,  # MDMCFG1: 4 preamble bytes, CHANSPC_E 2
+        0x14: 0xF8,  # MDMCFG0
+        0x15: int(deviatn, 16),
+        0x19: 0x16,  # FOCCFG
+        0x1B: 0x43,  # AGCCTRL2
+        0x1C: agcctrl1,
+    }
+    values.update(overrides or {})
+    return [f"{reg:02X}{value:02X}" for reg, value in sorted(values.items())]

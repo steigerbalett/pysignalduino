@@ -645,7 +645,7 @@ class SignalduinoParser:
                 f"{_perl_str(protocols.check_property(pid, 'preamble', ''))}{dmsg}"
                 f"{_perl_str(protocols.check_property(pid, 'postamble', ''))}"
             )
-            if self.module_match(pid, dmsg) == 1:
+            if self.module_match(pid, dmsg) == 1 and own_check_ok(protocols, pid, dmsg):
                 self._log(
                     4, f"{self.name}: Parse_MS, Decoded matched MS protocol id {pid} dmsg {dmsg} length {len(bit_msg)}"
                 )
@@ -655,6 +655,42 @@ class SignalduinoParser:
     # -- MU --------------------------------------------------------------
 
     # Perl: SIGNALduino_Parse_MU
+    def _parse_mu_pcm(
+        self, pid: str, clockabs: float, raw_data: str, pattern: dict[str, Any], rmsg: str, rssi: float | None
+    ) -> list[DecodedMessage]:
+        """Not in FHEM: an MU message as PCM chips of ``clockabs`` (1 = pulse, 0 = pause).
+
+        For own protocols whose bits are not pulse pairs, e.g. differential
+        Manchester (Kidde): every pulse becomes round(duration / clockabs)
+        chips, the decoder of the client module does the rest. The dmsg is
+        the preamble and the chips as hex (padded with 0 to a nibble).
+        """
+        protocols = self.protocols
+        chips: list[str] = []
+        for char in raw_data:
+            duration = num(pattern.get(char, 0))
+            count = round(abs(duration) / clockabs)
+            if count == 0 or count > 16:  # a gap: the message ends here
+                if len(chips) >= num(protocols.check_property(pid, "length_min", 0)):
+                    break
+                chips = []
+                continue
+            chips.extend(("1" if duration > 0 else "0") * count)
+        length_min = num(protocols.check_property(pid, "length_min", 1))
+        length_max = num(protocols.check_property(pid, "length_max", 100000))
+        if not length_min <= len(chips) <= length_max:
+            return []
+        bits = "".join(chips)
+        bits += "0" * (-len(bits) % 4)
+        hex_data = f"{int(bits, 2):0{len(bits) // 4}X}"
+        dmsg = f"{_perl_str(protocols.check_property(pid, 'preamble', ''))}{hex_data}"
+        if not own_check_ok(protocols, pid, dmsg):
+            return []
+        self._log(
+            4, f"{self.name}: Parse_MU, Decoded matched MU protocol id {pid} dmsg {dmsg} length {len(chips)} (pcm)"
+        )
+        return [self._decoded(pid, dmsg, rmsg, "MU", rssi, None)]
+
     def parse_mu(self, rmsg: str) -> list[DecodedMessage]:
         """Parse an unsynced message (MU)."""
         if not _MU_FORMAT.match(rmsg):
@@ -678,6 +714,9 @@ class SignalduinoParser:
         for pid in self.id_lists.mu:
             clockabs = num(protocols.get_property(pid, "clockabs"))
             if clockabs == 0:
+                continue
+            if protocols.get_property(pid, "format") == "pcm":  # own protocols only (protocols_extra.json)
+                decoded.extend(self._parse_mu_pcm(pid, clockabs, raw_data_msg, pattern_raw, rmsg, rssi))
                 continue
             raw_data = raw_data_msg
             filterfunc = protocols.get_property(pid, "filterfunc")
@@ -770,7 +809,7 @@ class SignalduinoParser:
                     f"{_perl_str(protocols.check_property(pid, 'preamble', ''))}{dmsg}"
                     f"{_perl_str(protocols.check_property(pid, 'postamble', ''))}"
                 )
-                if self.module_match(pid, dmsg) == 1:
+                if self.module_match(pid, dmsg) == 1 and own_check_ok(protocols, pid, dmsg):
                     nr_dispatch += 1
                     self._log(
                         4,
@@ -887,7 +926,12 @@ class SignalduinoParser:
                     continue
             method_name = protocols.get_property(pid, "method")
             result: str
-            if method_name is not None:
+            if method_name == "own":  # own protocols only (protocols_extra.json)
+                own = own_mn_check(pid, protocols, raw_data)
+                if own is None:
+                    continue
+                result = own
+            elif method_name is not None:
                 method = MN_METHODS.get(method_name)
                 if method is None:
                     self._log(4, f"{self.name}: Parse_MN, Error! unknown method {method_name}")
@@ -904,7 +948,10 @@ class SignalduinoParser:
                 result = returned
             else:
                 result = raw_data
-            dmsg = f"{_perl_str(protocols.check_property(pid, 'preamble', ''))}{result}"
+            if method_name == "own":
+                dmsg = result  # the check gives the whole dmsg
+            else:
+                dmsg = f"{_perl_str(protocols.check_property(pid, 'preamble', ''))}{result}"
             self._log(5, f"{self.name}: Parse_MN, Decoded matched MN Protocol id {pid} dmsg={dmsg}")
             decoded.append(self._decoded(pid, dmsg, rmsg, "MN", rssi, freqafc))
         return decoded
@@ -949,3 +996,26 @@ class SignalduinoParser:
 def ids_sorted(ids: Iterable[str]) -> list[str]:
     """Protocol ids in numeric order, as FHEM sorts them."""
     return sorted(ids, key=float)
+
+
+def own_mn_check(pid: str, protocols: Protocols, raw_data: str) -> str | None:
+    """Not in FHEM: the method ``own`` of protocols_extra.json.
+
+    Every MN message is tried with every MN protocol, so an own protocol
+    checks its packet (CRC, family code) with the decoder of its client
+    module before it is dispatched. Returns the dmsg (with the preamble),
+    None to skip. Ecowitt_868 hands the families FHEM knows on to SD_WS as W<id>#.
+    """
+    from .devices.extra import _checks  # noqa: PLC0415 (late: the device modules import this module)
+
+    return _checks.check(pid, raw_data)
+
+
+def own_check_ok(protocols: Protocols, pid: str, dmsg: str) -> bool:
+    """Not in FHEM: MS/MU protocols of protocols_extra.json with method ``own``
+    dispatch only messages that their client module decodes (see own_mn_check)."""
+    if protocols.get_property(pid, "method") != "own":
+        return True
+    from .devices.extra import _checks  # noqa: PLC0415
+
+    return _checks.decodes(pid, dmsg)

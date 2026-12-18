@@ -139,5 +139,5 @@ def test_extra_protocols_need_high_ids() -> None:
     protocols = Protocols()
     with pytest.raises(ValueError, match="from 1000 up"):
         protocols.merge({"999": {"id": "999", "name": "x"}})
-    protocols.merge({"1000": {"id": "1000", "name": "own", "clockabs": 400, "sync": [1, -10]}})
-    assert protocols.protocol_exists("1000")
+    protocols.merge({"1999": {"id": "1999", "name": "own", "clockabs": 400, "sync": [1, -10]}})
+    assert protocols.protocol_exists("1999")
