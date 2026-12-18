@@ -1,0 +1,50 @@
+name: Upstream sync
+
+# Weekly: regenerate protocols.json and the golden test data from RFFHEM and
+# SIGNALduino_TOOL, list the Perl files that changed since UPSTREAM.md and
+# open (or update) one pull request. CI runs the tests on it.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Clone upstream
+        run: |
+          git clone -q --filter=blob:none https://github.com/RFD-FHEM/RFFHEM ../RFFHEM
+          git clone -q --depth 1 https://github.com/RFD-FHEM/SIGNALduino_TOOL ../SIGNALduino_TOOL
+      - name: Regenerate data
+        run: |
+          python tools/export_data_pm.py ../RFFHEM
+          python tools/import_testdata.py --rffhem ../RFFHEM --sdtool ../SIGNALduino_TOOL
+      - name: Report
+        id: report
+        run: |
+          python tools/upstream_status.py ../RFFHEM --update-generated --markdown "${RUNNER_TEMP}/report.md" || echo "todo=1" >> "$GITHUB_OUTPUT"
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          # A PR opened with GITHUB_TOKEN does not start the CI workflow; a
+          # fine-grained token in the secret UPSTREAM_SYNC_TOKEN does.
+          token: ${{ secrets.UPSTREAM_SYNC_TOKEN || github.token }}
+          branch: upstream-sync
+          delete-branch: true
+          commit-message: "Upstream sync: protocols.json and test data from RFFHEM"
+          title: "Upstream sync from RFFHEM"
+          body-path: ${{ runner.temp }}/report.md
+          labels: upstream

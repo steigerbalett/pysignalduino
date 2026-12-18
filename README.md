@@ -1,0 +1,132 @@
+# pysignalduino
+
+Python port of the SIGNALduino module of [FHEM](https://fhem.de)
+([RFFHEM](https://github.com/RFD-FHEM/RFFHEM)). It talks to a
+[SIGNALduino](https://github.com/RFD-FHEM/SIGNALDuino) (Arduino/ESP with a
+433/868 MHz CC1101 receiver), decodes its raw messages and sends commands.
+It is the library behind the Home Assistant integration
+[Signalduino Hub for HA](https://github.com/steigerbalett/ha-signalduino-hub).
+
+The goal is the same result as FHEM: a raw message of the firmware gives the
+same `dmsg` (for example `W33#...`) that FHEM hands to its client modules.
+The golden tests check this with FHEM's own test data.
+
+## Install
+
+```bash
+pip install pysignalduino
+```
+
+Python 3.13 or newer.
+
+## Command line
+
+```bash
+# decode raw messages (from a FHEM log, for example)
+pysignalduino decode "MS;P1=-372;P2=1098;P3=376;P4=-1096;P5=-6712;D=352121343421343421212121212121343434213421342134212134213421;CP=3;SP=5;R=73;m2;"
+
+# show what the SIGNALduino receives (ESP over TCP, USB stick)
+pysignalduino listen 192.168.1.20:23
+pysignalduino listen /dev/ttyUSB0@57600 --unknown
+
+# query the firmware, send
+pysignalduino get 192.168.1.20:23 ccconf
+pysignalduino send 192.168.1.20:23 "P3#is11111F0FF0F0#R6"
+```
+
+## Library
+
+```python
+import asyncio
+from pysignalduino import Signalduino
+
+
+async def main() -> None:
+    sd = Signalduino("192.168.1.20:23", on_message=lambda m: print(m.protocol_id, m.dmsg, m.rssi))
+    await sd.start()
+    async with asyncio.timeout(20):
+        await sd.wait_initialized()
+    print(sd.info.version, await sd.get("ccconf"))
+    await asyncio.Event().wait()
+
+
+asyncio.run(main())
+```
+
+| FHEM | pysignalduino |
+|------|---------------|
+| `define sduino SIGNALduino 192.168.1.20:23` | `Signalduino("192.168.1.20:23")` |
+| attr `whitelist_IDs`, `blacklist_IDs` | `whitelist=`, `blacklist=`, `set_filter()` |
+| attr `maxMuMsgRepeat`, `doubleMsgCheck_IDs` | `max_mu_msg_repeat=`, `double_msg_check_ids=` |
+| `get version/ccconf/...` | `await sd.get("version")` |
+| `set sendMsg P3#...` | `sd.send_msg("P3#...")` |
+| `set raw ...` | `sd.send_raw("...")` |
+| `set cc1101_freq/bWidth/rAmpl/sens/patable/reg` | `set_cc1101_freq()`, `set_cc1101_bwidth()`, ... |
+| attr `rfmode`, `set rfmodeTemp/rfmodeRestore` | `set_rfmode()`, `set_rfmode(..., volatile=True)`, `restore_rfmode()` |
+| `get rawmsg` | `SignalduinoParser().parse_raw(...)` |
+
+Logging: FHEM verbose 1-4 are ERROR, WARNING, INFO and DEBUG of the logger
+`pysignalduino`; verbose 5 is level 5.
+
+## Layout
+
+One Python module per Perl file of RFFHEM, see [UPSTREAM.md](UPSTREAM.md):
+
+```
+src/pysignalduino/
+  protocols.json        generated from SD_Protocols/Data.pm (do not edit)
+  protocols_extra.json  own protocols, ids from 1000
+  protocols.py          SD_Protocols.pm: protocol table, properties
+  sd_protocols.py       SD_Protocols.pm: mcBit2*, postDemo_*, Conv* methods
+  parser.py             00_SIGNALduino.pm: Parse_MS/MU/MC/MN, PatternExists, IdList
+  message.py            SD_Message.pm: Dispatch (duplicate filter)
+  device.py             SD_IO.pm + 00_SIGNALduino.pm: connection, init, queue, get/set
+  send.py               00_SIGNALduino.pm: Set_sendMsg, XmitLimitCheck
+  cc1101.py             SD_CC1101.pm: CC1101 registers and settings
+  cli.py                command line tool
+tools/
+  export_data_pm.py     Data.pm -> protocols.json (no Perl needed)
+  import_testdata.py    copies FHEM's test data into tests/golden/
+  upstream_status.py    lists Perl files changed since UPSTREAM.md
+```
+
+## Taking over changes of FHEM SIGNALduino
+
+1. The workflow `upstream-sync.yml` runs every Monday. It regenerates
+   `protocols.json` and the golden test data and opens the pull request
+   "Upstream sync from RFFHEM". Its text lists the Perl files that changed,
+   with links to the diffs. CI runs the golden tests on it.
+2. A new or changed protocol in Data.pm usually needs nothing else.
+3. A change in a ported Perl file: look for `# Perl: <function>` in the
+   module from the table in UPSTREAM.md, port the change, set the commit in
+   UPSTREAM.md.
+
+By hand:
+
+```bash
+git clone https://github.com/RFD-FHEM/RFFHEM ../RFFHEM
+git clone https://github.com/RFD-FHEM/SIGNALduino_TOOL ../SIGNALduino_TOOL
+python tools/export_data_pm.py ../RFFHEM
+python tools/import_testdata.py --rffhem ../RFFHEM --sdtool ../SIGNALduino_TOOL
+python tools/upstream_status.py ../RFFHEM
+pytest
+```
+
+A pull request opened by the workflow with the default `GITHUB_TOKEN` does not
+start CI. Put a fine-grained token (contents and pull requests: write) into the
+secret `UPSTREAM_SYNC_TOKEN`, or start CI on the branch by hand.
+
+## Development
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+ruff check . && ruff format --check . && mypy
+```
+
+## License
+
+GPL-3.0-or-later, like RFFHEM, whose code and data this is a port of.
+Authors of the original: S. Butzek (Sidey), Ralf9, HomeAutoUser,
+elektron-bbs and the RFD-FHEM contributors.

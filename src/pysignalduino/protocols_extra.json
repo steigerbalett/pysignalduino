@@ -1,0 +1,4 @@
+{
+  "comment": "Protocols of pysignalduino that FHEM SIGNALduino does not have. Ids from 1000 up. Same keys as Data.pm.",
+  "protocols": {}
+}

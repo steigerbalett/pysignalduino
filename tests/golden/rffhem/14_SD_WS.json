@@ -1,0 +1,3659 @@
+[
+   {
+      "data" : [
+         {
+            "comment" : "EuroChron weatherstation EFTH-800 / Channel 2 (ID 61 additionally)",
+            "dmsg" : "W27#113C49B04806",
+            "internals" : {
+               "DEF" : "SD_WS_27_TH_2",
+               "NAME" : "SD_WS_27_TH_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "48",
+               "state" : "T: 15.5 H: 48",
+               "temperature" : "15.5",
+               "type" : "EFTH-800, EFS-3110A"
+            },
+            "rmsg" : "MU;P0=-224;P1=258;P2=-487;P3=505;P4=-4884;P5=743;P6=-718;D=0121212301212303030301212123012123012123030123030121212121230121230121212121212121230301214565656561212123012121230121230303030121212301212301212303012303012121212123012123012121212121212123030121;CP=1;R=53;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "EuroChron weatherstation EFTH-800 / Channel 3 (ID 61 additionally)",
+            "dmsg" : "W27#21D442607679",
+            "internals" : {
+               "DEF" : "SD_WS_27_TH_3",
+               "NAME" : "SD_WS_27_TH_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "76",
+               "state" : "T: 3.8 H: 76",
+               "temperature" : "3.8",
+               "type" : "EFTH-800, EFS-3110A"
+            },
+            "rmsg" : "MU;P0=-241;P1=251;P2=-470;P3=500;P4=-4868;P5=743;P6=-718;D=012121212303030123012301212123012121212301212303012121212121230303012303012123030303012123014565656561212301212121230303012301230121212301212121230121230301212121212123030301230301212303030301212301;CP=1;R=23;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "EuroChron weatherstation EFTH-800 / Channel 3 (ID 61 additionally)",
+            "dmsg" : "W27#21D4435075DE",
+            "internals" : {
+               "DEF" : "SD_WS_27_TH_3",
+               "NAME" : "SD_WS_27_TH_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "75",
+               "state" : "T: 5.3 H: 75",
+               "temperature" : "5.3",
+               "type" : "EFTH-800, EFS-3110A"
+            },
+            "rmsg" : "MU;P0=-240;P1=253;P2=-487;P3=489;P4=-4860;P5=746;P6=-725;D=012121212303030123012301212123012121212303012301230121212121230303012301230303012303030301214565656561212301212121230303012301230121212301212121230301230123012121212123030301230123030301230303030121;CP=1;R=19;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "EuroChron weatherstation EFTH-800 / Channel 3  - wrong CRC",
+            "dmsg" : "W27#21D4435075DF",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#3"
+               }
+            ]
+         },
+         {
+            "comment" : "EuroChron EFS-3110A / Channel 4, variant nibble 8 (issue #889)",
+            "dmsg" : "W27#3F94519855C7",
+            "internals" : {
+               "DEF" : "SD_WS_27_TH_4",
+               "NAME" : "SD_WS_27_TH_4"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "4",
+               "humidity" : "55",
+               "state" : "T: 28.1 H: 55",
+               "temperature" : "28.1",
+               "type" : "EFTH-800, EFS-3110A"
+            },
+            "rmsg" : "MU;P0=-220;P1=273;P2=-447;P3=515;P4=-4840;P5=762;P6=-697;D=01230121212303030303012123012303030121230303012121212121212121230123012123012301212301230301230121212303030303012123014565656561212303030303030301212301230121212301230121212303012123030121212123012301230123030301212123030301;CP=1;R=22;",
+            "tests" : [
+               {
+                  "comment" : "#4"
+               }
+            ]
+         },
+         {
+            "comment" : "EuroChron EFS-3110A / Channel 4, variant nibble 8 (issue #889)",
+            "dmsg" : "W27#3F9451685379",
+            "internals" : {
+               "DEF" : "SD_WS_27_TH_4",
+               "NAME" : "SD_WS_27_TH_4"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "4",
+               "humidity" : "53",
+               "state" : "T: 27.8 H: 53",
+               "temperature" : "27.8",
+               "type" : "EFTH-800, EFS-3110A"
+            },
+            "rmsg" : "MU;P0=-221;P1=272;P2=-456;P3=512;P4=-4852;P5=751;P6=-708;D=01230121212121212121212303012303030121230303012301230121212121212121212123012301212301230301230121212121212121212303014565656561212303030303030301212301230121212301230121212301230301230121212123012301212303012303030301212301;CP=1;R=25;",
+            "tests" : [
+               {
+                  "comment" : "#5"
+               }
+            ]
+         },
+         {
+            "comment" : "EuroChron weatherstation EFTH-800 - wrong message length, CRC still matches",
+            "dmsg" : "W27#113C49B048FF06",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#6"
+               }
+            ]
+         }
+      ],
+      "id" : "27",
+      "module" : "SD_WS",
+      "name" : "EFTH-800"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER 6-in-1 temp diff not ok, without attr",
+            "dmsg" : "W115#9104143025BE18FFFFFF2928925A97FFF0000000000000000003",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "97",
+               "state" : "T: -7.5 H: 97 W: 0",
+               "temperature" : "-7.5",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "uv" : "0",
+               "windDirectionDegree" : "292",
+               "windDirectionText" : "WNW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=9104143025BE18FFFFFF2928925A97FFF0000000000000000003;R=189;",
+            "tests" : [
+               {
+                  "comment" : "#0",
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "setreadings" : {
+                     "humidity" : "92",
+                     "temperature" : "-1.5"
+                  }
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 6-in-1 temp diff ok, but hum diff not ok, with attr max-deviation-temp",
+            "dmsg" : "W115#9104143025BE18FFFFFF2928925A97FFF0000000000000000003",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "97",
+               "state" : "T: -7.5 H: 97 W: 0",
+               "temperature" : "-7.5",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "uv" : "0",
+               "windDirectionDegree" : "292",
+               "windDirectionText" : "WNW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=9104143025BE18FFFFFF2928925A97FFF0000000000000000003;R=189;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "max-deviation-temp" : "50"
+                  },
+                  "comment" : "#1",
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "setreadings" : {
+                     "humidity" : "92",
+                     "temperature" : "-1.5"
+                  }
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 6-in-1 hum diff ok, with attr max-deviation-hum",
+            "dmsg" : "W115#9104143025BE18FFFFFF2928925A97FFF0000000000000000003",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "97",
+               "state" : "T: -7.5 H: 97 W: 0",
+               "temperature" : "-7.5",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "uv" : "0",
+               "windDirectionDegree" : "292",
+               "windDirectionText" : "WNW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=9104143025BE18FFFFFF2928925A97FFF0000000000000000003;R=189;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "max-deviation-hum" : "65"
+                  },
+                  "comment" : "#2",
+                  "setreadings" : {
+                     "humidity" : "32",
+                     "temperature" : "-7.4"
+                  }
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 6-in-1 temp diff ok, hum diff ok, without attr",
+            "dmsg" : "W115#9104143025BE18FFFFFF2928925A97FFF0000000000000000003",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "97",
+               "state" : "T: -7.5 H: 97 W: 0",
+               "temperature" : "-7.5",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "uv" : "0",
+               "windDirectionDegree" : "292",
+               "windDirectionText" : "WNW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=9104143025BE18FFFFFF2928925A97FFF0000000000000000003;R=189;",
+            "tests" : [
+               {
+                  "comment" : "#3",
+                  "setreadings" : {
+                     "humidity" : "96",
+                     "temperature" : "-7.6"
+                  }
+               }
+            ]
+         }
+      ],
+      "id" : "115",
+      "module" : "SD_WS",
+      "name" : "BRESSER 6-in-1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "S522 (ID 33.2,51,53 additionally)",
+            "dmsg" : "W33#0501DD80038",
+            "internals" : {
+               "DEF" : "SD_WS_33_T_1",
+               "NAME" : "SD_WS_33_T_1"
+            },
+            "readings" : {
+               "channel" : "1",
+               "state" : "T: 24.2",
+               "temperature" : "24.2",
+               "type" : "E0001PA, s014, S522, TCM, TFA 30.3200, TX-EZ6"
+            },
+            "rmsg" : "MS;P1=-8035;P2=504;P3=-2027;P4=-3945;D=21232323232324232423232323232323242424232424242324242323232323232323232323232324242423;CP=2;SP=1;R=19;O;m0;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "S522"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "S522 (ID 33.2,51,53 additionally) - wrong CRC",
+            "dmsg" : "W33#0501DD8003F",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "33",
+      "module" : "SD_WS",
+      "name" : "Conrad S522"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "fuer Wetterstation TZS First Austria",
+            "dmsg" : "W33#17412998A4C",
+            "internals" : {
+               "DEF" : "SD_WS_33_TH_1",
+               "NAME" : "SD_WS_33_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "38",
+               "humidityTrend" : "rising",
+               "sendmode" : "manual",
+               "state" : "T: 26.7 H: 38",
+               "temperature" : "26.7",
+               "temperatureTrend" : "consistent",
+               "type" : "E0001PA, s014, S522, TCM, TFA 30.3200, TX-EZ6"
+            },
+            "rmsg" : "MS;P0=-3788;P1=-7610;P4=621;P5=-1895;D=41454545404540404045404545454545404545404540454540404545404045454540454045454045454040;CP=4;SP=1;O;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "TX-EZ6"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "33",
+      "module" : "SD_WS",
+      "name" : "TX-EZ6"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Conrad (ID 33.2,51,53 additionally)",
+            "dmsg" : "W33#26C6F570804",
+            "internals" : {
+               "DEF" : "SD_WS_33_TH_2",
+               "NAME" : "SD_WS_33_TH_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "44",
+               "sendmode" : "auto",
+               "state" : "T: 15.5 H: 44",
+               "temperature" : "15.5",
+               "type" : "E0001PA, s014, S522, TCM, TFA 30.3200, TX-EZ6"
+            },
+            "rmsg" : "MS;P0=-7990;P1=485;P3=-2061;P4=-4060;D=10131314131314141314141313131414131414141413141314131414141313131314131313131313131314;CP=1;SP=0;R=4;O;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "E0001PA"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "33",
+      "module" : "SD_WS",
+      "name" : "renkforce E0001PA"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Thermo-hygro sensor for base station 35.1126 (ID 53 additionally)",
+            "dmsg" : "W33#14C1C594C0C",
+            "internals" : {
+               "DEF" : "SD_WS_33_TH_1",
+               "NAME" : "SD_WS_33_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "53",
+               "state" : "T: 18.8 H: 53",
+               "temperature" : "18.8",
+               "type" : "E0001PA, s014, S522, TCM, TFA 30.3200, TX-EZ6"
+            },
+            "rmsg" : "MS;P1=-7796;P2=745;P3=-1976;P4=-3929;D=21232323242324232324242323232323242424232323242324242323242324232324242323232323232424;CP=2;SP=1;R=30;O;m2;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "other"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "33.1",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3200"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "(ID 0.3 additionally)",
+            "dmsg" : "W33#3E23C564824",
+            "internals" : {
+               "DEF" : "SD_WS_33_TH_1",
+               "NAME" : "SD_WS_33_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "41",
+               "state" : "T: 5.1 H: 41",
+               "temperature" : "5.1",
+               "type" : "E0001PA, s014, S522, TCM, TFA 30.3200, TX-EZ6"
+            },
+            "rmsg" : "MS;P1=393;P2=-7752;P3=-2047;P4=-3993;D=12131314141414141313131413131314141414131313141314131414131314131314131313131314131314;CP=1;SP=2;R=230;O;m1;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "other"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "33.2",
+      "module" : "SD_WS",
+      "name" : "Tchibo Wetterstation"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "SD_WS37_TH (ID 61,84,89 additionally)",
+            "dmsg" : "W37#D9165C307B",
+            "internals" : {
+               "DEF" : "SD_WS37_TH_1",
+               "NAME" : "SD_WS37_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "48",
+               "state" : "T: 22.7 H: 48",
+               "temperature" : "22.7",
+               "type" : "Bresser 7009994"
+            },
+            "rmsg" : "MU;P0=729;P1=-736;P2=483;P3=-251;P4=238;P5=-491;D=010101012323452323454523454545234523234545234523232345454545232345454545452323232345232340;CP=4;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "SD_WS37_TH (ID 61,84,89 additionally) - wrong checksum",
+            "dmsg" : "W37#D9165C307C",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "37",
+      "module" : "SD_WS",
+      "name" : "Bresser 7009994"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "NC-3911",
+            "dispatch_repeats" : "4",
+            "dmsg" : "W38#12A2C5D0C",
+            "internals" : {
+               "DEF" : "SD_WS_38_T_2",
+               "NAME" : "SD_WS_38_T_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "beep" : "off",
+               "channel" : "2",
+               "state" : "T: 20.9",
+               "temperature" : "20.9",
+               "type" : "NC-3911"
+            },
+            "rmsg" : "MU;P0=-235;P1=496;P2=253;P3=-479;P4=-957;P5=743;P6=-720;CP=2;D=010231023232310231010232323102310101023102323232310102323245656565623232310232310231023102323231023101023232310231010102310232323231010232324565656562323231023231023102310232323102310102323231023101010231023232323101023232456565656232323102323102310231023232310231010232323102310101023102323232310102323245656565623232310232310231023102323231023101023232310231010102310232323231010232324565656562323231023231023102310232323102310102323231023101010231023232323101023232456565656232323102323102;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "NC-3911 - wrong checksum",
+            "dmsg" : "W38#12A2C5FFC",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "38",
+      "module" : "SD_WS",
+      "name" : "NC-3911-675"
+   },
+   {
+      "data" : [
+         {
+            "dmsg" : "W44#D12160652EDE9F9B10",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "68",
+               "state" : "T: 3.2 H: 68",
+               "temperature" : "3.2",
+               "type" : "BresserTemeo"
+            },
+            "rmsg" : "MU;P0=32001;P1=-1939;P2=1967;P3=3896;P4=-3895;D=01213424242124212121242121242121212124212424212121212121242421212421242121242124242421242421242424242124212124242424242421212424212424212121242121212;CP=2;R=39;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "27.7C / 75%, Channel 2, ID 16 - reale SIGNALduino MU-Rohaufnahme",
+            "dmsg" : "W44#EB4204EF14BDFB1114",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "75",
+               "state" : "T: 27.7 H: 75",
+               "temperature" : "27.7",
+               "type" : "BresserTemeo"
+            },
+            "rmsg" : "MU;P0=1955;P1=-1954;P2=3972;P3=-3910;D=01012303030301030103030103010101010301010101010103010103030301030303030101010301030101030103030303010303030303030103030101010301010103010101030103010;CP=0;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 60",
+            "dmsg" : "W44#F02784ED0FD87B1236",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "78",
+               "state" : "T: 27.6 H: 78",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#6"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 60",
+            "dmsg" : "W44#F02784F10FD87B0FFE",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "78",
+               "state" : "T: 27.8 H: 78",
+               "temperature" : "27.8",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#7"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 60",
+            "dmsg" : "W44#EF2784F310D87B0CF2",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "77",
+               "state" : "T: 27.9 H: 77",
+               "temperature" : "27.9",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#8"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 60",
+            "dmsg" : "W44#E42784EF1BD87B10D4",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "72",
+               "state" : "T: 27.7 H: 72",
+               "temperature" : "27.7",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#9"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 2, ID 76",
+            "dmsg" : "W44#E24984ED1DB67B12D0",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "71",
+               "state" : "T: 27.6 H: 71",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#10"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 2, ID 76",
+            "dmsg" : "W44#E04984EF1FB67B10D0",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "70",
+               "state" : "T: 27.7 H: 70",
+               "temperature" : "27.7",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#11"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 2, ID 76",
+            "dmsg" : "W44#E04984F11FB67B0EBA",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "70",
+               "state" : "T: 27.8 H: 70",
+               "temperature" : "27.8",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#12"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 109",
+            "dmsg" : "W44#CE6DA4F131925B0F6E",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "67",
+               "state" : "T: 27.8 H: 67",
+               "temperature" : "27.8",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#13"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 109",
+            "dmsg" : "W44#CA6DA4F135925B0FAE",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "65",
+               "state" : "T: 27.8 H: 65",
+               "temperature" : "27.8",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#14"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 109",
+            "dmsg" : "W44#C96DA4EF36925B10E6",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "64",
+               "state" : "T: 27.7 H: 64",
+               "temperature" : "27.7",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#15"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 77",
+            "dmsg" : "W44#C829A4ED37D65B1288",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "64",
+               "state" : "T: 27.6 H: 64",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#16"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 77",
+            "dmsg" : "W44#C629A4EF39D65B108C",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "63",
+               "state" : "T: 27.7 H: 63",
+               "temperature" : "27.7",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#17"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 77",
+            "dmsg" : "W44#C629A4ED39D65B12AE",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "63",
+               "state" : "T: 27.6 H: 63",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#18"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 2, ID 11",
+            "dmsg" : "W44#C64164EB39BE9B157E",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "63",
+               "state" : "T: 27.5 H: 63",
+               "temperature" : "27.5",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#19"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 2, ID 11",
+            "dmsg" : "W44#C64164ED39BE9B1340",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "63",
+               "state" : "T: 27.6 H: 63",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#20"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 2, ID 11",
+            "dmsg" : "W44#C44164ED3BBE9B1362",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "62",
+               "state" : "T: 27.6 H: 62",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#21"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 60",
+            "dmsg" : "W44#C46784ED3B987B12D8",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "62",
+               "state" : "T: 27.6 H: 62",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#22"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 60",
+            "dmsg" : "W44#C26784EB3D987B1514",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "61",
+               "state" : "T: 27.5 H: 61",
+               "temperature" : "27.5",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#23"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 122",
+            "dmsg" : "W44#C22F44EB3DD0BB1514",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "61",
+               "state" : "T: 27.5 H: 61",
+               "temperature" : "27.5",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#24"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 122",
+            "dmsg" : "W44#C02F44E53FD0BB1B80",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "60",
+               "state" : "T: 27.2 H: 60",
+               "temperature" : "27.2",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#25"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 118 - nach Batteriewechsel",
+            "dmsg" : "W44#C42EC4E73BD13B19B6",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "62",
+               "state" : "T: 27.3 H: 62",
+               "temperature" : "27.3",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#26"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 118 - nach Batteriewechsel",
+            "dmsg" : "W44#C42EC4EB3BD13B156E",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "62",
+               "state" : "T: 27.5 H: 62",
+               "temperature" : "27.5",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#27"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 118 - nach Batteriewechsel",
+            "dmsg" : "W44#C42EC4ED3BD13B1350",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "62",
+               "state" : "T: 27.6 H: 62",
+               "temperature" : "27.6",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#28"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 101 - Batterie schwach (LOW BAT)",
+            "dmsg" : "W44#B2ACA5274D535AD872",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "low",
+               "channel" : "1",
+               "humidity" : "59",
+               "state" : "T: 29.3 H: 59",
+               "temperature" : "29.3",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#29"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 1, ID 101 - Batterie ok (NORM BAT)",
+            "dmsg" : "W44#AC2CA52B53D35AD50C",
+            "internals" : {
+               "DEF" : "BresserTemeo_1",
+               "NAME" : "BresserTemeo_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "56",
+               "state" : "T: 29.5 H: 56",
+               "temperature" : "29.5",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#30"
+               }
+            ]
+         }
+      ],
+      "id" : "44",
+      "module" : "SD_WS",
+      "name" : "BRESSER Temeo Trend"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "28.2C / 88%, Channel 2, ID 16 - x-Variante (Feuchte >79%), reale SIGNALduino MU-Rohaufnahme",
+            "dmsg" : "W44x#11420504EEBDFAFB1C",
+            "internals" : {
+               "DEF" : "BresserTemeo_2",
+               "NAME" : "BresserTemeo_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "88",
+               "state" : "T: 28.2 H: 88",
+               "temperature" : "28.2",
+               "type" : "BresserTemeo"
+            },
+            "rmsg" : "MU;P0=-304;P1=1954;P2=-1953;P3=-3906;P4=3976;P5=-5800;D=012134512121213121212131213121212121312121212121213121312121212121312121313131213131312131213131313121313131313131213121313131313121313121212131313121;CP=1;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 64 - x-Variante (Feuchte >79%)",
+            "dmsg" : "W44x#126804F2ED97FB0CA6",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "89",
+               "state" : "T: 27.9 H: 89",
+               "temperature" : "27.9",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 64 - x-Variante (Feuchte >79%)",
+            "dmsg" : "W44x#0E680500F197FAFFEA",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "87",
+               "state" : "T: 28 H: 87",
+               "temperature" : "28",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Channel 3, ID 64 - x-Variante (Feuchte >79%)",
+            "dmsg" : "W44x#026804EEFD97FB11FE",
+            "internals" : {
+               "DEF" : "BresserTemeo_3",
+               "NAME" : "BresserTemeo_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "81",
+               "state" : "T: 27.7 H: 81",
+               "temperature" : "27.7",
+               "type" : "BresserTemeo"
+            },
+            "tests" : [
+               {
+                  "comment" : "#3"
+               }
+            ]
+         }
+      ],
+      "id" : "44.1",
+      "module" : "SD_WS",
+      "name" : "BRESSER Temeo Trend"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "von 2016 (ID 42 additionally)",
+            "dispatch_repeats" : "1",
+            "dmsg" : "W50#FF550541FF9A",
+            "internals" : {
+               "DEF" : "SD_WS_50_SM_1",
+               "NAME" : "SD_WS_50_SM_1"
+            },
+            "readings" : {
+               "channel" : "1",
+               "humidity" : "5",
+               "state" : "T: 25 H: 5",
+               "temperature" : "25",
+               "type" : "XT300"
+            },
+            "rmsg" : "MU;P0=248;P1=-21400;P2=545;P3=-925;P4=1368;P5=-12308;D=01232323232323232343234323432343234343434343234323432343434343432323232323232323232343432323432345232323232323232343234323432343234343434343234323432343434343432323232323232323232343432323432345232323232323232343234323432343234343434343234323432343434343;CP=2;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "50",
+      "module" : "SD_WS",
+      "name" : "Opus_XT300"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Lidl Weatherstation, Channel 1",
+            "dmsg" : "W51#11225FB401",
+            "internals" : {
+               "DEF" : "SD_WS_51_TH_1",
+               "NAME" : "SD_WS_51_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "40",
+               "sendmode" : "auto",
+               "state" : "T: 17.3 H: 40",
+               "temperature" : "17.3",
+               "trend" : "falling",
+               "type" : "Auriol IAN 275901, IAN 114324, IAN 60107"
+            },
+            "rmsg" : "MS;P0=-1848;P1=577;P2=-4066;P3=-15997;P4=1013;P5=-1001;P6=-7875;D=16101010121010101210101210101012101012101212121212121012121012101010101010101010121345454545;CP=1;SP=6;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "51",
+      "module" : "SD_WS",
+      "name" : "IAN 114324"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Lidl Weatherstation, Channel 3 (ID 0 additionally, CUL_TCM97001 -> with DEF Auriol_IAN_8)",
+            "dmsg" : "W51#0849536953",
+            "internals" : {
+               "DEF" : "SD_WS_51_TH_3",
+               "NAME" : "SD_WS_51_TH_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "95",
+               "sendmode" : "manual",
+               "state" : "T: 6.3 H: 95",
+               "temperature" : "6.3",
+               "trend" : "rising",
+               "type" : "Auriol IAN 275901, IAN 114324, IAN 60107"
+            },
+            "rmsg" : "MS;P0=-4074;P1=608;P2=-1825;P3=-15980;P4=1040;P5=-975;P6=-7862;D=16121212121012121212101212101212101210121012121010121010121012121012101210121210101345454545;CP=1;SP=6;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "51",
+      "module" : "SD_WS",
+      "name" : "IAN 275901"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Lidl Weatherstation, Channel 1  (ID 0 additionally, CUL_TCM97001 -> with DEF Auriol_IAN_240)",
+            "dmsg" : "W51#F03048F761",
+            "internals" : {
+               "DEF" : "SD_WS_51_TH_1",
+               "NAME" : "SD_WS_51_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "76",
+               "sendmode" : "auto",
+               "state" : "T: -2.9 H: 76",
+               "temperature" : "-2.9",
+               "trend" : "consistent",
+               "type" : "Auriol IAN 275901, IAN 114324, IAN 60107"
+            },
+            "rmsg" : "MS;P2=594;P3=-7386;P4=-4081;P5=-1873;D=2324242424252525252525242425252525252425252425252524242424252424242524242525252524;CP=2;SP=3;R=242;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "51",
+      "module" : "SD_WS",
+      "name" : "IAN 60107"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "CH1, Lidl IAN 314695 (ID 33,51 additionally)",
+            "dmsg" : "W53#0700DF7A4E0",
+            "internals" : {
+               "DEF" : "SD_WS_53_TH_1",
+               "NAME" : "SD_WS_53_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "61",
+               "state" : "T: 22.3 H: 61",
+               "temperature" : "22.3",
+               "type" : "Auriol IAN 314695"
+            },
+            "rmsg" : "MS;P1=608;P2=-2074;P3=-4138;P4=-9138;D=14121212121213131312121212121212121313121313131313121313131312131212131212131313121212;CP=1;SP=4;R=0;O;m1;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "CH1, Lidl IAN 314695 (ID 33,51 additionally)",
+            "dmsg" : "W53#0700F2764A4",
+            "internals" : {
+               "DEF" : "SD_WS_53_TH_1",
+               "NAME" : "SD_WS_53_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "59",
+               "state" : "T: 24.2 H: 59",
+               "temperature" : "24.2",
+               "type" : "Auriol IAN 314695"
+            },
+            "rmsg" : "MS;P1=611;P2=-2075;P3=-4160;P4=-9134;D=14121212121213131312121212121212121313131312121312121313131213131212131212131213121213;CP=1;SP=4;R=0;O;m2;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "53",
+      "module" : "SD_WS",
+      "name" : "AURIOL AHFL 433 B2"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "CH2, Lidl IAN 314695 (ID 33,51 additionally)",
+            "dmsg" : "W53#0710B88C4CC",
+            "internals" : {
+               "DEF" : "SD_WS_53_TH_2",
+               "NAME" : "SD_WS_53_TH_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "70",
+               "state" : "T: 18.4 H: 70",
+               "temperature" : "18.4",
+               "type" : "Auriol IAN 314695"
+            },
+            "rmsg" : "MS;P0=606;P1=-2075;P2=-4136;P3=-9066;D=03010101010102020201010102010101010201020202010101020101010202010101020101020201010202;CP=0;SP=3;R=0;O;m2;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "CH2, Lidl IAN 314695 (ID 33,51 additionally) - wrong checksum",
+            "dmsg" : "W53#0710B88C4FF",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "53",
+      "module" : "SD_WS",
+      "name" : "AURIOL AHFL 433 B2"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Rain sensor for base station 47.3005.01 / decode as MU",
+            "dmsg" : "W54#3D9C430618AA01340",
+            "internals" : {
+               "DEF" : "SD_WS_54_R",
+               "NAME" : "SD_WS_54_R"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain_total" : "73.66",
+               "rawRainCounter" : "290",
+               "sendCounter" : "3",
+               "state" : "R: 73.66",
+               "type" : "TFA 30.3233.01"
+            },
+            "rmsg" : "MU;P1=247;P2=-750;P3=722;P4=-489;P5=491;P6=-236;P7=-2184;D=1232141456565656145656141456565614141456141414145656141414141456561414141456561414145614561456145614141414141414145614145656145614141732321414565656561456561414565656141414561414141456561414141414565614141414565614141456145614561456141414141414141456141;CP=1;R=55;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Rain sensor for base station 47.3005.01 / decode as MU",
+            "dmsg" : "W54#3D9C430A1BAA01898",
+            "internals" : {
+               "DEF" : "SD_WS_54_R",
+               "NAME" : "SD_WS_54_R"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain_total" : "74.422",
+               "rawRainCounter" : "293",
+               "sendCounter" : "5",
+               "state" : "R: 74.422",
+               "type" : "TFA 30.3233.01"
+            },
+            "rmsg" : "MU;P0=-1672;P1=740;P2=-724;P3=260;P4=-468;P5=504;P6=-230;D=012123434565656563456563434565656343434563434343456563434343456345634343434565634565656345634563456343434343434343456563434345634345656;CP=3;R=4;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "54",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3233.01"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Rain sensor for base station 47.3005.01 / decode as MS",
+            "dmsg" : "W54#3896E10467AA0068",
+            "internals" : {
+               "DEF" : "SD_WS_54_R",
+               "NAME" : "SD_WS_54_R"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain_total" : "28.702",
+               "rawRainCounter" : "113",
+               "sendCounter" : "2",
+               "state" : "R: 28.702",
+               "type" : "TFA 30.3233.01"
+            },
+            "rmsg" : "MS;P0=-241;P1=486;P2=241;P3=-488;P4=-2098;P5=738;P6=-730;D=24565623231010102323231023231023101023101010232323231023232323231023232310102323101010102310231023102323232323232323232310102310232323;CP=2;SP=4;R=30;O;b=19;s=1;m0;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Rain sensor for base station 47.3005.01 / decode as MS",
+            "dmsg" : "W54#3896E1066AAA0076",
+            "internals" : {
+               "DEF" : "SD_WS_54_R",
+               "NAME" : "SD_WS_54_R"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain_total" : "29.464",
+               "rawRainCounter" : "116",
+               "sendCounter" : "3",
+               "state" : "R: 29.464",
+               "type" : "TFA 30.3233.01"
+            },
+            "rmsg" : "MS;P0=-491;P1=242;P2=476;P3=-248;P4=-2096;P5=721;P6=-745;D=14565610102323231010102310102310232310232323101010102310101010102323101023231023102310231023102310231010101010101010101023232310232310;CP=1;SP=4;R=10;O;b=135;s=1;m0;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Rain sensor for base station 47.3005.01 / decode as MS - wrong CRC",
+            "dmsg" : "W54#3896E1066AAA0077",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "54.1",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3233.01"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "(ID 12 additionally)",
+            "dmsg" : "W58#468714600AED0",
+            "internals" : {
+               "DEF" : "SD_WS_58_T_2",
+               "NAME" : "SD_WS_58_T_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "state" : "T: 22.2",
+               "temperature" : "22.2",
+               "type" : "TFA 30.3208.02, FT007xx"
+            },
+            "rmsg" : "MC;LL=-1047;LH=903;SL=-545;SH=449;D=800AE5E3AE7FD44BC00572F1D73FEA25E002B9788;C=494;L=161;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "(ID 12 additionally)",
+            "dmsg" : "W58#468714610AAE0",
+            "internals" : {
+               "DEF" : "SD_WS_58_T_2",
+               "NAME" : "SD_WS_58_T_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "state" : "T: 22.3",
+               "temperature" : "22.3",
+               "type" : "TFA 30.3208.02, FT007xx"
+            },
+            "rmsg" : "MC;LL=-1047;LH=902;SL=-546;SH=452;D=0015CBC75CF7AA8F800AE5E3AE7BD547C00572F1D0;C=487;L=165;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "58",
+      "module" : "SD_WS",
+      "name" : "Froggit FT007T"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Thermo-hygro sensor with 2 Repeats",
+            "dmsg" : "W58#45C8142445DB0",
+            "internals" : {
+               "DEF" : "SD_WS_58_TH_2",
+               "NAME" : "SD_WS_58_TH_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "69",
+               "state" : "T: 18.9 H: 69",
+               "temperature" : "18.9",
+               "type" : "TFA 30.3208.02, FT007xx"
+            },
+            "rmsg" : "MC;LL=-981;LH=964;SL=-480;SH=520;D=002BA37EBDBBA24F0015D1BF5EDDD127800AE8DFAF6EE893C;C=486;L=194;R=34;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Thermo-hygro sensor with 2 Repeats - wrong CRC",
+            "dmsg" : "W58#45C8142445DC0",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "58",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3208.02"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Fine Offset Electronics WH2, WH2A Temperature/Humidity sensor",
+            "dmsg" : "W64#FE97615C94381E",
+            "internals" : {
+               "DEF" : "SD_WS_WH2_0",
+               "NAME" : "SD_WS_WH2_0"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "74",
+               "state" : "T: 17.4 H: 74",
+               "temperature" : "17.4",
+               "type" : "WH2, WH2A"
+            },
+            "rmsg" : "MU;P0=-28888;P1=461;P2=-1012;P3=1440;D=01212121212121232123232123212121232121232323232123212321212123232123232123212323232321212123232323232321212121;CP=1;R=202;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset Electronics WH2, WH2A Temperature/Humidity sensor",
+            "dmsg" : "W64#FE976236540E90",
+            "internals" : {
+               "DEF" : "SD_WS_WH2_0",
+               "NAME" : "SD_WS_WH2_0"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "42",
+               "state" : "T: 28.3 H: 42",
+               "temperature" : "28.3",
+               "type" : "WH2, WH2A"
+            },
+            "rmsg" : "MU;P0=-25696;P1=479;P2=-985;P3=1461;D=01212121212121232123232123212121232121232323212323232121232121232321232123212323232323232121212321232321232323;CP=1;R=215;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset Electronics WH2, WH2A Temperature/Humidity sensor",
+            "dmsg" : "W64#FE9041CC812844",
+            "internals" : {
+               "DEF" : "SD_WS_WH2_0",
+               "NAME" : "SD_WS_WH2_0"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "64",
+               "state" : "T: 23 H: 64",
+               "temperature" : "23",
+               "type" : "WH2, WH2A"
+            },
+            "rmsg" : "MU;P0=134;P1=-113;P3=412;P4=-1062;P5=1379;D=01010101013434343434343454345454345454545454345454545454343434545434345454345454545454543454543454345454545434545454345;CP=3;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset Electronics WH2, WH2A Temperature/Humidity sensor - wrong CRC",
+            "dmsg" : "W64#FE9041CC812C44",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#3"
+               }
+            ]
+         }
+      ],
+      "id" : "64",
+      "module" : "SD_WS",
+      "name" : "WH2"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "PEARL infactory Poolthermometer (ID 64 additionally)",
+            "dmsg" : "W71#589A829FDFF4",
+            "internals" : {
+               "DEF" : "SD_WS71_T_1",
+               "NAME" : "SD_WS71_T_1"
+            },
+            "readings" : {
+               "channel" : "1",
+               "state" : "T: 24.2",
+               "temperature" : "24.2",
+               "type" : "PV-8644"
+            },
+            "rmsg" : "MU;P0=1735;P1=-1160;P2=591;P3=-876;D=0123012323010101230101232301230123010101010123012301012323232323232301232323232323232323012301012;CP=2;R=97;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "71",
+      "module" : "SD_WS",
+      "name" : "PV-8644"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Version 06/2017",
+            "dmsg" : "W84#033B1FC328",
+            "internals" : {
+               "DEF" : "SD_WS_84_TH_2",
+               "NAME" : "SD_WS_84_TH_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "59",
+               "sendmode" : "auto",
+               "state" : "T: -6.1 H: 59",
+               "temperature" : "-6.1",
+               "type" : "Auriol IAN 283582, TV-4848"
+            },
+            "rmsg" : "MU;P0=595;P1=344;P2=-862;P3=846;P4=244;P5=-602;P7=-251;D=1232323245454545454507074545070707450707454545070707070707074545454507074545074507454540;CP=4;R=4;",
+            "state" : "T: -6.1 H: 59",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "84",
+      "module" : "SD_WS",
+      "name" : "Auriol IAN 283582"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Aldi (ID 40 additionally)",
+            "dmsg" : "W84#A64D20D570",
+            "internals" : {
+               "DEF" : "SD_WS_84_TH_3",
+               "NAME" : "SD_WS_84_TH_3"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "3",
+               "humidity" : "77",
+               "sendmode" : "auto",
+               "state" : "T: 21.3 H: 77",
+               "temperature" : "21.3",
+               "type" : "Auriol IAN 283582, TV-4848"
+            },
+            "rmsg" : "MU;P0=-30004;P1=815;P2=-910;P3=599;P4=-263;P5=234;P6=-621;D=0121212345634565634345656345656343456345656345656565656343456345634563456343434565656;CP=5;R=5;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "84",
+      "module" : "SD_WS",
+      "name" : "Sempre 92596/65395"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Amazon (ID 37,63 additionally)",
+            "dispatch_repeats" : "1",
+            "dmsg" : "W84#5E36012D24",
+            "internals" : {
+               "DEF" : "SD_WS_84_TH_1",
+               "NAME" : "SD_WS_84_TH_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "54",
+               "sendmode" : "auto",
+               "state" : "T: 30.1 H: 54",
+               "temperature" : "30.1",
+               "type" : "Auriol IAN 283582, TV-4848"
+            },
+            "rmsg" : "MU;P0=859;P1=-845;P2=-253;P3=240;P4=-598;P5=617;D=45252525234343452523452523434343434343434523434523452523452343452343452345234010101013452345252525234343452523452523434343434343434523434523452523452343452343452345234010101013452345252525234343452523452523434343434343434523434523452523452343452343452345;CP=3;R=63;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "84",
+      "module" : "SD_WS",
+      "name" : "Tecvance TV-4848"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Thermo-hygro sensor for base station 35.1140.01 (ID 54,61 additionally)",
+            "dmsg" : "W85#0C45C60124B0554F8",
+            "internals" : {
+               "DEF" : "SD_WS_85_THW_1",
+               "NAME" : "SD_WS_85_THW_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "humidity" : "85",
+               "state" : "T: 8.7 H: 85",
+               "temperature" : "8.7",
+               "type" : "TFA 30.3222.02, TFA 30.3251.10, LaCrosse TX141W"
+            },
+            "rmsg" : "MU;P0=-509;P1=474;P2=-260;P3=228;P4=718;P5=-745;D=01212303030303012301230123012301230301212121230454545453030303012123030301230303012301212123030301212303030303030303012303012303012303012301212303030303012301230123012301230301212121212454545453030303012123030301230303012301212123030301212303030303030303;CP=3;R=46;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Thermo-hygro sensor for base station 35.1140.01 - wrong CRC",
+            "dmsg" : "W85#0C45C60124B0554E8",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "85",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3222.02, Temp"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Thermo-hygro sensor for base station 35.1140.01 (ID 54,61 additionally)",
+            "dmsg" : "W85#0C35A602015000C98",
+            "internals" : {
+               "DEF" : "SD_WS_85_THW_1",
+               "NAME" : "SD_WS_85_THW_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "state" : "W: 2.1",
+               "type" : "TFA 30.3222.02, TFA 30.3251.10, LaCrosse TX141W",
+               "windSpeed" : "2.1"
+            },
+            "rmsg" : "MU;P0=242;P1=-506;P2=467;P3=-248;P4=723;P5=-736;D=01012323010123010123014545454501010101232301010101232301230123230123010123230101010101010123010101010101010123012301230101010101010101010101012323010123010123234545454501010101232301010101232301230123230123010123230101010101010123010101010101010123012301;CP=0;R=52;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "85",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3222.02, Wind"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "additionally windDirectionDegree and windDirectionText",
+            "dmsg" : "W85#0BFF0F0203B03A980",
+            "internals" : {
+               "DEF" : "SD_WS_85_THW_1",
+               "NAME" : "SD_WS_85_THW_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "state" : "W: 5.9",
+               "type" : "TFA 30.3222.02, TFA 30.3251.10, LaCrosse TX141W",
+               "windDirectionDegree" : "58",
+               "windDirectionText" : "ENE",
+               "windSpeed" : "5.9"
+            },
+            "rmsg" : "MU;P0=-28464;P1=493;P2=-238;P3=244;P4=-492;P5=728;P6=-732;D=01212123434343412121212343434343434123434343434343412121234121234343434343412121234123412343412123434343456565656343434341234121212121212121212123434343412121212343434343434123434343434343412121234121234343434343412121234123412343412123434343456565656343;CP=3;R=20;O;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "TFA_30.3251.10"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "windDirectionText N, windDirectionDegree 355",
+            "dmsg" : "W85#0BFF0F02000163C10",
+            "internals" : {
+               "DEF" : "SD_WS_85_THW_1",
+               "NAME" : "SD_WS_85_THW_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "1",
+               "state" : "W: 0",
+               "type" : "TFA 30.3222.02, TFA 30.3251.10, LaCrosse TX141W",
+               "windDirectionDegree" : "355",
+               "windDirectionText" : "N",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MU;P0=-11716;P1=485;P2=-239;P3=251;P4=-490;P5=732;P6=-726;D=01212121234343434121212123434343434341234343434343434343434343434343434123412123434341212121234343434341234565656563434343412341212121212121212121234343434121212123434343434341234343434343434343434343434343434123412123434341212121234343434341234565656563;CP=3;R=23;O;",
+            "tests" : [
+               {
+                  "attributes" : {
+                     "model" : "TFA_30.3251.10"
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "85",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3251.10 Windsensor"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Thermo-hygro sensor for base station 35.1140.01 (ID 37,61 additionally)",
+            "dispatch_repeats" : "1",
+            "dmsg" : "W89#F012333E01",
+            "internals" : {
+               "DEF" : "SD_WS_89_TH_2",
+               "NAME" : "SD_WS_89_TH_2"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "2",
+               "humidity" : "62",
+               "sendmode" : "auto",
+               "state" : "T: 6.3 H: 62",
+               "temperature" : "6.3",
+               "type" : "TFA 30.3221.02"
+            },
+            "rmsg" : "MU;P0=22960;P1=-893;P2=775;P3=409;P4=-296;P5=182;P6=-513;D=01212121343434345656565656565634565634565656343456563434565634343434345656565656565656342121212134343434565656565656563456563456565634345656343456563434343434565656565656565634212121213434343456565656565656345656345656563434565634345656343434343456565656;CP=5;R=22;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "89",
+      "module" : "SD_WS",
+      "name" : "TFA 30.3221.02"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Temp sensor Id: 0C (ID 63 additionally)",
+            "dmsg" : "W94#0D830661B366C",
+            "internals" : {
+               "DEF" : "SD_WS_94_T",
+               "NAME" : "SD_WS_94_T"
+            },
+            "readings" : {
+               "state" : "T: -14.6",
+               "temperature" : "-14.6",
+               "type" : "Atech"
+            },
+            "rmsg" : "MU;P0=-32001;P1=1525;P2=-303;P3=-7612;P4=-2008;D=01212121212121213141414141212141212141414141412121414141414121214141212141414141212141212141412121412121414121214121;CP=1;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Temp sensor Id: 0C (ID 63 additionally)",
+            "dmsg" : "W94#0D830018CCC",
+            "internals" : {
+               "DEF" : "SD_WS_94_T",
+               "NAME" : "SD_WS_94_T"
+            },
+            "readings" : {
+               "state" : "T: -0.4",
+               "temperature" : "-0.4",
+               "type" : "Atech"
+            },
+            "rmsg" : "MU;P0=-32001;P1=1533;P2=-297;P3=-7612;P4=-2005;D=0121212121212121314141414121214121214141414141212141414141414141414141412121414141212141412121414121;CP=1;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Temp sensor Id: 0C (ID 63 additionally)",
+            "dmsg" : "W94#0D8000336CC",
+            "internals" : {
+               "DEF" : "SD_WS_94_T",
+               "NAME" : "SD_WS_94_T"
+            },
+            "readings" : {
+               "state" : "T: 0.2",
+               "temperature" : "0.2",
+               "type" : "Atech"
+            },
+            "rmsg" : "MU;P0=-32001;P1=1532;P2=-299;P3=-7608;P4=-2005;D=0121212121212121314141414121214121214141414141414141414141414141414141212141412121412121412121414121;CP=1;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Temp sensor Id: 0C (ID 63 additionally)",
+            "dispatch_repeats" : "1",
+            "dmsg" : "W94#0D80180CDB6C",
+            "internals" : {
+               "DEF" : "SD_WS_94_T",
+               "NAME" : "SD_WS_94_T"
+            },
+            "readings" : {
+               "state" : "T: 10.2",
+               "temperature" : "10.2",
+               "type" : "Atech"
+            },
+            "rmsg" : "MU;P0=-31292;P1=1529;P2=-300;P3=-7610;P4=-2009;D=012121212121212131414141412121412121414141414141414141412121414141414141412121414121214121214121214121214121012121212121212131414141412121412121414141414141414141412121414141414141412121414121214121214121214121214121;CP=1;",
+            "tests" : [
+               {
+                  "comment" : "#3"
+               }
+            ]
+         },
+         {
+            "comment" : "Temp sensor Id: 0C (ID 63 additionally)",
+            "dispatch_repeats" : "1",
+            "dmsg" : "W94#0D8031B60C6C",
+            "internals" : {
+               "DEF" : "SD_WS_94_T",
+               "NAME" : "SD_WS_94_T"
+            },
+            "readings" : {
+               "state" : "T: 27",
+               "temperature" : "27",
+               "type" : "Atech"
+            },
+            "rmsg" : "MU;P0=-31290;P1=1533;P2=-297;P3=-7608;P4=-2006;D=012121212121212131414141412121412121414141414141414141212141414121214121214121214141414141212141414121214121012121212121212131414141412121412121414141414141414141212141414121214121214121214141414141212141414121214121;CP=1;",
+            "tests" : [
+               {
+                  "comment" : "#4"
+               }
+            ]
+         }
+      ],
+      "id" : "94",
+      "module" : "SD_WS",
+      "name" : "Atech"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BBQ temperature sensor",
+            "dmsg" : "W106#2632DC",
+            "internals" : {
+               "DEF" : "SD_WS_106_T",
+               "NAME" : "SD_WS_106_T"
+            },
+            "readings" : {
+               "state" : "T: 22.6",
+               "temperature" : "22.6",
+               "type" : "GT-TMBBQ-01"
+            },
+            "rmsg" : "MS;P0=525;P1=-2051;P3=-8905;P4=-4062;D=0301010401010404010101040401010401040401040404;CP=0;SP=3;R=35;e;b=2;m0;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "BBQ temperature sensor",
+            "dmsg" : "W106#9A57A8",
+            "internals" : {
+               "DEF" : "SD_WS_106_T",
+               "NAME" : "SD_WS_106_T"
+            },
+            "readings" : {
+               "state" : "T: 88.1",
+               "temperature" : "88.1",
+               "type" : "GT-TMBBQ-01"
+            },
+            "rmsg" : "MS;P1=-8514;P2=488;P3=-4075;P4=-2068;D=2123242423232423242423242324232323232423242324;CP=2;SP=1;R=31;e;b=70;s=4;m0;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "BBQ temperature sensor",
+            "dmsg" : "W106#9A5D20",
+            "internals" : {
+               "DEF" : "SD_WS_106_T",
+               "NAME" : "SD_WS_106_T"
+            },
+            "readings" : {
+               "state" : "T: 97.8",
+               "temperature" : "97.8",
+               "type" : "GT-TMBBQ-01"
+            },
+            "rmsg" : "MS;P1=-9144;P2=469;P3=-4101;P4=-2099;D=2123242423232423242423242323232423242423242424;CP=2;SP=1;R=58;O;b=70;s=4;m0;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "106",
+      "module" : "SD_WS",
+      "name" : "GT-TMBBQ-01s"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Fine Offset WH51, ECOWITT WH51, MISOL/1, Froggit DP100 Soil Moisture Sensor",
+            "dmsg" : "W107#5100C6BF107F1FF8BBFFFFFFEE22",
+            "internals" : {
+               "DEF" : "SD_WS_107_H",
+               "NAME" : "SD_WS_107_H"
+            },
+            "readings" : {
+               "adc" : "187",
+               "batteryVoltage" : "1.6",
+               "humidity" : "31",
+               "state" : " H: 31",
+               "type" : "WH51, DP100, MISOL/1"
+            },
+            "rmsg" : "MN;D=5100C6BF107F1FF8BBFFFFFFEE22;R=14;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset WH51, ECOWITT WH51, MISOL/1, Froggit DP100 Soil Moisture Sensor",
+            "dmsg" : "W107#51006B586E7F24F8D2FFFFFF3C288",
+            "internals" : {
+               "DEF" : "SD_WS_107_H",
+               "NAME" : "SD_WS_107_H"
+            },
+            "readings" : {
+               "adc" : "210",
+               "batteryVoltage" : "1.4",
+               "humidity" : "36",
+               "state" : " H: 36",
+               "type" : "WH51, DP100, MISOL/1"
+            },
+            "rmsg" : "MN;D=51006B586E7F24F8D2FFFFFF3C288;R=14;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset WH51, ECOWITT WH51, MISOL/1, Froggit DP100 Soil Moisture Sensor",
+            "dmsg" : "W107#510D48E6107F1B00AA00000010F0",
+            "internals" : {
+               "DEF" : "SD_WS_107_H",
+               "NAME" : "SD_WS_107_H"
+            },
+            "readings" : {
+               "adc" : "170",
+               "batteryVoltage" : "1.6",
+               "humidity" : "27",
+               "state" : " H: 27",
+               "type" : "WH51, DP100, MISOL/1"
+            },
+            "rmsg" : "MN;D=510D48E6107F1B00AA00000010F0;R=53;",
+            "tests" : [
+               {
+                  "comment" : "#3"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset WH51, ECOWITT WH51, MISOL/1, Froggit DP100 Soil Moisture Sensor - wrong checksum",
+            "dmsg" : "W107#510D48E6107F1B00AA00000010F1",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#4"
+               }
+            ]
+         },
+         {
+            "comment" : "Fine Offset WH51, ECOWITT WH51, MISOL/1, Froggit DP100 Soil Moisture Sensor - wrong CRC",
+            "dmsg" : "W107#510D48E6107F1B00AA00000011F0",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#5"
+               }
+            ]
+         }
+      ],
+      "id" : "107",
+      "module" : "SD_WS",
+      "name" : "WH51"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER 5-in-1 Weather Center, Bresser Professional Rain Gauge",
+            "dmsg" : "W108#AD8008700810070228443500",
+            "internals" : {
+               "DEF" : "SD_WS_108",
+               "NAME" : "SD_WS_108"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "humidity" : "28",
+               "rain" : "354.4",
+               "state" : "T: 20.7 H: 28 W: 0.8 R: 354.4",
+               "temperature" : "20.7",
+               "type" : "Bresser_5in1, Bresser_rain_gauge, Fody_E42, Fody_E43",
+               "windDirectionDegree" : "157.5",
+               "windDirectionText" : "SSE",
+               "windGust" : "0.8",
+               "windSpeed" : "0.8"
+            },
+            "rmsg" : "MN;D=E7527FF78FF7EFF8FDD7BBCAFF18AD80087008100702284435000002;R=213;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 5-in-1 Weather Center, Bresser Professional Rain Gauge",
+            "dmsg" : "W108#AD8000D00010280078443508",
+            "internals" : {
+               "DEF" : "SD_WS_108",
+               "NAME" : "SD_WS_108"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "humidity" : "78",
+               "rain" : "354.4",
+               "state" : "T: -2.8 H: 78 W: 0 R: 354.4",
+               "temperature" : "-2.8",
+               "type" : "Bresser_5in1, Bresser_rain_gauge, Fody_E42, Fody_E43",
+               "windDirectionDegree" : "292.5",
+               "windDirectionText" : "WNW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=E8527FFF2FFFEFD7FF87BBCAF717AD8000D000102800784435080000;R=214;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 5-in-1 Weather Center, Bresser Professional Rain Gauge",
+            "dmsg" : "W108#AD8014F01310800088483600",
+            "internals" : {
+               "DEF" : "SD_WS_108",
+               "NAME" : "SD_WS_108"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "humidity" : "88",
+               "rain" : "364.8",
+               "state" : "T: 8 H: 88 W: 1.3 R: 364.8",
+               "temperature" : "8",
+               "type" : "Bresser_5in1, Bresser_rain_gauge, Fody_E42, Fody_E43",
+               "windDirectionDegree" : "337.5",
+               "windDirectionText" : "NNW",
+               "windGust" : "2",
+               "windSpeed" : "1.3"
+            },
+            "rmsg" : "MN;D=E6527FEB0FECEF7FFF77B7C9FF19AD8014F013108000884836000003;R=211;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "108",
+      "module" : "SD_WS",
+      "name" : "BRESSER 5in1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Weather station with rain gauge",
+            "dmsg" : "W110#9C1B060001EA05AD4",
+            "internals" : {
+               "DEF" : "SD_WS_110_TR",
+               "NAME" : "SD_WS_110_TR"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain" : "26.6",
+               "rawRainCounter" : "266",
+               "sendCounter" : "3",
+               "state" : "T: 16.3 R: 26.6",
+               "temperature" : "16.3",
+               "type" : "ADE WS1907"
+            },
+            "rmsg" : "MU;P0=970;P1=-112;P2=516;P3=-984;P4=2577;P5=-2692;P6=7350;D=01234343450503450503434343434505034343434343434343434343434343434505050503450345034343434343450345050345034505034503456503434505050343434343450503450503434343434505034343434343434343434343434343434505050503450345034343434343450345050345034505034503456503;CP=0;R=12;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Weather station with rain gauge",
+            "dmsg" : "W110#9C1B041E03A705884",
+            "internals" : {
+               "DEF" : "SD_WS_110_TR",
+               "NAME" : "SD_WS_110_TR"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain" : "80.8",
+               "rawRainCounter" : "808",
+               "sendCounter" : "2",
+               "state" : "T: 12.6 R: 80.8",
+               "temperature" : "12.6",
+               "type" : "ADE WS1907"
+            },
+            "rmsg" : "MU;P0=7344;P1=384;P2=-31380;P3=272;P4=-972;P5=2581;P6=-2689;P7=990;D=12345454545676745676745454545456745454545456767676745454545454545676767456745456767674545454545674567674545456745454545606745456767674545454545676745676745454545456745454545456767676745454545454545676767456745456767674545454545674567674545456745454545606;CP=7;R=19;O;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Weather station with rain gauge",
+            "dmsg" : "W110#9C1B042B039805864",
+            "internals" : {
+               "DEF" : "SD_WS_110_TR",
+               "NAME" : "SD_WS_110_TR"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "rain" : "82.1",
+               "rawRainCounter" : "821",
+               "sendCounter" : "2",
+               "state" : "T: 11.8 R: 82.1",
+               "temperature" : "11.8",
+               "type" : "ADE WS1907"
+            },
+            "rmsg" : "MU;P0=-5332;P1=6864;P2=-2678;P3=994;P4=-977;P5=2693;D=01234545232323454545454523234523234545454545234545454523452345232345454545454523232345452323454545454545454523452323454545452323454521234545232323454545454523234523234545454545234545454523452345232345454545454523232345452323454545454545454523452323454545;CP=3;R=248;O;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Weather station with rain gauge - wrong checksum",
+            "dmsg" : "W110#9C1B042B039805874",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#3"
+               }
+            ]
+         }
+      ],
+      "id" : "110",
+      "module" : "SD_WS",
+      "name" : "ADE WS 1907"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Water tank level monitor with temperature",
+            "dmsg" : "W111#5F5B8860F110C400C9",
+            "internals" : {
+               "DEF" : "SD_WS_111_TL",
+               "NAME" : "SD_WS_111_TL"
+            },
+            "readings" : {
+               "distance" : "111",
+               "state" : "T: 16.8 D: 111",
+               "temperature" : "16.8",
+               "type" : "TS-FT002"
+            },
+            "rmsg" : "MU;P0=-21110;P1=484;P2=-971;P3=-488;D=01213121212121213121312121312121213131312131313131212131313131312121212131313121313131213131313121213131312131313131313131313131212131312131312101213121212121213121312121312121213131312131313131212131313131312121212131313121313131213131313121213131312131;CP=1;R=26;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Water tank level monitor with temperature",
+            "dmsg" : "W111#5F5B8840F170240069",
+            "internals" : {
+               "DEF" : "SD_WS_111_TL",
+               "NAME" : "SD_WS_111_TL"
+            },
+            "readings" : {
+               "distance" : "47",
+               "state" : "T: 19 D: 47",
+               "temperature" : "19",
+               "type" : "TS-FT002"
+            },
+            "rmsg" : "MU;P0=-31628;P1=469;P2=-980;P3=-499;P4=-22684;D=01213121212121213121312121312121213131312131313131213131313131312121212131313121312121213131313131312131312131313131313131313131312121312131312141213121212121213121312121312121213131312131313131213131313131312121212131313121312121213131313131312131312131;CP=1;R=38;O;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Water tank level monitor with temperature",
+            "dmsg" : "W111#5F5B8840F110A40089",
+            "internals" : {
+               "DEF" : "SD_WS_111_TL",
+               "NAME" : "SD_WS_111_TL"
+            },
+            "readings" : {
+               "distance" : "47",
+               "state" : "T: 20 D: 47",
+               "temperature" : "20",
+               "type" : "TS-FT002"
+            },
+            "rmsg" : "MU;P0=-5980;P1=464;P2=-988;P3=-511;P4=-22660;D=01213121212121213121312121312121213131312131313131213131313131312121212131313121313131213131313121312131312131313131313131313131213131312131312141213121212121213121312121312121213131312131313131213131313131312121212131313121313131213131313121312131312131;CP=1;R=38;O;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Water tank level monitor with temperature - wrong XOR",
+            "dmsg" : "W111#5F5B8840F110A4008A",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#3"
+               }
+            ]
+         }
+      ],
+      "id" : "111",
+      "module" : "SD_WS",
+      "name" : "TS-FT002"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Wireless Grill Thermometer",
+            "dmsg" : "W113#2F06E896D14E",
+            "internals" : {
+               "DEF" : "SD_WS_113_T",
+               "NAME" : "SD_WS_113_T"
+            },
+            "readings" : {
+               "state" : "T: 203 T2: 300",
+               "temperature" : "203",
+               "temperature2" : "300",
+               "type" : "GFGT_433_B1"
+            },
+            "rmsg" : "MS;P1=-262;P2=237;P3=-760;P6=-2972;P7=721;D=26232371237171717123232323237171237171712371232323712323712371712371712371232323712371232371717123;CP=2;SP=6;R=1;O;m2;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Wireless Grill Thermometer",
+            "dmsg" : "W113#2F06E348D102",
+            "internals" : {
+               "DEF" : "SD_WS_113_T",
+               "NAME" : "SD_WS_113_T"
+            },
+            "readings" : {
+               "state" : "T: 201 T2: 257",
+               "temperature" : "201",
+               "temperature2" : "257",
+               "type" : "GFGT_433_B1"
+            },
+            "rmsg" : "MS;P2=-754;P3=247;P5=-2996;P6=718;P7=-272;D=35323267326767676732323232326767326767673232326767326732326732323267673267323232673232323232326732;CP=3;SP=5;R=3;O;m2;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Wireless Grill Thermometer",
+            "dmsg" : "W113#2F00A5AED106",
+            "internals" : {
+               "DEF" : "SD_WS_113_T",
+               "NAME" : "SD_WS_113_T"
+            },
+            "readings" : {
+               "state" : "T: 24 T2: 29",
+               "temperature" : "24",
+               "temperature2" : "29",
+               "type" : "GFGT_433_B1"
+            },
+            "rmsg" : "MS;P1=-761;P2=249;P4=-3005;P5=718;P6=-270;D=24212156215656565621212121212121215621562121562156562156215656562156562156212121562121212121565621;CP=2;SP=4;R=34;O;m2;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "113",
+      "module" : "SD_WS",
+      "name" : "GFGT_433_B1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER 3-in-1",
+            "dmsg" : "W115#C898BE40041218FF88FF0008017E88FFF04F0000000000000000",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "88",
+               "state" : "T: -1.7 H: 88 W: 0.7",
+               "temperature" : "-1.7",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "uv" : "0",
+               "windDirectionDegree" : "0",
+               "windDirectionText" : "N",
+               "windGust" : "0.7",
+               "windSpeed" : "0.7"
+            },
+            "rmsg" : "MN;D=C898BE40041218FF88FF0008017E88FFF04F0000000000000000;R=190;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "115",
+      "module" : "SD_WS",
+      "name" : "BRESSER 3-in-1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER 6-in-1 Weather Center, Bresser new 5-in-1 sensors 7002550",
+            "dmsg" : "W115#3BF120B00C1618FF77FF0458152293FFF06B0000",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "93",
+               "state" : "T: 15.2 H: 93 W: 0.8",
+               "temperature" : "15.2",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "windDirectionDegree" : "45",
+               "windDirectionText" : "NE",
+               "windGust" : "0.8",
+               "windSpeed" : "0.8"
+            },
+            "rmsg" : "MN;D=3BF120B00C1618FF77FF0458152293FFF06B0000;R=242;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 6-in-1 Weather Center, Bresser new 5-in-1 sensors 7002550",
+            "dmsg" : "W115#1E6C20B00C1618FF99FF0458FFFFA9FF015B0000",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "channel" : "0",
+               "rain" : "5.6",
+               "state" : "W: 0.6 R: 5.6",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "windDirectionDegree" : "45",
+               "windDirectionText" : "NE",
+               "windGust" : "0.6",
+               "windSpeed" : "0.6"
+            },
+            "rmsg" : "MN;D=1E6C20B00C1618FF99FF0458FFFFA9FF015B0000;R=241;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 6-in-1",
+            "dmsg" : "W115#9104143025BE18FFFFFF2928925A97FFF0000000000000000003",
+            "internals" : {
+               "DEF" : "SD_WS_115_0",
+               "NAME" : "SD_WS_115_0"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "channel" : "0",
+               "humidity" : "97",
+               "state" : "T: -7.5 H: 97 W: 0",
+               "temperature" : "-7.5",
+               "type" : "Bresser_6in1, new Bresser_5in1",
+               "uv" : "0",
+               "windDirectionDegree" : "292",
+               "windDirectionText" : "WNW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=9104143025BE18FFFFFF2928925A97FFF0000000000000000003;R=189;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "115",
+      "module" : "SD_WS",
+      "name" : "BRESSER 6-in-1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Bresser_6in1 Thermo-/hygro sensor",
+            "dmsg" : "W115#6CD6197005FD2900000000002126630000A1FFFF07000000000000000000",
+            "internals" : {
+               "DEF" : "SD_WS_115_21",
+               "NAME" : "SD_WS_115_21"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "21",
+               "humidity" : "63",
+               "state" : "T: 21.2 H: 63",
+               "temperature" : "21.2",
+               "type" : "Bresser_6in1, new Bresser_5in1"
+            },
+            "rmsg" : "MN;D=6CD6197005FD2900000000002126630000A1FFFF07000000000000000000;R=28;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "115",
+      "module" : "SD_WS",
+      "name" : "BRESSER 6-in-1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Bresser Explore Scientific SM60020 Soil moisture Sensor",
+            "dmsg" : "W115#F16E187000E347FFFFFF0000252216FFF004000",
+            "internals" : {
+               "DEF" : "SD_WS_115_47",
+               "NAME" : "SD_WS_115_47"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : "47",
+               "humidity" : "99",
+               "state" : "T: 25.2 H: 99",
+               "temperature" : "25.2",
+               "type" : "Bresser_6in1, new Bresser_5in1"
+            },
+            "rmsg" : "MN;D=F16E187000E347FFFFFF0000252216FFF004000;R=242;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "115",
+      "module" : "SD_WS",
+      "name" : "Bresser Explore Scientific"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Thunder and lightning sensor Fine Offset WH57, aka Froggit DP60, aka Ambient Weather WH31L",
+            "dmsg" : "W116#5780C655051401C4D0",
+            "internals" : {
+               "DEF" : "SD_WS_116",
+               "NAME" : "SD_WS_116"
+            },
+            "readings" : {
+               "batteryPercent" : "100",
+               "count" : "1",
+               "distance" : "20",
+               "identified" : "lightning",
+               "state" : "I: lightning D: 20",
+               "type" : "WH57, DP60, WH31L"
+            },
+            "rmsg" : "MN;D=5780C655051401C4D0;R=37;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Thunder and lightning sensor Fine Offset WH57, aka Froggit DP60, aka Ambient Weather WH31L",
+            "dmsg" : "W116#5740C655053F0A7272",
+            "internals" : {
+               "DEF" : "SD_WS_116",
+               "NAME" : "SD_WS_116"
+            },
+            "readings" : {
+               "batteryPercent" : "100",
+               "count" : "10",
+               "distance" : "63",
+               "identified" : "disturbance",
+               "state" : "I: disturbance D: 63",
+               "type" : "WH57, DP60, WH31L"
+            },
+            "rmsg" : "MN;D=5740C655053F0A7272;R=39;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Thunder and lightning sensor Fine Offset WH57, aka Froggit DP60, aka Ambient Weather WH31L - wrong checksum",
+            "dmsg" : "W116#5740C655053F0A7273",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Thunder and lightning sensor Fine Offset WH57, aka Froggit DP60, aka Ambient Weather WH31L - wrong CRC",
+            "dmsg" : "W116#5740C655053F0A7372",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#3"
+               }
+            ]
+         }
+      ],
+      "id" : "116",
+      "module" : "SD_WS",
+      "name" : "WH57"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER 7-in-1 Weather Center",
+            "dmsg" : "W117#56820C5F2760B2000000000084001270870066760000000000AAAAAA",
+            "internals" : {
+               "DEF" : "SD_WS_117",
+               "NAME" : "SD_WS_117"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "brightness" : "6.676",
+               "humidity" : "87",
+               "rain" : "8.4",
+               "state" : "T: 12.7 H: 87 W: 0 R: 8.4 B: 6.676",
+               "temperature" : "12.7",
+               "type" : "Bresser_7in1",
+               "uv" : "0",
+               "windDirectionDegree" : "276",
+               "windDirectionText" : "W",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=FC28A6F58DCA18AAAAAAAAAA2EAAB8DA2DAACCDCAAAAAAAAAA000000;R=29;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 7-in-1 Weather Center",
+            "dmsg" : "W117#E76E0C5F1920BA000000000000001310880003600000000000AAAAAA",
+            "internals" : {
+               "DEF" : "SD_WS_117",
+               "NAME" : "SD_WS_117"
+            },
+            "readings" : {
+               "batteryChanged" : "0",
+               "batteryState" : "ok",
+               "brightness" : "0.36",
+               "humidity" : "88",
+               "rain" : "0",
+               "state" : "T: 13.1 H: 88 W: 0 R: 0 B: 0.36",
+               "temperature" : "13.1",
+               "type" : "Bresser_7in1",
+               "uv" : "0",
+               "windDirectionDegree" : "192",
+               "windDirectionText" : "SSW",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=4DC4A6F5B38A10AAAAAAAAAAAAAAB9BA22AAA9CAAAAAAAAAAA000000;R=15;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER 7-in-1 Weather Center",
+            "dmsg" : "W117#A65A0C5F1320BA000000000000001016940011560000000000AAAAAA",
+            "internals" : {
+               "DEF" : "SD_WS_117",
+               "NAME" : "SD_WS_117"
+            },
+            "readings" : {
+               "batteryChanged" : "0",
+               "batteryState" : "low",
+               "brightness" : "1.156",
+               "humidity" : "94",
+               "rain" : "0",
+               "state" : "T: 10.1 H: 94 W: 0 R: 0 B: 1.156",
+               "temperature" : "10.1",
+               "type" : "Bresser_7in1",
+               "uv" : "0",
+               "windDirectionDegree" : "132",
+               "windDirectionText" : "SE",
+               "windGust" : "0",
+               "windSpeed" : "0"
+            },
+            "rmsg" : "MN;D=0CF0A6F5B98A10AAAAAAAAAAAAAABABC3EAABBFCAAAAAAAAAA000000;R=28;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "117",
+      "module" : "SD_WS",
+      "name" : "BRESSER 7-in-1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER PM2.5/10 air quality meter",
+            "dmsg" : "W117#49C8CAC2176023178000700080009004400530054039600000AA",
+            "internals" : {
+               "DEF" : "SD_WS_117_1",
+               "NAME" : "SD_WS_117_1"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryVoltage" : 3.96,
+               "channel" : 1,
+               "pm_10" : 9,
+               "pm_2_5" : 8,
+               "state" : "PM2.5: 8 PM10: 9",
+               "type" : "Bresser_7in1"
+            },
+            "rmsg" : "MN;D=E3626068BDCA89BD2AAADAAA2AAA3AAEEAAF9AAFEA93CAAAAA00;R=10;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER PM2.5/10 air quality meter",
+            "dmsg" : "W117#065CCAC2176023178058806290636099999999999939600000AA",
+            "internals" : {
+               "DEF" : "SD_WS_117_1",
+               "NAME" : "SD_WS_117_1"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryVoltage" : 3.96,
+               "channel" : 1,
+               "pm_10" : 636,
+               "pm_2_5" : 629,
+               "state" : "PM2.5: 629 PM10: 636",
+               "type" : "Bresser_7in1"
+            },
+            "rmsg" : "MN;D=ACF66068BDCA89BD2AF22AC83AC9CA33333333333393CAAAAA00;R=9;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : 117,
+      "module" : "SD_WS",
+      "name" : "BRESSER PM2.5/10"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Weather station with 30.3151 (T/H-transmitter), 30.3152 (rain gauge), 30.3153 (anemometer)",
+            "dmsg" : "W120#FEAB049EA804080C53AC",
+            "internals" : {
+               "DEF" : "SD_WS_120",
+               "NAME" : "SD_WS_120"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "humidity" : "84",
+               "rain" : "473.1",
+               "rawRainCounter" : "1577",
+               "state" : "T: 19.1 H: 84 W: 0.7 R: 473.1",
+               "temperature" : "19.1",
+               "type" : "TFA_35.1077",
+               "windGust" : "1.3",
+               "windSpeed" : "0.7"
+            },
+            "rmsg" : "MU;P0=-6544;P1=486;P2=-987;P3=1451;D=01212121212121232123212321232121232323232321232321232321212121232123212321232323232323232321232323232323212323232323232321212323232123212323212121232123212123;CP=1;R=51;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Weather station with 30.3151 (T/H-transmitter), 30.3152 (rain gauge), 30.3153 (anemometer)",
+            "dmsg" : "W120#FEAB04D85602040DD0F6",
+            "internals" : {
+               "DEF" : "SD_WS_120",
+               "NAME" : "SD_WS_120"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "humidity" : "43",
+               "rain" : "530.4",
+               "rawRainCounter" : "1768",
+               "state" : "T: 22 H: 43 W: 0.3 R: 530.4",
+               "temperature" : "22",
+               "type" : "TFA_35.1077",
+               "windGust" : "0.7",
+               "windSpeed" : "0.3"
+            },
+            "rmsg" : "MU;P0=-15856;P1=480;P2=-981;P3=1460;D=01212121212121232123212321232121232323232321232321212321212323232321232123212123232323232323212323232323232123232323232321212321212123212323232321212121232121;CP=1;R=47;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Weather station with 30.3151 (T/H-transmitter), 30.3152 (rain gauge), 30.3153 (anemometer)",
+            "dmsg" : "W120#FEDFD52C040444920614",
+            "internals" : {
+               "DEF" : "SD_WS_120",
+               "NAME" : "SD_WS_120"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "dcf" : "2022-09-03 16:02:02",
+               "state" : "",
+               "type" : "TFA_35.1077"
+            },
+            "rmsg" : "MU;P0=-13168;P1=469;P2=-1000;P3=1450;D=01212121212121232121232121212121212123212321232123232123212123232323232323212323232323232321232323212323232123232123232123232123232323232321212323232321232123;CP=1;R=79;",
+            "tests" : [
+               {
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Weather station with 30.3151 (T/H-transmitter), 30.3152 (rain gauge), 30.3153 (anemometer) - wrong CRC",
+            "dmsg" : "W120#FEDFD52C040444920615",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "120",
+      "module" : "SD_WS",
+      "name" : "TFA 35.1077.54.S2"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Wireless Grill-, Meat-, Roasting-Thermometer with 4 Temperature Sensors",
+            "dmsg" : "W122#926301360136014001680000B88",
+            "internals" : {
+               "DEF" : "SD_WS_122_T",
+               "NAME" : "SD_WS_122_T"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "state" : "T: 36 T2: 32 T3: 31 T4: 31",
+               "temperature" : "36",
+               "temperature2" : "32",
+               "temperature3" : "31",
+               "temperature4" : "31",
+               "transmitter" : "on",
+               "type" : "TM40"
+            },
+            "rmsg" : "MU;P0=3412;P1=-1029;P2=1043;P3=4706;P4=-2986;P5=549;P6=-1510;P7=-562;D=01212121212121213456575756575756575756565757575656575757575757575657575656575656575757575757575756575756565756565757575757575757565756575757575757575757575757575657565657565757575757575757575757575757575757575756575656565757575621212121212121213456575756;CP=5;R=2;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Wireless Grill-, Meat-, Roasting-Thermometer with 4 Temperature Sensors",
+            "dmsg" : "W122#926300DC00DC00DC033E0000DE8",
+            "internals" : {
+               "DEF" : "SD_WS_122_T",
+               "NAME" : "SD_WS_122_T"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "state" : "T: 83 T2: 22 T3: 22 T4: 22",
+               "temperature" : "83",
+               "temperature2" : "22",
+               "temperature3" : "22",
+               "temperature4" : "22",
+               "transmitter" : "on",
+               "type" : "TM40"
+            },
+            "rmsg" : "MU;P0=11276;P1=-1039;P2=1034;P3=4704;P4=-2990;P5=543;P6=-1537;P7=-559;D=01212121212121213456575756575756575756565757575656575757575757575756565756565657575757575757575757565657565656575757575757575757575656575656565757575757575757565657575656565656575757575757575757575757575757575756565756565656575621212121212121213456575756;CP=5;R=12;O;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "122",
+      "module" : "SD_WS",
+      "name" : "Temola TM40"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Inkbird IBS-P01R Pool Thermometer, Inkbird ITH-20R",
+            "dmsg" : "W123#D3910F800301005A0655FA001405140535F6",
+            "internals" : {
+               "DEF" : "SD_WS_123_T",
+               "NAME" : "SD_WS_123_T"
+            },
+            "readings" : {
+               "batteryChanged" : "0",
+               "batteryPercent" : 90,
+               "state" : "T: 25",
+               "temperature" : 25,
+               "type" : "IBS-P01R, ITH-20R"
+            },
+            "rmsg" : "MN;D=D3910F800301005A0655FA001405140535F6;R=10;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Inkbird IBS-P01R Pool Thermometer, Inkbird ITH-20R - wrong CRC",
+            "dmsg" : "W123#D3910F800301005A0655FA001405140535F7",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : "123",
+      "module" : "SD_WS",
+      "name" : "Inkbird IBS-P01R"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Inkbird IBS-P01R Pool Thermometer, Inkbird ITH-20R",
+            "dmsg" : "W123#D3910F00010301207E43FE0014055802772A",
+            "internals" : {
+               "DEF" : "SD_WS_123_T",
+               "NAME" : "SD_WS_123_T"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryPercent" : 32,
+               "humidity" : 60,
+               "state" : "T: 25.4 H: 60",
+               "temperature" : 25.4,
+               "type" : "IBS-P01R, ITH-20R"
+            },
+            "rmsg" : "MN;D=D3910F00010301207E43FE0014055802772A;R=232;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : "123",
+      "module" : "SD_WS",
+      "name" : "Inkbird ITH-20R"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Ecowitt WH31 Temp Hum sensor channel 1",
+            "dmsg" : "W125#300282623704516C000200",
+            "rmsg" : "MN;D=300282623704516C000200;R=63;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_125_TH_1",
+                     "NAME" : "SD_WS_125_TH_1"
+                  },
+                  "readings" : {
+                     "humidity" : 55,
+                     "state" : "T: 21.0 H: 55",
+                     "temperature" : "21.0",
+                     "type" : "WH31e, WH31b, DP50, DNT000005",
+                     "batteryState" : "ok",
+                     "channel" : 1
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Ecowitt WH31 Temp Hum sensor channel 2",
+            "dmsg" : "W125#300292373CDA116C000200",
+            "rmsg" : "MN;D=300292373CDA116C000200;R=63;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_125_TH_2",
+                     "NAME" : "SD_WS_125_TH_2"
+                  },
+                  "readings" : {
+                     "humidity" : 60,
+                     "state" : "T: 16.7 H: 60",
+                     "temperature" : "16.7",
+                     "type" : "WH31e, WH31b, DP50, DNT000005",
+                     "batteryState" : "ok",
+                     "channel" : 2
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Ecowitt WH31 Temp Hum sensor channel 3",
+            "dmsg" : "W125#30E0A1C634FEA96C000200",
+            "rmsg" : "MN;D=30E0A1C634FEA96C000200;R=63;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_125_TH_3",
+                     "NAME" : "SD_WS_125_TH_3"
+                  },
+                  "readings" : {
+                     "humidity" : 52,
+                     "state" : "T: 5.4 H: 52",
+                     "temperature" : "5.4",
+                     "type" : "WH31e, WH31b, DP50, DNT000005",
+                     "batteryState" : "ok",
+                     "channel" : 3
+                  },
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "DNT000005 Temp Hum sensor DCF message",
+            "dmsg" : "W125#52971025010910492909B3",
+            "rmsg" : "MN;D=52971025010910492909B3;R=33;A=2;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_125_DCF",
+                     "NAME" : "SD_WS_125_DCF"
+                  },
+                  "readings" : {
+                     "dcf" : "2025-01-09 10:49:29",
+                     "state" : "97: 2025-01-09 10:49:29",
+                     "type" : "WH31e, WH31b, DP50, DNT000005"
+                  },
+                  "comment" : "#3"
+               }
+            ]
+         },
+         {
+            "comment" : "Ecowitt WH31 Temp Hum sensor - wrong checksum ",
+            "dmsg" : "W125#300282623704526C000200",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#4"
+               }
+            ]
+
+         },
+         {
+            "comment" : "Ecowitt WH31 Temp Hum sensor - wrong CRC ",
+            "dmsg" : "W125#302282623705616C000200",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#5"
+               }
+            ]
+
+         }
+      ],
+      "id" : "125",
+      "module" : "SD_WS",
+      "name" : "Fine Offset | Ambient Weather WH31E Thermo-Hygrometer Sensor"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Ecowitt WH40 rain gauge (14 byte)",
+            "dmsg" : "W126#40011CDF8F0000976220A6802801",
+            "rmsg" : "MN;D=40011CDF8F0000976220A6802801;R=61;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_126_R",
+                     "NAME" : "SD_WS_126_R"
+                  },
+                  "readings" : {
+                     "state" : "R: 0",
+                     "rawRainCounter" : 0,
+                     "rain_total" : 0,
+                     "batteryVoltage" : 1.5,
+                     "batteryState" : "ok",
+                     "type" : "WH40"
+                  },
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Ecowitt WH40 rain gauge (14 byte)",
+            "dmsg" : "W126#40013E3C90005AB55AA0A0800408",
+            "rmsg" : "MN;D=40013E3C90005AB55AA0A0800408;R=61;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_126_R",
+                     "NAME" : "SD_WS_126_R"
+                  },
+                  "readings" : {
+                     "state" : "R: 9",
+                     "batteryVoltage" : 1.6,
+                     "batteryState" : "ok",
+                     "rain_total" : 9,
+                     "rawRainCounter" : 90,
+                     "type" : "WH40"
+                  },
+                  "comment" : "#1"
+               }
+            ]
+         },         
+         {
+            "comment" : "Ecowitt WH40 rain gauge (11 byte)",
+            "dmsg" : "W126#40013E3C900000105BA02A",
+            "rmsg" : "MN;D=40013E3C900000105BA02A;R=61;",
+            "tests" : [
+               {
+                  "internals" : {
+                     "DEF" : "SD_WS_126_R",
+                     "NAME" : "SD_WS_126_R"
+                  },
+                  "readings" : {
+                     "state" : "R: 0",
+                     "rain_total" : 0,
+                     "rawRainCounter" : 0,
+                     "type" : "WH40"
+                  },
+                  "comment" : "#2"
+               }
+            ]
+         },
+         {
+            "comment" : "Ecowitt WH40 rain gauge - wrong checksum ",
+            "dmsg" : "W126#40013E3C900000105CA02A",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#3"
+               }
+            ]
+
+         },
+         {
+            "comment" : "Ecowitt WH40 rain gauge - wrong CRC ",
+            "dmsg" : "W126#40013E3C900000115BA02A",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#4"
+               }
+            ]
+
+         }
+      ],
+      "id" : "126",
+      "module" : "SD_WS",
+      "name" : "Fine Offset | Ambient Weather WH40 rain gauge"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Sainlogic weather stations",
+            "dmsg" : "W129#FFD4C0E002031B000084C024FFFBFB06",
+            "internals" : {
+               "DEF" : "SD_WS_129",
+               "NAME" : "SD_WS_129"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "humidity" : 36,
+               "rain" : 0,
+               "state" : "T: 27.6 H: 36 W: 0.2 R: 0",
+               "temperature" : 27.6,
+               "type" : "FT-0835, FT0300, FT-0310, FT020T, WS019T",
+               "windDirectionDegree" : 27,
+               "windDirectionText" : "NNE",
+               "windGust" : "0.3",
+               "windSpeed" : "0.2"
+            },
+            "rmsg" : "MC;LL=-987;LH=970;SL=-506;SH=473;D=002B3F1FFDFCE4FFFF7B3FDB000404F9;C=489;L=128;R=60;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Sainlogic weather stations",
+            "dmsg" : "W129#FFD4CBD80D11A73C06841B5AC1A14864",
+            "internals" : {
+               "DEF" : "SD_WS_129",
+               "NAME" : "SD_WS_129"
+            },
+            "readings" : {
+               "batteryState" : "low",
+               "brightness" : 115105,
+               "humidity" : 90,
+               "rain" : 1536.6,
+               "state" : "T: 18.4 H: 90 W: 1.3 R: 1536.6 B: 115105",
+               "temperature" : 18.4,
+               "type" : "FT-0835, FT0300, FT-0310, FT020T, WS019T",
+               "uv" : 7.2,
+               "windDirectionDegree" : 167,
+               "windDirectionText" : "SSE",
+               "windGust" : "1.7",
+               "windSpeed" : "1.3"
+            },
+            "rmsg" : "MC;LL=-1036;LH=918;SL=-533;SH=435;D=002B3427F2EE58C3F97BE4A53E5EB79B;C=486;L=128;R=212;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Sainlogic weather stations - wrong CRC",
+            "dmsg" : "W129#FFD4CBD80D11A73C06841B5AC1A14865",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : 129,
+      "module" : "SD_WS",
+      "name" : "FT-0835"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "BRESSER lightning detector",
+            "dmsg" : "W131#70F082CC00083A000000",
+            "internals" : {
+               "DEF" : "SD_WS_131",
+               "NAME" : "SD_WS_131"
+            },
+            "readings" : {
+               "batteryChanged" : "0",
+               "batteryState" : "ok",
+               "count" : 0,
+               "distance" : 0,
+               "state" : "D: 0",
+               "type" : "Bresser_lightning"
+            },
+            "rmsg" : "MN;D=DA5A2866AAA290AAAAAA;R=23;A=-2;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "BRESSER lightning detector",
+            "dmsg" : "W131#009C82CC148832080000",
+            "internals" : {
+               "DEF" : "SD_WS_131",
+               "NAME" : "SD_WS_131"
+            },
+            "readings" : {
+               "batteryChanged" : "1",
+               "batteryState" : "ok",
+               "count" : 148,
+               "distance" : 8,
+               "state" : "D: 8",
+               "type" : "Bresser_lightning"
+            },
+            "rmsg" : "MN;D=AA362866BE2298A2AAAA;R=24;A=-2;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#1"
+               }
+            ]
+         }
+      ],
+      "id" : 131,
+      "module" : "SD_WS",
+      "name" : "Bresser lightning"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Temperature transmitter TFA 30.3212",
+            "dmsg" : "W48#FF49C0F3FFD9",
+            "internals" : {
+               "DEF" : "SD_WS_48_T",
+               "NAME" : "SD_WS_48_T"
+            },
+            "readings" : {
+               "state" : "T: 24.3",
+               "temperature" : "24.3",
+               "type" : "Temperature transmitter"
+            },
+            "rmsg" : "MU;P0=591;P1=-1488;P2=-3736;P3=1338;P4=-372;P6=-988;D=23406060606063606363606363606060636363636363606060606363606060606060606060606060636060636360106060606060606063606363606363606060636363636363606060606363606060606060606060606060636060636360106060606060606063606363606363606060636363636363606060606363606060;CP=0;O;",
+            "tests" : [
+               {
+                  "comment" : "#0"
+               }
+            ]
+         },
+         {
+            "comment" : "Temperature transmitter TFA 30.3212",
+            "dmsg" : "W48#FF4D40A3FFE5",
+            "internals" : {
+               "DEF" : "SD_WS_48_T",
+               "NAME" : "SD_WS_48_T"
+            },
+            "readings" : {
+               "state" : "T: 16.3",
+               "temperature" : "16.3",
+               "type" : "Temperature transmitter"
+            },
+            "rmsg" : "MU;P0=96;P1=-244;P2=510;P3=-1000;P4=1520;P5=-1506;D=01232323232343234343232343234323434343434343234323434343232323232323232323232323234343234325232323232323232343234343232343234323434343434343234323434343232323232323232323232323234343234325232323232323232343234343232343234323434343434343234323434343232323;CP=2;O;",
+            "tests" : [
+               {
+                  "comment" : "#1"
+               }
+            ]
+         },
+         {
+            "comment" : "Temperature transmitter TFA 30.3212 - wrong CRC",
+            "dmsg" : "W48#FF4D40A3FFEF",
+            "tests" : [
+               {
+                  "returns" : {
+                     "ParseFn" : ""
+                  },
+                  "comment" : "#2"
+               }
+            ]
+         }
+      ],
+      "id" : "48",
+      "module" : "SD_WS",
+      "name" : "Temperature transmitter TFA 30.3212"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Temperatursensor TFA Dostmann 30.3255.02",
+            "dmsg" : "W135#8D92E55C0",
+            "internals" : {
+               "DEF" : "SD_WS_135_T_1",
+               "NAME" : "SD_WS_135_T_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : 1,
+               "model" : "SD_WS_135_T",
+               "sendmode" : "auto",
+               "state" : "T: 24.1",
+               "temperature" : 24.1,
+               "type" : "TFA 30.3255.02"
+            },
+            "rmsg" : "MU;P0=-10720;P1=965;P2=-994;P3=470;P4=-265;P5=237;P6=-501;D=01212121234565656343456343456563456563456343434565634563456345634343456565612121212345656563434563434565634565634563434345656345634563456343434565656121212123456565634345634345656345656345634343456563456345634563434345656561212121234565656343456343456563;CP=5;R=60;O;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : 135,
+      "module" : "SD_WS",
+      "name" : "SD_WS_135_T_1"
+   },
+   {
+      "data" : [
+         {
+            "comment" : "Wind, temperature and humidity sensor EMOS E06016 with DCF77",
+            "dmsg" : "W136#83B59A1BC54A00CD3A0080D200",
+            "internals" : {
+               "DEF" : "SD_WS_136_THW_1",
+               "NAME" : "SD_WS_136_THW_1"
+            },
+            "readings" : {
+               "batteryState" : "ok",
+               "channel" : 1,
+               "count" : 0,
+               "dcf" : "2026-01-23 17:20:40 CET",
+               "dcfStatus" : "ok",
+               "humidity" : 58,
+               "model" : "SD_WS_136_THW",
+               "state" : "T: 20.5 H: 58 W: 0.0",
+               "temperature" : 20.5,
+               "type" : "EMOS E06016 wind",
+               "windDirectionDegree" : 180,
+               "windDirectionText" : "S",
+               "windSpeed" : "0.0"
+            },
+            "rmsg" : "MU;P0=-160;P1=773;P2=-299;P3=243;P4=-824;P5=1828;D=01234123412341234123412343412341212343434343412121234121234123412123434121234123434343412123412121212343434123412341234341234123434343434343434341212343412123412343412121234123434343434343434341234343434343434121234123434123434343434343434345212341234123;CP=3;R=48;O;",
+            "tests" : [
+               {
+                  "attributes" : {},
+                  "comment" : "#0"
+               }
+            ]
+         }
+      ],
+      "id" : 136,
+      "module" : "SD_WS",
+      "name" : "SD_WS_136_THW_1"
+   }
+]

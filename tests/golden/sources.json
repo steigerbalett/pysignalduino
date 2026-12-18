@@ -1,0 +1,30 @@
+{
+  "rffhem": {
+    "repository": "https://github.com/RFD-FHEM/RFFHEM",
+    "commit": "8b71e510d671682df07466ef58becda159698732",
+    "date": "2026-12-11",
+    "license": "GPL-3.0",
+    "files": [
+      "10_FS10",
+      "10_SD_GT",
+      "10_SD_Rojaflex",
+      "14_FLAMINGO",
+      "14_Hideki",
+      "14_SD_AS",
+      "14_SD_BELL",
+      "14_SD_UT",
+      "14_SD_WS",
+      "14_SD_WS07",
+      "14_SD_WS09",
+      "14_SD_WS_Maverick",
+      "41_OREGON",
+      "98_Dooya"
+    ]
+  },
+  "sdtool": {
+    "repository": "https://github.com/RFD-FHEM/SIGNALduino_TOOL",
+    "commit": "cca1ed8eb7b72a788f71b2fae85c297ff97c1cef",
+    "date": "2026-12-08",
+    "license": "GPL-3.0"
+  }
+}
