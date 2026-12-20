@@ -16,10 +16,13 @@ import asyncio
 import contextlib
 import logging
 import re
+import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any
+
+import serial_asyncio_fast
 
 from . import cc1101
 from .message import Dispatcher, DispatchResult
@@ -31,6 +34,9 @@ _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_BAUDRATE = 57600
 DEFAULT_TCP_PORT = 23
+CONNECT_TIMEOUT = 10.0  # an unreachable host would else take the system's TCP timeout (about 2 minutes)
+CLOSE_TIMEOUT = 5.0  # XQ and closing the connection when the SIGNALduino no longer reads
+SLOW_LINE = 0.1  # a message that keeps the event loop busy longer than this is logged (seconds)
 
 
 class DeviceState(StrEnum):
@@ -105,12 +111,11 @@ class Transport:
 
     async def open(self) -> StreamPair:
         if self.serial_port:
-            import serial_asyncio_fast  # noqa: PLC0415  (only needed for USB sticks)
-
             return await serial_asyncio_fast.open_serial_connection(url=self.serial_port, baudrate=self.baudrate)
         if self.host is None:
             raise SignalduinoError("no host or serial port given")
-        return await asyncio.open_connection(self.host, self.port)
+        async with asyncio.timeout(CONNECT_TIMEOUT):  # TimeoutError is an OSError: reconnect later
+            return await asyncio.open_connection(self.host, self.port)
 
 
 # -- get commands ----------------------------------------------------------
@@ -284,8 +289,9 @@ class Signalduino:
         """Switch reception off (XQ) and close (Perl: SIGNALduino_Shutdown)."""
         self._running = False
         if self._writer is not None and not self._writer.is_closing():
-            with contextlib.suppress(OSError):
-                await self._write("XQ")
+            with contextlib.suppress(OSError, SignalduinoError):
+                async with asyncio.timeout(CLOSE_TIMEOUT):
+                    await self._write("XQ")
         if self._run_task is not None:
             self._run_task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
@@ -358,7 +364,8 @@ class Signalduino:
         if writer is not None:
             writer.close()
             with contextlib.suppress(OSError, ConnectionError):
-                await writer.wait_closed()
+                async with asyncio.timeout(CLOSE_TIMEOUT):
+                    await writer.wait_closed()
 
     def _set_state(self, state: DeviceState) -> None:
         if state == self.state:
@@ -473,7 +480,16 @@ class Signalduino:
             if not line:
                 raise ConnectionError("connection closed by the SIGNALduino")
             # latin-1 keeps every byte: compressed messages use bytes >= 0x80
-            self.handle_line(line.decode("latin-1").rstrip("\n").replace("\r", "", 1))
+            rmsg = line.decode("latin-1").rstrip("\n").replace("\r", "", 1)
+            started = time.perf_counter()
+            try:
+                self.handle_line(rmsg)
+            except Exception:  # an error in a decoder or callback must not end the connection
+                _LOGGER.exception("%s: error processing %r", self.name, rmsg)
+            if (spent := time.perf_counter() - started) > SLOW_LINE:
+                _LOGGER.warning("%s: message took %.0f ms in the event loop: %r", self.name, spent * 1000, rmsg)
+            # readline returns at once while lines are buffered: let the other tasks run between messages
+            await asyncio.sleep(0)
 
     def handle_line(self, rmsg: str) -> None:
         """Process one line from the firmware (public for tests and replay)."""

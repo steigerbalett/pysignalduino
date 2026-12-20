@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.1
+
+- Fix: receiver noise of alternating pulses (`D=010101...`) blocked the
+  event loop for hours. When one pulse fits two symbols of a protocol (one
+  `[1,-2]` and zero `[2,-2]` of id 8 both find `01`), the MU regex had two
+  equal branches, `(?:01|01){43,}`. Perl's regex engine merges them; Python's
+  `re` tried both for every pair (2^n steps for a run shorter than
+  `length_min`). The branches are now built once; the dmsg are the same.
+- An error in a decoder or callback is logged and the connection stays up
+  (it used to end the connection, which was opened again 10 s later).
+- A message that keeps the event loop busy for more than 0.1 s is logged as
+  a warning with the raw message; between buffered lines the other tasks run.
+- Timeouts for connecting (10 s) and for closing (5 s).
+- `devices.set_device` drops writes of receive-only modules (`sends=False`:
+  smoke alarms, meters), whatever the module returns.
+- No file reads or imports at the first message (in an event loop): the
+  SD_UT models, the AES module of WMBUS, the packet checks of the own
+  protocols and the serial module load with the device modules.
+
 ## 0.7.0
 
 Phase 8 of the port plan: 25 more EU devices, smoke alarms.

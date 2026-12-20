@@ -58,3 +58,26 @@ def test_context_state() -> None:
     assert ctx.io_attr("longids") == "1"
     ctx.remove("A")
     assert ctx.get("A") is None
+
+
+def test_receive_only_module_never_sends() -> None:
+    """sends=False (smoke alarms, meters): writes of the module are dropped by set_device."""
+
+    def decoder(m: DecodedMessage, ctx: DeviceContext) -> list[devices.DeviceMessage]:
+        return []
+
+    def setter(ctx: DeviceContext, record: devices.DeviceRecord, command: str, args: list[str]) -> devices.SetResult:
+        empty = DecodedMessage("", "", "", "", None, None, "TEST_ALARM")
+        message = devices.device_message(empty, record, "test", [("state", command)])
+        return devices.SetResult((devices.Write("sendMsg", "P13#0101#R5"),), message)
+
+    devices.register("TEST_ALARM", decoder, match=r"^Y#", set_=setter, commands=lambda r: ["Testalarm"], sends=False)
+    try:
+        ctx = DeviceContext()
+        ctx.record("TEST_ALARM_1", "TEST_ALARM")
+        result = devices.set_device(ctx, "TEST_ALARM_1", "Testalarm")
+        assert result.writes == ()
+        assert result.message.as_dict() == {"state": "Testalarm"}
+        assert not devices.can_send("TEST_ALARM")
+    finally:
+        devices.unregister("TEST_ALARM")

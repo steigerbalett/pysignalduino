@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import time
 from collections.abc import AsyncIterator
 
 import pytest
@@ -92,6 +93,29 @@ async def test_receive_and_dedup(firmware: FakeFirmware) -> None:
         await sd.stop()
 
 
+async def test_error_in_callback_keeps_the_connection(firmware: FakeFirmware) -> None:
+    messages: list[DecodedMessage] = []
+
+    def on_message(message: DecodedMessage) -> None:
+        messages.append(message)
+        if len(messages) == 1:
+            raise KeyError("bug in a decoder")
+
+    sd = await _started(firmware, on_message=on_message, whitelist="0.3")
+    try:
+        first = "MS;P2=463;P3=-1957;P5=-3906;P6=-9157;D=26232523252525232323232323252323232323232325252523252325252323252325232525;CP=2;SP=6;R=75;"
+        second = "MS;P2=463;P3=-1957;P5=-3906;P6=-9157;D=26232323252525232323232323252323232323232325252523252325252323252325232525;CP=2;SP=6;R=75;"
+        await firmware.push(f"\x02{first}\x03")
+        await firmware.push(f"\x02{second}\x03")
+        async with asyncio.timeout(2):
+            while len(messages) < 2:
+                await asyncio.sleep(0.01)
+        assert firmware.connections == 1
+        assert sd.state == DeviceState.INITIALIZED
+    finally:
+        await sd.stop()
+
+
 async def test_unknown_message(firmware: FakeFirmware) -> None:
     unknown: list[str] = []
     sd = await _started(firmware, on_unknown=unknown.append, whitelist="0")
@@ -159,3 +183,18 @@ async def test_no_signalduino_gives_up() -> None:
     finally:
         await sd.stop()
         await fw.stop()
+
+
+async def test_slow_message_is_logged(firmware: FakeFirmware, caplog: pytest.LogCaptureFixture) -> None:
+    def slow(_message: str) -> None:
+        time.sleep(0.15)
+
+    sd = await _started(firmware, on_unknown=slow, whitelist="0")
+    try:
+        await firmware.push("\x02MS;P0=100;P1=-200;P2=300;D=0101010101;CP=0;SP=1;\x03")
+        async with asyncio.timeout(2):
+            while "in the event loop" not in caplog.text:
+                await asyncio.sleep(0.01)
+        assert "MS;P0=100" in caplog.text
+    finally:
+        await sd.stop()

@@ -20,7 +20,7 @@ from .parser import DecodedMessage, SignalduinoParser
 from .protocols import Protocols
 from .send import SendError, build_send_msg
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 
 __all__ = [
     "CommandTimeoutError",

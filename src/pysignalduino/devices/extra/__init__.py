@@ -14,3 +14,5 @@ import pkgutil
 for _info in pkgutil.iter_modules(__path__):
     if not _info.name.startswith("_"):
         importlib.import_module(f"{__name__}.{_info.name}")
+# the packet checks of the parser (method own): imported here, not at the first message in an event loop
+importlib.import_module(f"{__name__}._checks")

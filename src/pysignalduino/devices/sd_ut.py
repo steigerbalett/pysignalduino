@@ -36,6 +36,9 @@ def models() -> dict[str, dict[str, Any]]:
     return data
 
 
+models()  # read with the module (Home Assistant imports the device modules in its executor), not in an event loop
+
+
 def _typ(model: str) -> str:
     return str(models().get(model, {}).get("Typ", ""))
 

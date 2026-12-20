@@ -5,6 +5,9 @@ PatternExists cases come from RFFHEM ``t/FHEM/00_SIGNALduino/01_SIGNALduino_Patt
 
 from __future__ import annotations
 
+import signal
+import time
+
 import pytest
 
 from pysignalduino._perl import num, round_num
@@ -108,3 +111,33 @@ def test_whitelist_only() -> None:
     assert parser.id_lists.ms == ["7"]
     assert parser.id_lists.mc == ["47"]
     assert parser.id_lists.mu == []
+
+
+# Receiver noise of alternating pulses (HA froze, 2026-12): one and zero of a protocol (one [1,-2] and
+# zero [2,-2] of id 8) both find "01". Perl's regex engine merges the equal branches of (?:01|01);
+# Python's re backtracks over them in 2^n steps when a run of n pairs is shorter than length_min.
+NOISE_MU = [
+    "MU;P0=801;P1=-751;D=" + "01" * 40 + "1" + "01" * 40 + ";CP=0;R=20;",
+    "MU;P0=940;P1=-940;P2=-32001;D=" + "01" * 42 + "2" + "01" * 42 + ";CP=0;R=20;",
+    "MU;P0=400;P1=-400;P2=-32001;D=" + "01" * 49 + "2" + "01" * 49 + ";CP=0;R=20;",
+]
+
+
+def _too_slow(*_args: object) -> None:
+    raise TimeoutError("the parser hangs")
+
+
+@pytest.mark.skipif(not hasattr(signal, "setitimer"), reason="needs SIGALRM")
+@pytest.mark.parametrize("rmsg", NOISE_MU)
+def test_alternating_noise_does_not_hang(rmsg: str) -> None:
+    parser = SignalduinoParser()
+    previous = signal.signal(signal.SIGALRM, _too_slow)
+    signal.setitimer(signal.ITIMER_REAL, 3)
+    try:
+        start = time.perf_counter()
+        parser.parse_raw(rmsg)
+        spent = time.perf_counter() - start
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+    assert spent < 1

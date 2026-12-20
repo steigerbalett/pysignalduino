@@ -744,7 +744,7 @@ class SignalduinoParser:
 
             lookup: dict[str, str] = {}
             end_lookup: dict[str, str] = {}
-            signal_regex = "(?:"
+            branches: list[str] = []
             found = True
             for key in ("one", "zero", "float"):
                 symbol = protocols.get_property(pid, key)
@@ -756,13 +756,16 @@ class SignalduinoParser:
                 if not ok_fill and key != "float":
                     found = False
                     break
-                if key == "one":
-                    signal_regex += return_text
-                elif return_text:
-                    signal_regex += "|" + return_text
+                # One pulse can fit two symbols (one [1,-2] and zero [2,-2] both find "01" in
+                # P0=940;P1=-940). Perl builds (?:01|01) and its regex engine merges equal
+                # branches; Python's re would try both for every pair, 2^n steps for a run of
+                # n pairs that is shorter than length_min: an alternating noise burst blocked
+                # the event loop for hours. The same pairs match without the duplicate branch.
+                if return_text and return_text not in branches:
+                    branches.append(return_text)
             if not found:
                 continue
-            signal_regex += ")"
+            signal_regex = "(?:" + "|".join(branches) + ")"
 
             self._log(4, f"{self.name}: Parse_MU, Fingerprint for MU protocol id {pid} matches, trying to demodulate")
             signal_width = len(protocols.get_property(pid, "one") or [])

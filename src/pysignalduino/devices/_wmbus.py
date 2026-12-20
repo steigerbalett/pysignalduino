@@ -24,6 +24,16 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+# AES (extra "wmbus"): imported with the module, not at the first encrypted message (in an event loop)
+_CRYPTO: tuple[Any, Any, Any, Any] | None
+try:
+    from cryptography.hazmat.primitives import cmac
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+except ImportError:  # pragma: no cover
+    _CRYPTO = None
+else:
+    _CRYPTO = (Cipher, algorithms, modes, cmac)
+
 _TABLES: dict[str, Any] = json.loads(
     (Path(__file__).parent / "data" / "wmbus_tables.json").read_text(encoding="utf-8")
 )["data"]
@@ -609,12 +619,9 @@ class WMBus:
         return 1
 
     def _aes(self) -> Any:
-        try:
-            from cryptography.hazmat.primitives import cmac  # noqa: PLC0415
-            from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes  # noqa: PLC0415
-        except ImportError:
+        if _CRYPTO is None:
             return None
-        return Cipher, algorithms, modes, cmac
+        return _CRYPTO
 
     def _cbc_decrypt(self, encrypted: bytes, key: bytes, iv: bytes) -> bytes:
         aes = self._aes()

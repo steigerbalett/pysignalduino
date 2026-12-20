@@ -22,7 +22,7 @@ import importlib
 import pkgutil
 import re
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from ..parser import DecodedMessage
@@ -365,7 +365,11 @@ def set_device(ctx: DeviceContext, device_id: str, command: str, *args: str) -> 
         raise DeviceError(f"{record.module} devices cannot send")
     if record.ignored:
         raise DeviceError(f"{device_id} is ignored")
-    return entry.setter(ctx, record, command, list(args))
+    result = entry.setter(ctx, record, command, list(args))
+    if not entry.sends and result.writes:
+        # receive only (smoke alarms, meters): nothing goes on air, whatever the module returns
+        result = replace(result, writes=())
+    return result
 
 
 def cover(ctx: DeviceContext, device_id: str) -> Cover | None:
