@@ -40,7 +40,7 @@ jobs:
         id: report
         run: |
           python tools/upstream_status.py ../RFFHEM --fhem ../fhem-mirror --keeloq ../SD_Keeloq --update-generated --markdown "${RUNNER_TEMP}/report.md" || echo "todo=1" >> "$GITHUB_OUTPUT"
-      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+      - uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           # A PR opened with GITHUB_TOKEN does not start the CI workflow; a
           # fine-grained token in the secret UPSTREAM_SYNC_TOKEN does.
